@@ -149,6 +149,11 @@ WEB's contract excludes `apps/web/src/three/**` explicitly; otherwise serialize 
 
 - Routing gate: each deliverable traced to a workflow; unmatched deliverables listed as risks.
 - Plan gate: no `depends_on` cycles; waves ≤ `max_agents`; shared files owned by orchestrator.
+- Coverage gate: every `required_agents` entry of each composed workflow is assigned a task or
+  explicitly DESCOPED with a reason in `decisions.md` (a design-led brief with no `ux-agent`,
+  `threejs-agent` or `motion-agent` task is a plan defect).
+- Visual gate (design-led or creative briefs): key screens and the hero experience are rendered
+  and reviewed at 1440/1024/768/390 before backend or portal scope expands beyond its foundation.
 - Downstream gates are those of the composed workflows (QA, security, performance, release).
 
 ## Deliverables

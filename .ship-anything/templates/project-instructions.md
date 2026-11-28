@@ -11,6 +11,8 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
 3. Pick workflow(s) from `.ship-anything/workflows/` (start with `build-anything.md`).
 4. Write the plan and task contracts (`.ship-anything/templates/`). Delegate only to the specialists the task
    needs; run independent tasks in parallel only when their file ownership does not overlap.
+   Every `required_agents` entry of each composed workflow gets a task (or a recorded DESCOPED reason).
+   Design-led or 3D briefs: pass the visual gate (rendered screens at 4 widths) before expanding backend scope.
 5. Integrate, then pass the gates: QA (independent) → security (on risk) → performance (on targets) → release.
 6. Hand off: what was built, evidence (commands + real results), assumptions, what is not done, next action.
 

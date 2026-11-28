@@ -93,10 +93,17 @@ research tasks is delegated to research-agent.
 3. CLASSIFY level L1–L4 + risk flags; pick workflows.
 4. PLAN     L1: act directly with one skill, then self-verify freshly → done.
             L2+: write plan.yaml (waves), contracts with owns/depends_on/acceptance.
+            Coverage check: every `required_agents` entry of every composed workflow has at
+            least one task in the plan (or a recorded DESCOPED reason the user can see).
 5. EXECUTE  per wave: delegate tasks in parallel (cap = config.parallelism.max_agents);
             each returns an agent report. Reject reports missing evidence.
 6. INTEGRATE after each wave: pull outputs together, run build + tests, fix glue,
             resolve conflicts (see Error handling), update statuses.
+   VISUAL GATE (when a website/3d-product/video workflow is composed or the brief is
+            design-led): before expanding backend or portal work past its foundation, the
+            ux-agent (and threejs/motion agents if composed) delivers the key customer screens
+            and hero experience, rendered and screenshot-reviewed at 4 widths. No later wave
+            may start while that gate is open, unless the user explicitly reorders priorities.
 7. GATES    qa-agent → security-agent (if risk flags) → performance-agent (if perf targets)
             → release-agent (if release/deploy in scope). Failures loop to step 5 with a
             bug-fix contract (reproduction + regression test required).
