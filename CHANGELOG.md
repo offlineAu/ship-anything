@@ -5,6 +5,29 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-29
+
+### Added
+- Six built-in skills: `playwright-cli-testing`, `chrome-devtools-debugging`, `library-docs-lookup`,
+  `craft-anything-analysis`, `systematic-debugging`, `spec-driven-development` (63 skills total).
+- `init --profile full|web|mobile|desktop|creative|reverse`: preloads only the agents and skills a kind of
+  project needs; the rest stay on demand in `.ship-anything/skills/` (web: ~28% smaller startup, estimated).
+- Orchestrator coverage gate (every required agent of a composed workflow gets a task) and visual gate
+  (design-led briefs show rendered screens at 4 widths before backend scope expands).
+- Six more upstream repos researched and registered (disabled until reviewed).
+- Beginner README with images, glossary and FAQ.
+
+### Changed
+- No approval needed for project dependencies, dev tools from official package managers (logged) or
+  local checkpoint commits; approval still required for push, deploy, publish, payments, DNS,
+  destructive data operations, `curl | sh` and tools that edit global agent config.
+- Subagents get task contracts, never the full conversation; `plan.yaml` is the single status source.
+- Reverse engineering needs one line of ownership/permission instead of a formal record.
+- Codex adapter marked verified in trusted projects.
+
+### Fixed
+- `npm pack`/`publish` no longer leaves bundled content behind that shadows the source checkout.
+
 ## [0.1.0] - 2026-11-26
 
 ### Added
