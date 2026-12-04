@@ -22,6 +22,15 @@ feature_matrix: "docs/feature-matrix.md"       # requirement → status → evid
 test_report: "reports/test-report.md"
 deployment_status: "not deployed"               # or the verified environment + URL + date
 
+# Required for DELIVERED. A reviewer other than the implementing agent (a separate frontend-qa-reviewer /
+# qa-agent / security-agent session, or a human) runs the app from a fresh clone and tries to break it.
+# Without this, `ship-anything gates` stops at SELF_VERIFIED. Open blocker/major findings → fix, re-review.
+independent_review:
+  reviewer: ""            # e.g. "frontend-qa-reviewer (separate session)" or a person
+  date: ""
+  report: ""              # e.g. reports/independent-review-2026-12-04.md
+  verdict: ""             # APPROVED | APPROVED_WITH_FINDINGS (no blocker/major open) | NOT_APPROVED
+
 gates:
   G1_requirements:
     title: Requirements

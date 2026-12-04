@@ -6,7 +6,7 @@ import { ACCEPTANCE, evaluate, loadAcceptance, rerunnable } from '../lib/gates.j
 import { confirm, ui } from '../lib/ui.js';
 
 const ICON = { PASS: '✔', FAIL: '✖', PENDING: '·', BLOCKED: '!', NOT_APPLICABLE: '–' };
-const EXIT = { DELIVERED: 0, NOT_DELIVERED: 1, BLOCKED: 3 };
+const EXIT = { DELIVERED: 0, NOT_DELIVERED: 1, BLOCKED: 3, SELF_VERIFIED: 4 };
 
 export async function run(args, opts) {
   const root = path.resolve(opts.cwd ?? process.cwd());
@@ -58,7 +58,8 @@ export async function run(args, opts) {
     }
   }
   for (const w of result.warnings) ui.warn(w);
-  const label = result.rerunSkipped ? 'NOT DELIVERED: --rerun was requested but the commands were not executed' : { DELIVERED: 'DELIVERED: every gate passed with evidence', BLOCKED: 'BLOCKED: no failures, but external blockers remain', NOT_DELIVERED: 'NOT DELIVERED: gates are failing or pending' }[result.verdict];
+  if (result.verdict === 'SELF_VERIFIED') for (const w of result.reviewIssues) ui.warn(w);
+  const label = result.rerunSkipped ? 'NOT DELIVERED: --rerun was requested but the commands were not executed' : { DELIVERED: 'DELIVERED: every gate passed with evidence and an independent review is on record', SELF_VERIFIED: 'SELF-VERIFIED: every gate has evidence, but no independent review is recorded. Not DELIVERED yet', BLOCKED: 'BLOCKED: no failures, but external blockers remain', NOT_DELIVERED: 'NOT DELIVERED: gates are failing or pending' }[result.verdict];
   (result.verdict === 'DELIVERED' ? ui.ok : result.verdict === 'BLOCKED' ? ui.warn : ui.error)(label);
   return EXIT[result.verdict];
 }
@@ -85,4 +86,5 @@ project. Notes never count. Unfinished or silently descoped tasks in plan.yaml f
   --rerun   execute evidence commands marked \`rerun: true\` again and fail checks whose exit code changed
             (lists the commands and asks first; --yes to skip the question)
 
-Exit codes: 0 DELIVERED · 1 NOT DELIVERED · 3 BLOCKED (external blockers only)`;
+Exit codes: 0 DELIVERED · 1 NOT DELIVERED · 3 BLOCKED (external blockers only) · 4 SELF-VERIFIED
+(all gates have evidence but no independent review is recorded in independent_review)`;

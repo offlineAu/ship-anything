@@ -145,7 +145,9 @@ big L4 jobs use a lot of tokens.
 **How do I know the product is really finished?** Run `npx ship-anything gates`. It checks seven acceptance
 gates (requirements, implementation, functionality, quality, security, deployment readiness, delivery) and
 only counts a check as passed when there's evidence: a command that passed, with its output, or a report
-or screenshot that exists. It says DELIVERED, BLOCKED (only outside blockers left) or NOT DELIVERED.
+or screenshot that exists. It says DELIVERED, BLOCKED (only outside blockers left), SELF-VERIFIED (all evidence present but nobody
+independent has reviewed it yet) or NOT DELIVERED. In our benchmark, an independent review overturned one of
+two self-declared deliveries ([report](reports/frontend-benchmark.md)).
 
 **Will it deploy or push code on its own?** No. Pushing, deploying, publishing, paying and deleting data
 always wait for your explicit OK. Everyday local work doesn't: it installs project packages and dev tools
@@ -204,6 +206,7 @@ a good delivery lead brings:
 | `validate` | Validate content (in this repo) or an installation (in a project) |
 | `skills list \| add <src> \| approve <name> \| remove <name>` | Manage skills. External skills are quarantined and statically reviewed, and are never executed by the CLI. |
 | `agents list \| show <name>` | Inspect the specialists |
+| `route [--describe "…"] [--type …]` | Pick the agents and skills a UI task needs; detects the stack (React-only skills never land on Vue/Svelte projects) |
 | `gates [init] [--rerun]` | Check the 7 final acceptance gates. PASS counts only with evidence (a passing command or an existing artifact); `--rerun` re-executes recorded test commands. Exit 0 = DELIVERED |
 
 ## Architecture

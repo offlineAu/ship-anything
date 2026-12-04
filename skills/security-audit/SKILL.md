@@ -113,6 +113,10 @@ Severity rubric:
 
 ## Common failures
 
+- Testing a guarded page only with the credential the app issued. Always try a forged, guessed or
+  never-issued value too: an unsigned cookie holding a raw order number exposed customer PII in a
+  SHIP ANYTHING benchmark, even though the app's own security review had passed.
+
 - Testing only as an admin, missing IDOR and role escalation.
 - Scanning the working tree but not git history for secrets.
 - Reporting raw `npm audit` counts as the security posture.

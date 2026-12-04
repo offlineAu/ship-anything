@@ -21,6 +21,8 @@ function passingProject(mutate = () => {}) {
   write(dir, 'reports/evidence.md', 'real evidence\n');
   write(dir, doc.feature_matrix, '| feature | status |\n');
   write(dir, doc.test_report, '42 passed\n');
+  doc.independent_review = { reviewer: 'frontend-qa-reviewer (separate session)', date: '2026-12-04', report: 'reports/independent-review.md', verdict: 'APPROVED' };
+  write(dir, 'reports/independent-review.md', 'reviewed from a fresh clone\n');
   mutate(doc, dir);
   write(dir, ACC, YAML.stringify(doc));
   return dir;
@@ -128,4 +130,13 @@ test('--rerun without confirmation is not DELIVERED, and identical commands run 
   const ran = cli(['gates', '--rerun', '--yes'], dir);
   assert.equal(ran.code, 0, ran.out);
   assert.match(ran.out, /Re-running 1 recorded evidence command\(s\) \(3 checks\)/);
+});
+
+test('all gates with evidence but no independent review stop at SELF-VERIFIED (exit 4)', () => {
+  const dir = passingProject((doc) => { doc.independent_review = { reviewer: '', date: '', report: '', verdict: '' }; });
+  const r = cli(['gates'], dir);
+  assert.equal(r.code, 4, r.out);
+  assert.match(r.out, /SELF-VERIFIED/);
+  const notApproved = passingProject((doc) => { doc.independent_review.verdict = 'NOT_APPROVED'; });
+  assert.equal(cli(['gates'], notApproved).code, 4);
 });

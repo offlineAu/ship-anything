@@ -48,9 +48,13 @@ release gate needs.
    (`?page=99`, invalid dates), session expiry in the middle of a form (draft kept?), impossible
    filter combinations entered through the UI, a slow refetch (old rows must not sit under new
    filters), the API going down mid-session, over-long input, and direct deep links to every route.
-4. Capture screenshots per page per width, reduced-motion and dark theme where relevant.
+4. Capture screenshots per page at 1440/1024/768/390 AND every other width DESIGN.md declares
+   (e.g. a 320 px minimum), plus reduced motion and dark theme where relevant.
 5. Run an automated accessibility scan (axe via Playwright when available), then a
    keyboard-only pass: order, visible focus, dialog focus trap and return, error announcements.
+   After every action (arrow keys in radio groups, steppers, add/remove, submit) check where
+   `document.activeElement` went: axe can't detect focus dropping to `<body>`. If the product claims
+   to work without JavaScript, submit every form with JS disabled.
 6. Measure performance with Lighthouse (mobile preset) or a DevTools trace with 4× CPU and slow-4G
    throttling. Unthrottled localhost numbers are not evidence for the performance check; state the
    device and throttling used.

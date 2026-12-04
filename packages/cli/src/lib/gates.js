@@ -90,8 +90,18 @@ export function evaluate(root, doc) {
     gates.push({ id: gid, title: gate?.title ?? gid, effective, checks });
   }
   const any = (s) => gates.some((g) => g.effective === s);
-  const verdict = !gates.length || any('FAIL') || any('PENDING') ? 'NOT_DELIVERED' : any('BLOCKED') ? 'BLOCKED' : 'DELIVERED';
-  return { verdict, gates, problems, warnings, planIssues: plan };
+  let verdict = !gates.length || any('FAIL') || any('PENDING') ? 'NOT_DELIVERED' : any('BLOCKED') ? 'BLOCKED' : 'DELIVERED';
+  // DELIVERED also needs an independent review on record: benchmarks showed same-agent verification
+  // passing products that an independent reviewer then failed (forged-cookie PII leak, focus loss, 320px overflow).
+  const review = doc.independent_review ?? {};
+  const reviewIssues = [];
+  if (blank(review.reviewer)) reviewIssues.push('independent_review.reviewer is empty (who reviewed, other than the implementing agent?)');
+  if (blank(review.date)) reviewIssues.push('independent_review.date is empty');
+  const rp = insideProject(root, review.report);
+  if (!rp || !fs.existsSync(rp)) reviewIssues.push(`independent_review.report "${review.report ?? ''}" not found`);
+  if (!['APPROVED', 'APPROVED_WITH_FINDINGS'].includes(String(review.verdict ?? '').toUpperCase())) reviewIssues.push(`independent_review.verdict is "${review.verdict ?? ''}" (needs APPROVED or APPROVED_WITH_FINDINGS)`);
+  if (verdict === 'DELIVERED' && reviewIssues.length) verdict = 'SELF_VERIFIED';
+  return { verdict, gates, problems, warnings, planIssues: plan, reviewIssues };
 }
 
 export function loadAcceptance(root) {

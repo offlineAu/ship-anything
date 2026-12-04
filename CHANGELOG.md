@@ -6,6 +6,12 @@ versioning: [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Frontend excellence system: `ship-anything route` skill router (project type, features, detected stack),
+  `design-director` and `frontend-qa-reviewer` agents (ux-agent refocused as UI/UX architect), six skills
+  (`frontend-design-direction`, `design-critique`, `dashboard-ui`, `commerce-ux`, `scroll-storytelling`,
+  `react-patterns`), DESIGN.md template and example, gate G8 Frontend release, research report.
+- `independent_review` in acceptance records: `gates` returns SELF_VERIFIED (exit 4) until a separate
+  reviewer's approved report is recorded. Motivated by `reports/frontend-benchmark.md`.
 - `ship-anything gates`: final production acceptance gates (G1 requirements … G7 delivery) recorded in
   `.ship-anything/state/acceptance.yaml`. A PASS only counts with evidence (passing command + output +
   date, or an existing artifact); unfinished or silently descoped plan tasks fail G1; `--rerun`

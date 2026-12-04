@@ -116,4 +116,12 @@ For every data view and every mutation:
 - [ ] **Adversarial states:** out-of-range or stale URL params clamp or show an empty state; session expiry
       mid-form keeps the draft and says why; a slow refetch shows a busy state instead of stale rows under new
       filters; a backend outage shows "can't reach the server", not a silent sign-out.
+- [ ] **Failed submissions:** when a form POST fails (network or 5xx), the user stays on the form with their
+      input kept, the message distinguishes "couldn't reach us" from a server error, and says whether the
+      action (order, payment, save) happened. No full-page error that discards the form.
+- [ ] **Focus after actions:** after add/remove, submit, stepper limits and radio-group changes, focus stays on
+      or moves to a sensible element, never `<body>`.
+- [ ] **Capability links and cookies:** anything that grants access without a login (confirmation pages,
+      magic links, order lookups) uses unguessable random tokens or signed values, never a raw id; lookup
+      endpoints are rate-limited. Test with a forged or never-issued value.
 

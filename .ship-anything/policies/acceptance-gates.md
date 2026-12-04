@@ -44,7 +44,8 @@ something written at the end.
 
 | `ship-anything gates` | Meaning | Exit |
 |---|---|---|
-| DELIVERED | Every gate PASS (N/A allowed with reasons) | 0 |
+| DELIVERED | Every gate PASS (N/A allowed with reasons) **and** an independent review is recorded with verdict APPROVED or APPROVED_WITH_FINDINGS | 0 |
+| SELF_VERIFIED | Every gate has evidence, but only the implementing agent checked it | 4 |
 | BLOCKED | No failures or pending checks; only external blockers remain, each named | 3 |
 | NOT DELIVERED | Anything failing or pending | 1 |
 
