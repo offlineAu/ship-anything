@@ -3,7 +3,7 @@ name: authentication-and-authorization
 description: >-
   Implements sign-in, sessions and permissions with established providers and libraries
   rather than custom crypto: chooses session cookies vs JWTs, OAuth 2.0/OIDC with PKCE,
-  argon2id/bcrypt password hashing, MFA/passkeys, RBAC or ABAC with an authorization matrix,
+  argon2id/scrypt/bcrypt password hashing, MFA/passkeys, RBAC or ABAC with an authorization matrix,
   CSRF protection and secure cookie flags, enforced server-side on every request. Use for
   login, signup, SSO, roles, permissions and access-control bugs.
 license: MIT
@@ -55,7 +55,7 @@ Do not use when:
    resource × action, cells = allow / deny / condition (e.g. "own records only", "same
    tenant"). Store it in the repo (doc or policy file) and make it the test source.
 4. **Authentication details.**
-   - Passwords: argon2id (preferred) or bcrypt via the library. Enforce minimum length
+   - Passwords: argon2id (preferred), scrypt (e.g. Node's built-in `crypto.scrypt` with OWASP parameters) or bcrypt. Enforce minimum length
      (NIST SP 800-63B: at least 8, allow at least 64). Check against breached-password
      lists. Use no composition rules or forced periodic rotation.
    - OAuth/OIDC: Authorization Code flow with PKCE (S256) for all clients. Validate `state`

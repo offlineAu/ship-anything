@@ -46,7 +46,7 @@ Do not use when:
 ## Procedure
 
 1. **Read context.** Brief, journeys, brand assets, existing UI. If a UI exists, start the
-   dev server and capture current screenshots at 375px and ≥1280px before proposing anything.
+   dev server and capture current screenshots at 1440 and 390 px before proposing anything.
 2. **Profile the audience.** Who, where, which device, how often, in what mood, what they
    are trying to finish. Industry conventions that carry trust (e.g. finance: density and
    restraint; consumer creative tools: expressive type) are inputs, not defaults to copy.
@@ -76,7 +76,7 @@ Do not use when:
 11. **Write the direction** to `DESIGN.md` using
     `.ship-anything/templates/DESIGN.md`. Specs reference token names, never raw hex.
 12. **Rendered review** (after build). When a browser or screenshot tool exists: open the
-    app at 375px and ≥1280px in light and dark, capture screenshots to `docs/design/review/`,
+    app at 1440, 1024, 768 and 390 px (plus 320 for dense layouts) in light and dark, capture screenshots to `docs/design/review/`,
     do a keyboard-only pass, and compare against the direction. Record findings as
     blocker/major/minor with screenshot path, location, expected vs actual.
     If no rendering tool is available, write "not visually reviewed" in the report.

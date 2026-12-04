@@ -40,7 +40,7 @@ Do not use when:
 
 - App URL or the command that starts it (`npm run build && npm run start`).
 - Journeys or acceptance criteria to cover; test accounts and fixtures (secrets by env name).
-- Target browsers and viewports (default: Chromium, Firefox, WebKit; 375x812 and 1440x900).
+- Target browsers and viewports (default: Chromium, Firefox, WebKit; 390x844, 768x1024, 1024x768 and 1440x900).
 
 ## Procedure
 

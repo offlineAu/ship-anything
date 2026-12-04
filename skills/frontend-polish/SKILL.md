@@ -43,7 +43,7 @@ Do not use when:
 
 ## Procedure
 
-1. **Capture before.** Screenshot each screen in scope at 375px and ≥1280px, light and
+1. **Capture before.** Screenshot each screen in scope at 1440, 1024, 768 and 390 px, light and
    dark, to `docs/design/polish/before/`.
 2. **Stress with worst-case data.** Long names, 0 items, 1 item, 1,000 items, missing
    images, slow network (DevTools throttling), errors from the API, RTL or long-word

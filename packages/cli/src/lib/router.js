@@ -12,7 +12,11 @@ export function loadRouting(contentRoot) {
 }
 
 const norm = (s) => ` ${String(s ?? '').toLowerCase().replace(/[^a-z0-9.+#-]+/g, ' ')} `;
-const hit = (text, kw) => text.includes(` ${String(kw).toLowerCase().replace(/[^a-z0-9.+#-]+/g, ' ').trim()} `);
+const hit = (text, kw) => {
+  const k = String(kw).toLowerCase().replace(/[^a-z0-9.+#-]+/g, ' ').trim();
+  // singular/plural-insensitive: "table" matches "tables", "approvals" matches "approval"
+  return [k, `${k}s`, `${k}es`, k.endsWith('s') ? k.slice(0, -1) : null].some((v) => v && text.includes(` ${v} `));
+};
 
 /** Read dependency names from package.json files at the root, apps/*, packages/* (monorepos). */
 export function detectStack(projectRoot, routing) {
@@ -55,7 +59,9 @@ export function scoreTypes(routing, describe) {
  */
 export function route({ contentRoot, projectRoot, type, describe = '' }) {
   const routing = loadRouting(contentRoot);
-  const knownSkills = new Set(listSkills(contentRoot).filter((s) => s.data).map((s) => s.id));
+  const skillDefs = listSkills(contentRoot).filter((s) => s.data);
+  const knownSkills = new Set(skillDefs.map((s) => s.id));
+  const primary = Object.fromEntries(skillDefs.map((s) => [s.id, s.data.metadata?.agents ?? []]));
   const agentDefs = listAgents(contentRoot).filter((a) => a.data);
   const knownAgents = new Set(agentDefs.map((a) => a.id));
   const why = new Map(); const whyAgent = new Map();
@@ -108,7 +114,8 @@ export function route({ contentRoot, projectRoot, type, describe = '' }) {
       .map((id) => ({ id, req: (defs[id].required_skills ?? []).includes(s.id), opt: (defs[id].optional_skills ?? []).includes(s.id),
         same: (whyAgent.get(id) ?? []).some((r) => s.reasons.some((sr) => sr.split(' ')[0] === r)) }))
       .filter((c) => c.req || c.opt)
-      .sort((x, y) => (y.same - x.same) || (y.req - x.req) || (slots[x.id].length - slots[y.id].length));
+      .map((c) => ({ ...c, pri: primary[s.id].includes(c.id) ? primary[s.id].indexOf(c.id) : 99 }))
+      .sort((x, y) => (y.same - x.same) || (y.req - x.req) || (x.pri - y.pri) || (slots[x.id].length - slots[y.id].length));
     const free = cands.find((c) => slots[c.id].length < cap);
     if (free) { slots[free.id].push(s.id); claimed.add(s.id); }
     else if (cands.length) { deferred[cands[0].id].push(s.id); claimed.add(s.id); }

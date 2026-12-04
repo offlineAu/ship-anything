@@ -59,8 +59,7 @@ Tools: project build/test scripts, Playwright, an OpenAPI mock server or generat
 id     agent               objective                                  depends_on          wave  owns
 WA-01  architecture-agent  stack ADR, module map, API contract,       -                   1     docs/architecture.md, docs/adr/**, docs/api/**
                            data model, authz rules → FROZEN
-WA-02  design-director     design direction, tokens, key screens      -                   1     docs/design/**, src/styles/tokens.*
-                           (optional)
+WA-02  design-director     DESIGN.md: direction, tokens, key screens  -                   1     DESIGN.md, src/styles/tokens.*
 WA-03  database-agent      schema, migrations, seed fixtures          WA-01               2     db/**, src/server/models/**
 WA-04  integration-agent   provider wrappers, webhook handlers        WA-01               2     src/server/integrations/**
                            (optional)
@@ -87,6 +86,7 @@ and exclude it from WA-05.
 ## Parallel opportunities
 
 - WA-01 ∥ WA-02 (both depend only on the brief).
+- Ownership globs above are examples: map them to the repo's real layout (e.g. `web/**`, `server/**`) in plan.yaml.
 - WA-03 ∥ WA-04 ∥ WA-05 once the contract is frozen; frontend uses mocks from the contract.
 - WA-08 ∥ WA-09 ∥ WA-10: read-only on app code, disjoint owned dirs.
 

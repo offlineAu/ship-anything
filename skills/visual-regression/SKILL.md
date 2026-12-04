@@ -41,7 +41,7 @@ Do not use when:
 
 ## Procedure
 
-1. **Pick scope.** Primary pages and design-system components; light and dark; 375px and
+1. **Pick scope.** Primary pages and design-system components; light and dark; 390 px and
    1280px. Prefer component-level shots (Storybook stories) plus a few full pages.
 2. **Make rendering deterministic.**
    - Same OS and browser for baseline and comparison (run in the CI container image, or

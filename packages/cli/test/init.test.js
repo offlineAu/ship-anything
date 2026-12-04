@@ -25,7 +25,8 @@ test('init --agent claude installs agents, skills, instructions', () => {
   assert.equal(r.code, 0, r.out);
   assert.ok(exists(dir, '.claude/agents/orchestrator.md'));
   assert.ok(exists(dir, '.claude/skills/frontend-development/SKILL.md'));
-  assert.ok(exists(dir, '.agents/skills/frontend-development/SKILL.md'));
+  assert.equal(exists(dir, '.agents/skills'), false, 'Claude Code reads .claude/skills only; no duplicate copy');
+  for (const line of ['node_modules/', 'test-results/', '*.sqlite']) assert.ok(read(dir, '.gitignore').includes(line), line);
   assert.match(read(dir, 'CLAUDE.md'), /^<!-- ship-anything:begin core -->\n@AGENTS\.md/);
   assert.match(read(dir, 'AGENTS.md'), /SHIP ANYTHING — operating instructions/);
   const agent = read(dir, '.claude/agents/qa-agent.md');

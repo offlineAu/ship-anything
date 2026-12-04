@@ -43,7 +43,7 @@ Do not use when:
   (`ship-anything route`).
 - Brand assets (logo, colors, fonts, voice) and any existing design system or token files.
 - The running product, when one exists: screenshots at 390 px and 1440 px before proposing change.
-- Template: `.ship-anything/templates/DESIGN.md`. Worked example: `docs/guides/example-design-spec.md`.
+- Template: `.ship-anything/templates/DESIGN.md`. Worked example: `.ship-anything/templates/DESIGN.example.md`.
 
 ## Procedure
 

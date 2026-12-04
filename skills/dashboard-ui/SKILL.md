@@ -82,8 +82,8 @@ Do not use when:
     on the affected row only.
 11. **Cover every state** per region: loading, empty, error with retry, success, disabled,
     permission-denied.
-12. **Verify in a browser** against the real API (or a seeded dev database) at 375, 768,
-    1280 and 1440+ widths; record screenshots of each state you could trigger and list the
+12. **Verify in a browser** against the real API (or a seeded dev database) at 1440, 1024, 768, 390
+    and 320 px; record screenshots of each state you could trigger and list the
     ones you could not.
 
 ## Decision rules
@@ -130,7 +130,7 @@ Do not use when:
 - No fake auth: role checks read the real session; the API enforces them.
 - Each region has loading, empty, error, success, disabled and permission-denied states.
 - Filters, sort and paging survive reload and back navigation.
-- Tables usable at 375 px without page-level horizontal scroll (column priority or card
+- Tables usable at 390 px (and 320) without page-level horizontal scroll (column priority or card
   layout); keyboard can reach sort headers, row menus and bulk actions.
 - Charts have a text alternative; contrast meets WCAG 2.2 AA; targets ≥ 24×24 CSS px (2.5.8).
 - No layout shift when data arrives (reserved heights, skeletons sized like content).

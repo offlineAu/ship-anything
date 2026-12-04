@@ -6,7 +6,7 @@
 > The single source for visual decisions. Tokens are normative; prose is guidance. Code and specs
 > reference token names, never raw values. Token source: <tables in this file | path to token files>.
 > Skill: `frontend-design-direction`. Checklists: `skills/frontend-design-direction/references/`.
-> Worked example: `docs/guides/example-design-spec.md`.
+> Worked example: `.ship-anything/templates/DESIGN.example.md`.
 
 ## Overview
 - **Product and users:** who uses it, where, on which devices, in what situation.

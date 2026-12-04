@@ -86,7 +86,7 @@ Existing skills remain the base: `ui-ux-design`, `design-system-engineering`, `i
 | Design quality and generic-output check | `skills/frontend-design-direction/references/` | design-director |
 | Visual QA checklist and critique rubric | `skills/design-critique/references/` | frontend-qa-reviewer, design-director |
 | Frontend production checklist | `skills/frontend-development/references/production-checklist.md` | frontend-agent |
-| Example design specification | [docs/guides/example-design-spec.md](../guides/example-design-spec.md) | everyone |
+| Example design specification | [.ship-anything/templates/DESIGN.example.md](../../.ship-anything/templates/DESIGN.example.md) | everyone |
 
 ## Release gate
 

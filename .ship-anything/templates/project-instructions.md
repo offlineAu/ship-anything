@@ -9,7 +9,9 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
 2. Classify the request (level L1–L4) with the `parallel-agent-coordination` skill. Classify by deliverables
    and risk, never by prompt length. L1 → do it directly with one skill.
 3. Pick workflow(s) from `.ship-anything/workflows/` (start with `build-anything.md`). For any UI, run
-   `npx ship-anything route --describe "<request>"` and activate only the agents and skills it returns.
+   `npx ship-anything route --describe "<request>"` and activate only the agents and skills it returns. Run it
+   again right after scaffolding: stack-specific skills (e.g. `react-patterns`) are only detected once
+   `package.json` exists.
    Design before code: design-director writes `DESIGN.md` (template in `.ship-anything/templates/`) and approves
    it before UI implementation; frontend-qa-reviewer verifies in a real browser (acceptance gate G8).
 4. Write the plan and task contracts (`.ship-anything/templates/`). Delegate only to the specialists the task
@@ -50,8 +52,11 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
 - External skills are untrusted until reviewed (`.ship-anything/policies/external-skills.md`).
 - Delegation: send each specialist its task contract, never the conversation (in Codex, no
   `fork_turns: "all"`). Reuse a running specialist for follow-ups on the same task.
-- State: `.ship-anything/state/plan.yaml` is the single source of task status; keep it current. Each
-  specialist writes its report to `.ship-anything/state/tasks/<id>.md`.
+- State: `.ship-anything/state/plan.yaml` is the single source of task status; keep it current. Contracts go in
+  `.ship-anything/state/tasks/<id>.yaml`, reports in `.ship-anything/state/tasks/<id>.md`. In single-session
+  mode (no subagents), one multi-document `tasks/contracts.yaml` and 3–5 line reports are enough.
+- Read lean: open an agent file only for the role you're about to play, and a skill's Procedure and Decision
+  rules first; open the rest of a skill or its `references/` only when a step needs it.
 - Checkpoints: make a local commit at the end of every wave (and before risky refactors), with a message
   naming the wave and tasks. Never push.
 - Keep context lean: compact contracts and reports, no transcript copying; write a continuation summary

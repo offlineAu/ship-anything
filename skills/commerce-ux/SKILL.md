@@ -87,7 +87,7 @@ Do not use when:
     fields (`inputmode`), one column forms.
 11. **Verify end to end** in a browser against the real backend with the provider in test
     mode: complete a purchase, a declined card, an out-of-stock change, and a reload on
-    confirmation. Capture screenshots at 375, 768, 1280 and 1440+.
+    confirmation. Capture screenshots at 1440, 1024, 768 and 390 px (plus 320 for dense layouts).
 
 ## Decision rules
 

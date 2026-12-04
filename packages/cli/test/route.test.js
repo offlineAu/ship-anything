@@ -93,3 +93,13 @@ test('domain skills are assigned to an owner, and feature skills go to the agent
   assert.equal(owner('react-patterns'), 'frontend-agent');
   assert.ok(!res.unassigned.includes('dashboard-ui'));
 });
+
+test('regression: the Tallyroom benchmark brief routes to saas-dashboard with backend owners', () => {
+  const brief = 'Build Tallyroom, a web app where small teams submit expenses and managers approve them. Employees sign in; managers see a team queue table with sorting, filters and pagination; an overview page with real KPIs and one chart.';
+  const { res } = route(['--describe', brief]);
+  assert.equal(res.types[0].id, 'saas-dashboard');
+  const owner = (s) => res.assignments.find((a) => a.skills.includes(s))?.agent;
+  assert.equal(owner('dashboard-ui'), 'frontend-agent', 'the implementer owns dashboard patterns');
+  assert.equal(owner('authentication-and-authorization'), 'backend-agent');
+  assert.ok(owner('api-development'));
+});

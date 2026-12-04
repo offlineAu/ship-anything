@@ -9,7 +9,7 @@ max_skills_per_task: 3
 # a second type is added only when it scores as high as the first.
 project_types:
   saas-dashboard:
-    keywords: [dashboard, saas, admin, analytics, crm, back office, backoffice, portal, internal tool, b2b, management platform, enterprise, reporting, data-heavy, tables]
+    keywords: [dashboard, saas, admin, analytics, crm, back office, backoffice, portal, internal tool, b2b, management platform, enterprise, reporting, data-heavy, table, queue, approval, approve, workflow, inbox, kpi, team, manager, expense, invoice, ticket, record]
     agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
     skills: [frontend-design-direction, ui-ux-design, design-system-engineering, dashboard-ui, accessibility-engineering, frontend-development, playwright-cli-testing]
     optional: [interaction-design, performance-optimization, design-critique]
@@ -33,6 +33,11 @@ project_types:
     agents: [design-director, threejs-agent, frontend-agent, motion-agent, frontend-qa-reviewer]
     skills: [frontend-design-direction, threejs-production, 3d-product-production, motion-design, responsive-design, performance-optimization, playwright-cli-testing]
     optional: [scroll-storytelling, chrome-devtools-debugging]
+  web-app:
+    keywords: [web app, webapp, app, sign in, login, account, user, submit, track]
+    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [frontend-design-direction, ui-ux-design, interaction-design, frontend-development, accessibility-engineering, playwright-cli-testing]
+    optional: [design-critique, performance-optimization]
   redesign:
     keywords: [redesign, revamp, refresh the ui, modernize the ui, improve the design, looks dated, ui audit, ux audit, make it look better, polish]
     agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
@@ -56,6 +61,14 @@ features:
   forms:
     keywords: [form, forms, checkout, signup, onboarding, wizard]
     skills: [interaction-design]
+  auth:
+    keywords: [sign in, login, log in, auth, authentication, account, role, permission, manager, admin, password]
+    agents: [backend-agent, security-agent]
+    skills: [authentication-and-authorization]
+  data:
+    keywords: [api, database, persist, crud, save, order, stock, inventory, submit, approve, seed]
+    agents: [backend-agent, database-agent]
+    skills: [api-development, database-engineering]
   data-viz:
     keywords: [chart, charts, graph, kpi, metrics, visualization]
     skills: [dashboard-ui]

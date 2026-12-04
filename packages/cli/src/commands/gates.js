@@ -19,23 +19,28 @@ export async function run(args, opts) {
 
   if (opts.rerun) {
     const cmds = rerunnable(loaded.doc);
+    const unique = [...new Set(cmds.map((c) => c.command))];
     if (!cmds.length) ui.info('No evidence commands are marked `rerun: true`.');
     else {
-      ui.heading('Re-running recorded evidence commands');
-      for (const c of cmds) ui.line(`  ${c.gate}/${c.check}: ${c.command}`);
-      const ok = opts.yes || await confirm(`Run these ${cmds.length} command(s) in ${root}?`);
-      if (!ok) { ui.warn('Not re-run. Pass --yes to run non-interactively.'); }
-      else {
-        for (const c of cmds) {
-          const r = spawnSync(c.command, { cwd: root, shell: true, encoding: 'utf8', timeout: 15 * 60 * 1000 });
+      ui.heading(`Re-running ${unique.length} recorded evidence command(s) (${cmds.length} checks)`);
+      for (const c of unique) ui.line(`  ${c}`);
+      const ok = opts.yes || await confirm(`Run these ${unique.length} command(s) in ${root}?`);
+      if (!ok) {
+        // A requested verification that didn't happen must not end in a DELIVERED verdict.
+        ui.warn('Not re-run (no confirmation; pass --yes in non-interactive shells).');
+        result.rerunSkipped = true;
+        if (result.verdict === 'DELIVERED') result.verdict = 'NOT_DELIVERED';
+      } else {
+        for (const command of unique) {
+          const r = spawnSync(command, { cwd: root, shell: true, encoding: 'utf8', timeout: 15 * 60 * 1000 });
           const code = r.status ?? 'timeout';
-          const same = code === 0;
-          ui[same ? 'ok' : 'error'](`${c.command} → exit ${code}${same ? '' : ` (recorded ${c.recorded})`}`);
-          if (!same) {
+          ui[code === 0 ? 'ok' : 'error'](`${command} → exit ${code}`);
+          if (code === 0) continue;
+          for (const c of cmds.filter((x) => x.command === command)) {
             const g = result.gates.find((x) => x.id === c.gate); const ch = g?.checks.find((x) => x.id === c.check);
-            if (ch) { ch.effective = 'FAIL'; ch.why.push(`re-run of "${c.command}" exited ${code}`); g.effective = 'FAIL'; }
-            result.verdict = 'NOT_DELIVERED';
+            if (ch) { ch.effective = 'FAIL'; ch.why.push(`re-run of "${command}" exited ${code} (recorded ${c.recorded})`); g.effective = 'FAIL'; }
           }
+          result.verdict = 'NOT_DELIVERED';
         }
       }
     }
@@ -53,7 +58,7 @@ export async function run(args, opts) {
     }
   }
   for (const w of result.warnings) ui.warn(w);
-  const label = { DELIVERED: 'DELIVERED: every gate passed with evidence', BLOCKED: 'BLOCKED: no failures, but external blockers remain', NOT_DELIVERED: 'NOT DELIVERED: gates are failing or pending' }[result.verdict];
+  const label = result.rerunSkipped ? 'NOT DELIVERED: --rerun was requested but the commands were not executed' : { DELIVERED: 'DELIVERED: every gate passed with evidence', BLOCKED: 'BLOCKED: no failures, but external blockers remain', NOT_DELIVERED: 'NOT DELIVERED: gates are failing or pending' }[result.verdict];
   (result.verdict === 'DELIVERED' ? ui.ok : result.verdict === 'BLOCKED' ? ui.warn : ui.error)(label);
   return EXIT[result.verdict];
 }

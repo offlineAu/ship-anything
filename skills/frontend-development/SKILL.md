@@ -72,7 +72,7 @@ Do not use when:
 9. **Test.** Unit-test logic. Component-test interactive pieces (Testing Library). Add at
    least one end-to-end test per critical user flow (Playwright or the existing tool).
 10. **Verify in a browser.** Start the dev or preview server. Load each changed route at
-    mobile (~375px) and desktop widths, check the console for errors, and capture
+    the standard widths (1440, 1024, 768 and 390 px (plus 320 for dense layouts)), check the console for errors, and capture
     screenshots as evidence.
 11. **Report** using `.ship-anything/templates/agent-report.md`. List only the commands you
     actually ran.

@@ -112,5 +112,20 @@ test('--rerun catches evidence that no longer reproduces', () => {
   assert.equal(cli(['gates'], dir).code, 0, 'recorded evidence alone looks fine');
   const r = cli(['gates', '--rerun', '--yes'], dir);
   assert.equal(r.code, 1, r.out);
-  assert.match(r.out, /exit 1 \(recorded 0\)/);
+  assert.match(r.out, /exit 1/);
+  assert.match(r.out, /NOT DELIVERED/);
+});
+
+test('--rerun without confirmation is not DELIVERED, and identical commands run once', () => {
+  const dir = passingProject((doc) => {
+    for (const id of ['unit-tests', 'integration-tests', 'e2e-tests']) {
+      check(doc, id).evidence = [{ command: 'node -e "process.exit(0)"', exit_code: 0, result: 'ok', run_at: '2026-12-04', rerun: true }];
+    }
+  });
+  const skipped = cli(['gates', '--rerun'], dir);
+  assert.equal(skipped.code, 1, skipped.out);
+  assert.match(skipped.out, /--rerun was requested but the commands were not executed/);
+  const ran = cli(['gates', '--rerun', '--yes'], dir);
+  assert.equal(ran.code, 0, ran.out);
+  assert.match(ran.out, /Re-running 1 recorded evidence command\(s\) \(3 checks\)/);
 });

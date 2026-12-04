@@ -42,7 +42,8 @@ export function buildOps(root, target, agentIds, profileNames = ['full']) {
   const skills = listSkills(root).filter((s) => s.data && !disabled.has(s.id));
   const native = profile.full ? skills : skills.filter((s) => profile.skills.has(s.id));
   const library = profile.full ? [] : skills.filter((s) => !profile.skills.has(s.id));
-  const skillDirs = [...new Set([...agentIds.map((id) => ADAPTERS[id].skillsDir), '.agents/skills'])];
+  // Only the skill directories the installed agents actually read (Claude Code reads .claude/skills only).
+  const skillDirs = [...new Set(agentIds.map((id) => ADAPTERS[id].skillsDir))];
   for (const dir of skillDirs) {
     for (const s of native) copyTree(s.dir, path.posix.join(dir, s.id));
   }
@@ -98,6 +99,19 @@ const GITIGNORE = [
   '.env',
   '.env.*',
   '!.env.example',
+  '# Dependencies, build output and test artifacts (never commit these)',
+  'node_modules/',
+  'dist/',
+  'build/',
+  'coverage/',
+  'test-results/',
+  'playwright-report/',
+  '# Local SQLite databases (commit migrations and seeds, not data files)',
+  '*.sqlite',
+  '*.sqlite3',
+  '*.db',
+  '*.db-shm',
+  '*.db-wal',
 ].join('\n');
 
 const STATE_README = `# .ship-anything/state
