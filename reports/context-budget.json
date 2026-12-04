@@ -1,55 +1,55 @@
 {
   "method": "static instruction volume; tokens estimated as bytes/4",
   "counts": {
-    "agents": 22,
-    "skills": 63,
+    "agents": 24,
+    "skills": 69,
     "workflows": 15
   },
   "baseline": {
-    "bytes": 693734,
-    "est_tokens": 173434
+    "bytes": 776486,
+    "est_tokens": 194122
   },
   "startup": {
-    "bytes": 31577,
-    "est_tokens": 7894,
-    "pct_of_baseline": 4.6
+    "bytes": 36342,
+    "est_tokens": 9086,
+    "pct_of_baseline": 4.7
   },
   "startup_by_profile": {
     "full": {
-      "skills": 63,
-      "agents": 22,
-      "bytes": 38570,
-      "est_tokens": 9643
+      "skills": 69,
+      "agents": 24,
+      "bytes": 44135,
+      "est_tokens": 11034
     },
     "web": {
-      "skills": 42,
-      "agents": 18,
-      "bytes": 27810,
-      "est_tokens": 6953
+      "skills": 47,
+      "agents": 20,
+      "bytes": 32891,
+      "est_tokens": 8223
     },
     "mobile": {
-      "skills": 39,
-      "agents": 17,
-      "bytes": 26285,
-      "est_tokens": 6571
+      "skills": 43,
+      "agents": 19,
+      "bytes": 30730,
+      "est_tokens": 7683
     },
     "desktop": {
-      "skills": 39,
-      "agents": 17,
-      "bytes": 26238,
-      "est_tokens": 6560
+      "skills": 43,
+      "agents": 19,
+      "bytes": 30683,
+      "est_tokens": 7671
     },
     "creative": {
-      "skills": 46,
-      "agents": 20,
-      "bytes": 30123,
-      "est_tokens": 7531
+      "skills": 49,
+      "agents": 22,
+      "bytes": 34174,
+      "est_tokens": 8544
     },
     "reverse": {
-      "skills": 39,
-      "agents": 16,
-      "bytes": 25992,
-      "est_tokens": 6498
+      "skills": 44,
+      "agents": 18,
+      "bytes": 30870,
+      "est_tokens": 7718
     }
   },
   "per_task": {
@@ -60,8 +60,8 @@
       "frontend-development",
       "responsive-design"
     ],
-    "bytes": 75125,
-    "est_tokens": 18781,
-    "pct_of_baseline": 10.8
+    "bytes": 81886,
+    "est_tokens": 20472,
+    "pct_of_baseline": 10.5
   }
 }

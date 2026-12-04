@@ -5,6 +5,8 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-04
+
 ### Added
 - Frontend excellence system: `ship-anything route` skill router (project type, features, detected stack),
   `design-director` and `frontend-qa-reviewer` agents (ux-agent refocused as UI/UX architect), six skills
@@ -18,6 +20,18 @@ versioning: [Semantic Versioning](https://semver.org/).
   re-executes recorded commands. Verdicts DELIVERED / BLOCKED / NOT DELIVERED (exit 0 / 3 / 1).
 - Policy `acceptance-gates.md` and template `acceptance.yaml`; orchestrator ACCEPT step; release workflow
   requires a DELIVERED (or externally BLOCKED) verdict before asking to deploy.
+
+### Changed
+- Router-driven design wave in the orchestrator; UI workflows require `design-director` and
+  `frontend-qa-reviewer`; standard review widths 1440/1024/768/390 (+ DESIGN.md minimum).
+- Install profiles preload their router project types' skills; `.agents/skills` is written only for agents
+  that read it; the managed `.gitignore` block ignores dependencies, build/test output and SQLite files.
+- Precedence rule: user request > project DESIGN.md/ADRs > skill defaults.
+
+### Fixed
+- Issues found by two benchmark builds and their independent reviews (`reports/frontend-benchmark.md`):
+  router keyword gaps, `gates --rerun` duplicate runs and skipped-rerun verdict, commerce offline settlement,
+  inconsistent paths and owners, missing checks for adversarial states, focus loss, forged credentials.
 
 ## [0.1.1] - 2026-11-29
 

@@ -26,27 +26,27 @@ compares a naive baseline (every agent, skill and workflow in context) with star
 skill metadata) and a typical task (orchestrator, one specialist, its required skills and one workflow).
 Tokens are **estimated as bytes/4**, not counted with a model tokenizer.
 
-Measured with `node scripts/benchmark/context-budget.mjs` on 2026-11-28 (22 agents, 63 skills, 15 workflows).
+Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-04 (24 agents, 69 skills, 15 workflows).
 This is a static measure of instruction volume, with tokens **estimated** as bytes/4:
 
 | Scenario | Est. tokens | % of load-everything baseline |
 |---|---|---|
-| Baseline: every agent + skill + workflow in context | 173,434 | 100% |
-| Startup: instruction block + skill names/descriptions | 7,894 | 4.6% |
-| Typical task: frontend-agent + web-app workflow + required skills | 18,781 | 10.8% |
-| Typical task: backend-agent + fullstack-platform | 19,974 | 11.5% |
-| Typical task: video-agent + video-production | 16,494 | 9.5% |
+| Baseline: every agent + skill + workflow in context | 194,122 | 100% |
+| Startup: instruction block + skill names/descriptions | 9,086 | 4.7% |
+| Typical task: frontend-agent + web-app workflow + required skills | 20,472 | 10.5% |
+| Typical task: backend-agent + fullstack-platform | 21,599 | 11.1% |
+| Typical task: video-agent + video-production | 18,045 | 9.3% |
 
 Startup by install profile (`init --profile`), counting skill **and** agent metadata the host preloads:
 
 | Profile | Native skills | Native agents | Est. startup tokens |
 |---|---|---|---|
-| full (default) | 63 | 22 | 9,643 |
-| web | 42 | 18 | 6,953 (−28%) |
-| mobile | 39 | 17 | 6,571 (−32%) |
-| desktop | 39 | 17 | 6,560 (−32%) |
-| creative | 46 | 20 | 7,531 (−22%) |
-| reverse | 39 | 16 | 6,498 (−33%) |
+| full (default) | 69 | 24 | 11,034 |
+| web | 47 | 20 | 8,223 (−25%) |
+| mobile | 43 | 19 | 7,683 (−30%) |
+| desktop | 43 | 19 | 7,671 (−30%) |
+| creative | 49 | 22 | 8,544 (−23%) |
+| reverse | 44 | 18 | 7,718 (−30%) |
 
 Raw output: `reports/context-budget.json`.
 
