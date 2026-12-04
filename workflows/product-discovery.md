@@ -21,7 +21,8 @@ Discovery is bounded: it ends with a brief, not with research for its own sake.
 
 ## When to use
 
-- L3/L4 request with no `docs/product-brief.md`.
+- L3/L4 request with no `docs/product-brief.md` AND no stated users, flows or acceptance criteria
+  (if the request already states them, write the brief directly from it; see "Do not use when").
 - Request names an outcome ("an app for restaurants") but not users, core flows or MVP.
 - A clone or improvement request where the target scope is unclear.
 

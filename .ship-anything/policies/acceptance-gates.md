@@ -35,7 +35,10 @@ something written at the end.
 - Mark commands that are safe to repeat with `rerun: true`. `ship-anything gates --rerun` executes them
   again and fails any check whose result no longer reproduces.
 - Evidence is gathered by an agent other than the implementer wherever the host supports subagents
-  (`qa-agent` for G3/G4, `security-agent` for G5, `release-agent` for G6/G7).
+  (`qa-agent` for G3/G4, `security-agent` for G5, `release-agent` for G6/G7, `frontend-qa-reviewer` for G8).
+- **Single-session mode** (one agent plays every role): verification must come from a clean state (fresh clone,
+  fresh database, new browser profile), every evidence item says `single-session` in its `result`, and the
+  handoff recommends an independent review, because an agent can't reliably catch its own blind spots.
 
 ## Verdicts
 

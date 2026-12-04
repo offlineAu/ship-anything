@@ -88,7 +88,8 @@ gates:
       - { id: fresh-setup, check: "A developer can install, configure, initialise the DB, run, test and build from the docs alone (fresh-clone run)", status: PENDING, evidence: [] }
   # Frontend release gate: for any product with a user interface. Mark the whole gate's checks
   # NOT_APPLICABLE (with a reason) only when the product has no UI. Evidence: DESIGN.md, screenshots at
-  # 1440/1024/768/390, Playwright reports, axe and performance reports (see the frontend-qa-reviewer agent).
+  # 1440/1024/768/390 under reports/frontend-qa/<date>/, Playwright reports, axe and performance reports
+  # (see the frontend-qa-reviewer agent).
   G8_frontend:
     title: Frontend release
     checks:

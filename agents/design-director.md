@@ -42,7 +42,8 @@ precisely enough that any implementer produces the same result, and never a defa
    check in `frontend-design-direction` and record why any common pattern (purple gradient,
    three-card row, glassmorphism, glow) is used.
 4. Define the system as tokens, not scattered values, and check every text/background pair
-   for contrast (tool + result recorded).
+   for contrast (tool + result recorded). If the app isn't scaffolded yet, keep the tokens in a
+   fenced block in DESIGN.md; frontend-agent creates the token file from it at scaffold time.
 5. Specify the responsive intent per breakpoint (what changes, not just what shrinks) and
    the motion personality (where motion helps: feedback, hierarchy, story; where it doesn't).
 6. Hand the approved DESIGN.md to ux-agent, frontend-agent, motion-agent and threejs-agent.

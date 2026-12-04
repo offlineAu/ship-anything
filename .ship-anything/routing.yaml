@@ -66,7 +66,7 @@ features:
     agents: [backend-agent, security-agent]
     skills: [authentication-and-authorization]
   data:
-    keywords: [api, database, persist, crud, save, order, stock, inventory, submit, approve, seed]
+    keywords: [api, database, persist, crud, save, order, stock, inventory, submit, approve, seed, checkout, cart, booking]
     agents: [backend-agent, database-agent]
     skills: [api-development, database-engineering]
   data-viz:
@@ -78,10 +78,10 @@ stacks:
   react:      { npm: [react], skills: [react-patterns] }
   next:       { npm: [next], skills: [react-patterns] }
   remix:      { npm: ["@remix-run/react", "react-router"], skills: [react-patterns] }
-  vue:        { npm: [vue, nuxt], skills: [] }
-  svelte:     { npm: [svelte, "@sveltejs/kit"], skills: [] }
-  angular:    { npm: ["@angular/core"], skills: [] }
-  astro:      { npm: [astro], skills: [] }
+  vue:        { npm: [vue, nuxt], skills: [library-docs-lookup] }
+  svelte:     { npm: [svelte, "@sveltejs/kit"], skills: [library-docs-lookup] }
+  angular:    { npm: ["@angular/core"], skills: [library-docs-lookup] }
+  astro:      { npm: [astro], skills: [library-docs-lookup] }
   tailwind:   { npm: [tailwindcss], skills: [] }
   shadcn:     { files: [components.json], skills: [] }
   three:      { npm: [three, "@react-three/fiber"], skills: [threejs-production] }

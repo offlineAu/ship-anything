@@ -65,7 +65,7 @@ Do not use when:
 8. **Keyboard model.** Shortcuts discoverable (menu hints, `?` overlay), not overriding
    browser/assistive-tech keys, scoped to context, documented.
 9. **Write the spec.** For each component/flow: states table, events, copy, timing
-   (reference motion tokens), keyboard map, edge cases. Store in `docs/design/interactions/`.
+   (reference motion tokens), keyboard map, edge cases. Store in `docs/ux/interactions/`.
 10. **Validate.** Prototype or test in the running app; walk each failure path; record
     what was exercised.
 
@@ -103,7 +103,7 @@ Do not use when:
 
 ## Outputs
 
-- Flow diagrams and state tables in `docs/design/interactions/`.
+- Flow diagrams and state tables in `docs/ux/interactions/`.
 - Keyboard map and copy for states.
 - Review findings when assessing an implementation.
 - Agent report per `.ship-anything/templates/agent-report.md`.

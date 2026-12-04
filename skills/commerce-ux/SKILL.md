@@ -83,10 +83,11 @@ Do not use when:
    loading above the fold, reserved aspect ratio to prevent CLS. Lazy-load the rest.
    Measure LCP, INP and CLS (good: ≤ 2.5 s, ≤ 200 ms, ≤ 0.1 at p75) and report lab vs field.
 10. **Mobile first.** Primary actions in the thumb zone (sticky Add to cart / Continue bar
+    unless DESIGN.md rules out sticky elements; the project's DESIGN.md wins over skill defaults;
     on small screens that does not cover focused fields), numeric keyboards for numeric
     fields (`inputmode`), one column forms.
 11. **Verify end to end** in a browser against the real backend with the provider in test
-    mode: complete a purchase, a declined card, an out-of-stock change, and a reload on
+    mode (or, for offline settlement, the awaiting-payment order flow): complete a purchase, a declined card, an out-of-stock change, and a reload on
     confirmation. Capture screenshots at 1440, 1024, 768 and 390 px (plus 320 for dense layouts).
 
 ## Decision rules
@@ -96,6 +97,7 @@ Do not use when:
 | Account required before purchase? | No, unless the business requires it (e.g. regulated goods); offer account creation after the order |
 | Card form | Provider-hosted fields or redirect; never collect raw card data in your own inputs |
 | Payment not yet integrated | The checkout is not done; do not stub a success page in production paths |
+| Offline settlement by design (pay on pickup, bank transfer, invoice) | A valid checkout: the order is real and stock is reserved, the page says plainly that no payment was taken and how to pay, and order status starts as awaiting payment. Verify that instead of a card flow |
 | Price or stock changed between cart and payment | Block submission, show what changed, ask the user to confirm |
 | Variant unavailable | Show it as unavailable (not hidden) with a reason; offer back-in-stock only if the backend supports it |
 | Discount code field | Collapsed behind a link so it does not send shoppers hunting for codes |

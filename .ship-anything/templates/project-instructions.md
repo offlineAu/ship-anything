@@ -55,6 +55,8 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
 - State: `.ship-anything/state/plan.yaml` is the single source of task status; keep it current. Contracts go in
   `.ship-anything/state/tasks/<id>.yaml`, reports in `.ship-anything/state/tasks/<id>.md`. In single-session
   mode (no subagents), one multi-document `tasks/contracts.yaml` and 3–5 line reports are enough.
+- Precedence: the user's request > the project's `DESIGN.md` and ADRs > skill defaults. When a skill default
+  is overridden, say so in one line in the report.
 - Read lean: open an agent file only for the role you're about to play, and a skill's Procedure and Decision
   rules first; open the rest of a skill or its `references/` only when a step needs it.
 - Checkpoints: make a local commit at the end of every wave (and before risky refactors), with a message

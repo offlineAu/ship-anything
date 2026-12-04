@@ -2,6 +2,9 @@
 // native directories (whose skill descriptions the host loads at every session start). Every
 // other skill is still copied to .ship-anything/skills/ as an on-demand library that agents read
 // by path only when a task contract names it, so nothing is lost and startup context stays small.
+import fs from 'node:fs';
+import path from 'node:path';
+import YAML from 'yaml';
 import { listAgents, listSkills, listWorkflows } from './content.js';
 
 // Workflows are not expanded through `composes` on purpose: fullstack-platform composes
@@ -13,6 +16,14 @@ export const PROFILES = {
   desktop: ['desktop-app', 'improve-existing-project'],
   creative: ['website', '3d-product', 'video-production'],
   reverse: ['reverse-engineer', 'clone-existing-product', 'legacy-modernization', 'improve-existing-project'],
+};
+// Router project types whose core skills each profile preloads (see .ship-anything/routing.yaml).
+const PROFILE_TYPES = {
+  web: ['saas-dashboard', 'ecommerce', 'marketing-site', 'web-app'],
+  mobile: ['web-app'],
+  desktop: ['web-app'],
+  creative: ['creative-site', '3d-product', 'marketing-site'],
+  reverse: ['redesign'],
 };
 const CORE_WORKFLOWS = ['build-anything', 'product-discovery', 'security-remediation', 'production-release'];
 const CORE_AGENTS = ['orchestrator', 'qa-agent', 'security-agent', 'documentation-agent', 'release-agent'];
@@ -41,6 +52,15 @@ export function resolveProfile(root, names) {
   }
   for (const s of listSkills(root).filter((x) => x.data)) {
     if (CORE_CATEGORIES.includes(s.data.metadata?.category)) skills.add(s.id);
+  }
+  const routingFile = path.join(root, '.ship-anything/routing.yaml');
+  if (fs.existsSync(routingFile)) {
+    const routing = YAML.parse(fs.readFileSync(routingFile, 'utf8'));
+    for (const t of names.flatMap((n) => PROFILE_TYPES[n] ?? [])) {
+      const def = routing.project_types?.[t];
+      for (const s of def?.skills ?? []) skills.add(s);
+      for (const a of def?.agents ?? []) agents.add(a);
+    }
   }
   return { full: false, agents, skills };
 }

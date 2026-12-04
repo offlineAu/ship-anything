@@ -1,6 +1,7 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { findContentRoot } from '../lib/content.js';
-import { route } from '../lib/router.js';
+import { route, loadRouting, scoreTypes } from '../lib/router.js';
 import { ui } from '../lib/ui.js';
 
 export async function run(args, opts) {
@@ -12,11 +13,18 @@ export async function run(args, opts) {
   if (opts.json) { console.log(JSON.stringify(r, null, 2)); return r.unknown.length ? 2 : 0; }
   ui.heading('ship-anything route');
   ui.info(`project type: ${r.types.length ? r.types.map((t) => `${t.id} (${t.matched.join(', ')})`).join(' + ') : 'none matched; pass --type or a clearer --describe'}`);
+  if (!opts.type && describe) {
+    const also = scoreTypes(loadRouting(findContentRoot()), describe).filter((t) => t.score > 0 && !r.types.some((x) => x.id === t.id)).slice(0, 2);
+    if (also.length) ui.info(`also matched: ${also.map((t) => `${t.id} (${t.matched.join(', ')})`).join(', ')}; pass --type to combine`);
+  }
   if (r.features.length) ui.info(`features: ${r.features.map((f) => f.id).join(', ')}`);
   ui.info(`stack: ${Object.keys(r.stack.detected).length ? Object.entries(r.stack.detected).map(([k, v]) => `${k} (${v.via.join(', ')})`).join(', ') : 'nothing detected'}${r.stack.manifests.length ? ` · from ${r.stack.manifests.join(', ')}` : ''}`);
   ui.line('');
   ui.line(`Activate (max ${r.cap} skills per task contract):`);
-  for (const a of r.assignments) ui.line(`  ${a.agent.padEnd(22)} ${a.skills.join(', ') || '(no routed skills)'}${a.deferred.length ? `  · later: ${a.deferred.join(', ')}` : ''}`);
+  const onDemand = (id) => fs.existsSync(path.join(projectRoot, '.ship-anything/skills', id));
+  const label = (id) => (onDemand(id) ? `${id}*` : id);
+  for (const a of r.assignments) ui.line(`  ${a.agent.padEnd(22)} ${a.skills.map(label).join(', ') || '(no routed skills)'}${a.deferred.length ? `  · later: ${a.deferred.map(label).join(', ')}` : ''}`);
+  if (r.skills.some((s) => onDemand(s.id))) ui.line('  * not preloaded by this install profile: read .ship-anything/skills/<name>/SKILL.md when the task starts');
   if (r.unassigned.length) ui.line(`  unassigned (orchestrator decides): ${r.unassigned.join(', ')}`);
   if (opts.verbose) { ui.line(''); for (const s of r.skills) ui.line(`  ${s.id.padEnd(28)} ← ${s.reasons.join('; ')}`); }
   if (r.unknown.length) { ui.warn(`routing.yaml references unknown agents/skills: ${r.unknown.join(', ')}`); return 2; }

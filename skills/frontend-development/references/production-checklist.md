@@ -102,3 +102,15 @@ For every data view and every mutation:
 - [ ] Changed routes loaded from the production build (or preview) with no console errors
       or hydration warnings.
 - [ ] Commands and outputs recorded in the agent report.
+
+## Field-tested additions (from SHIP ANYTHING benchmarks)
+
+- [ ] **Hydration races:** input typed or clicks made before the page finishes hydrating are not lost. Either
+      forms work without JS (progressive enhancement) or inputs stay disabled until hydrated. Test by typing
+      immediately after load with CPU throttling.
+- [ ] **Dev vs production differences:** framework protections that only run in production builds (e.g.
+      SvelteKit's CSRF origin check doesn't run under `vite dev`; dev proxies rewrite `Host`/`Origin`) are
+      tested against the production build, and dev mode still works (sign-in through the dev proxy).
+- [ ] **Ports and origins are configurable:** `PORT`/`ORIGIN` (or equivalent) documented; a busy default
+      port doesn't break `dev` or `start`.
+
