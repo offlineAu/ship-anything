@@ -43,12 +43,17 @@ release gate needs.
    network panel: a "save" without a request, or a request answered by a mock in a production
    build, is a blocker.
 3. Force each state: empty data, slow network, API error (500 and network failure),
-   validation errors, unauthorised user. Record what the UI shows.
+   validation errors, unauthorised user. Record what the UI shows. Then the adversarial cases
+   happy-path testing misses (all found missing in a benchmark): out-of-range or stale URL params
+   (`?page=99`, invalid dates), session expiry in the middle of a form (draft kept?), impossible
+   filter combinations entered through the UI, a slow refetch (old rows must not sit under new
+   filters), the API going down mid-session, over-long input, and direct deep links to every route.
 4. Capture screenshots per page per width, reduced-motion and dark theme where relevant.
 5. Run an automated accessibility scan (axe via Playwright when available), then a
    keyboard-only pass: order, visible focus, dialog focus trap and return, error announcements.
-6. Measure performance with Lighthouse or DevTools traces where available. State the device
-   and throttling used.
+6. Measure performance with Lighthouse (mobile preset) or a DevTools trace with 4× CPU and slow-4G
+   throttling. Unthrottled localhost numbers are not evidence for the performance check; state the
+   device and throttling used.
 7. Collect console errors and failed requests for every page.
 8. Score the rendered UI against DESIGN.md (`design-critique`); flag generic or inconsistent output.
 9. File findings (severity, page, width, screenshot, expected vs actual), re-test fixes, and

@@ -17,7 +17,7 @@ something written at the end.
 |---|---|
 | G1 Requirements | Every requested feature is listed in the feature matrix with acceptance criteria and dependencies; nothing was dropped without the user seeing it (DESCOPED tasks carry a reason in `plan.yaml` and `decisions.md`) |
 | G2 Implementation | Real frontend, backend, database and business logic exist where the brief needs them; integrations are real or explicitly BLOCKED; no demo-only code path is reachable in production builds |
-| G3 Functionality | Critical journeys, forms, persistence, authentication, authorization, CRUD, error handling and external integrations are exercised against the running system |
+| G3 Functionality | Critical journeys, forms, persistence, authentication, authorization, CRUD, error handling and external integrations are exercised against the running system; business rules are checked against every supported configuration (e.g. "managers can't approve their own expenses" in a team with one manager) |
 | G4 Quality | Unit, integration and end-to-end tests pass; the production build succeeds; the built artifact runs; no open critical defect |
 | G5 Security | AuthN/AuthZ, secrets, dependencies, input validation and sensitive operations reviewed (security-agent) |
 | G6 Deployment readiness | Production config, documented env vars, verified migrations, validated deploy config, health checks, rollback plan |

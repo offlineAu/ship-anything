@@ -99,9 +99,9 @@ gates:
       - { id: controls-and-forms, check: "All controls and forms work", status: PENDING, evidence: [] }
       - { id: real-api-integration, check: "Real API and backend integration verified", status: PENDING, evidence: [] }
       - { id: layouts-inspected, check: "Desktop and mobile layouts inspected", status: PENDING, evidence: [] }
-      - { id: ui-states, check: "Loading, empty, error and success states verified", status: PENDING, evidence: [] }
+      - { id: ui-states, check: "Loading, empty, error and success states verified, including adversarial cases (out-of-range URLs, session expiry mid-form, slow refetch, API down)", status: PENDING, evidence: [] }
       - { id: accessibility-reviewed, check: "Accessibility reviewed (WCAG 2.2 AA target)", status: PENDING, evidence: [] }
-      - { id: performance-reviewed, check: "Performance reviewed (LCP, INP, CLS, bundle, media, 3D)", status: PENDING, evidence: [] }
+      - { id: performance-reviewed, check: "Performance reviewed under mobile throttling (Lighthouse mobile preset or 4x CPU + slow 4G): LCP, INP, CLS, bundle, media, 3D", status: PENDING, evidence: [] }
       - { id: browser-tests, check: "Browser tests completed", status: PENDING, evidence: [] }
       - { id: visual-defects-retested, check: "Visual defects fixed and retested", status: PENDING, evidence: [] }
       - { id: no-placeholders, check: "No placeholder content or fake functionality in production paths", status: PENDING, evidence: [] }

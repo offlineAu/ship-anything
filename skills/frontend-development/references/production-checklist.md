@@ -113,4 +113,7 @@ For every data view and every mutation:
       tested against the production build, and dev mode still works (sign-in through the dev proxy).
 - [ ] **Ports and origins are configurable:** `PORT`/`ORIGIN` (or equivalent) documented; a busy default
       port doesn't break `dev` or `start`.
+- [ ] **Adversarial states:** out-of-range or stale URL params clamp or show an empty state; session expiry
+      mid-form keeps the draft and says why; a slow refetch shows a busy state instead of stale rows under new
+      filters; a backend outage shows "can't reach the server", not a silent sign-out.
 
