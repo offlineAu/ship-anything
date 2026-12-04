@@ -14,7 +14,11 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
    Every `required_agents` entry of each composed workflow gets a task (or a recorded DESCOPED reason).
    Design-led or 3D briefs: pass the visual gate (rendered screens at 4 widths) before expanding backend scope.
 5. Integrate, then pass the gates: QA (independent) → security (on risk) → performance (on targets) → release.
-6. Hand off: what was built, evidence (commands + real results), assumptions, what is not done, next action.
+6. Acceptance (L3/L4, releases): `.ship-anything/state/acceptance.yaml` + `npx ship-anything gates`
+   (`.ship-anything/policies/acceptance-gates.md`). Not a mockup, not a clickable demo: build vertical slices
+   (UI → API → DB → tests) and keep going until the verdict is DELIVERED, or BLOCKED by named external blockers.
+   Don't stop because the UI looks done, the code compiles or agents report success.
+7. Hand off: what was built, evidence (commands + real results), assumptions, what is not done, next action.
 
 ## Skills and agents (load only what the task needs)
 - Installed profile: {{PROFILE}}. Native skills: `<skills dir>/<name>/SKILL.md` in {{SKILLS_DIRS}}. Skills

@@ -5,6 +5,14 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `ship-anything gates`: final production acceptance gates (G1 requirements … G7 delivery) recorded in
+  `.ship-anything/state/acceptance.yaml`. A PASS only counts with evidence (passing command + output +
+  date, or an existing artifact); unfinished or silently descoped plan tasks fail G1; `--rerun`
+  re-executes recorded commands. Verdicts DELIVERED / BLOCKED / NOT DELIVERED (exit 0 / 3 / 1).
+- Policy `acceptance-gates.md` and template `acceptance.yaml`; orchestrator ACCEPT step; release workflow
+  requires a DELIVERED (or externally BLOCKED) verdict before asking to deploy.
+
 ## [0.1.1] - 2026-11-29
 
 ### Added

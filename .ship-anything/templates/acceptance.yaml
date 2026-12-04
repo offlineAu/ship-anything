@@ -1,0 +1,88 @@
+# .ship-anything/state/acceptance.yaml: final production acceptance record for one product.
+# Policy: .ship-anything/policies/acceptance-gates.md. Checked by: `ship-anything gates`.
+#
+# Status per check: PENDING | PASS | FAIL | BLOCKED | NOT_APPLICABLE
+#   PASS            needs at least one evidence item (below). No evidence → the CLI treats it as FAIL.
+#   FAIL            needs `reason` and the follow-up task id in `next`.
+#   BLOCKED         needs `reason` naming an EXTERNAL blocker (credentials, client decision, paid account…).
+#   NOT_APPLICABLE  needs `reason` (e.g. "no third-party integrations in scope: see brief §3").
+#
+# Evidence item: one of
+#   - command: "npm test"            # exactly what was run, from the project root
+#     exit_code: 0
+#     result: "42 passed, 0 failed"  # short excerpt of the REAL output
+#     run_at: "2026-12-04"
+#     rerun: true                    # optional: `ship-anything gates --rerun` may execute it again
+#   - artifact: "reports/e2e/summary.json"   # a file that must exist in the project
+#   - note: "..."                    # context only; a note alone never passes a check
+
+product: "<product name>"
+requirements_source: "docs/product-brief.md"   # where the original requirements live
+feature_matrix: "docs/feature-matrix.md"       # requirement → status → evidence, one row per feature
+test_report: "reports/test-report.md"
+deployment_status: "not deployed"               # or the verified environment + URL + date
+
+gates:
+  G1_requirements:
+    title: Requirements
+    checks:
+      - { id: all-features-identified, check: "All requested features identified", status: PENDING, evidence: [] }
+      - { id: acceptance-criteria, check: "Acceptance criteria documented", status: PENDING, evidence: [] }
+      - { id: dependencies, check: "Dependencies identified", status: PENDING, evidence: [] }
+      - { id: no-silent-scope-reduction, check: "No silent scope reduction", status: PENDING, evidence: [] }
+  G2_implementation:
+    title: Implementation
+    checks:
+      - { id: frontend, check: "Actual frontend implemented", status: PENDING, evidence: [] }
+      - { id: backend, check: "Actual backend implemented where required", status: PENDING, evidence: [] }
+      - { id: database, check: "Actual database integration implemented where required", status: PENDING, evidence: [] }
+      - { id: business-logic, check: "Business logic implemented", status: PENDING, evidence: [] }
+      - { id: integrations, check: "Integrations implemented", status: PENDING, evidence: [] }
+      - { id: no-demo-paths, check: "No demo-only functionality in production paths", status: PENDING, evidence: [] }
+  G3_functionality:
+    title: Functionality
+    checks:
+      - { id: critical-journeys, check: "Critical user journeys work", status: PENDING, evidence: [] }
+      - { id: forms, check: "Forms submit correctly", status: PENDING, evidence: [] }
+      - { id: persistence, check: "Data persists correctly", status: PENDING, evidence: [] }
+      - { id: authentication, check: "Authentication works", status: PENDING, evidence: [] }
+      - { id: authorization, check: "Authorization works", status: PENDING, evidence: [] }
+      - { id: crud, check: "CRUD operations work", status: PENDING, evidence: [] }
+      - { id: error-handling, check: "Error handling works", status: PENDING, evidence: [] }
+      - { id: external-integrations, check: "External integrations behave correctly", status: PENDING, evidence: [] }
+  G4_quality:
+    title: Quality
+    checks:
+      - { id: unit-tests, check: "Relevant unit tests pass", status: PENDING, evidence: [] }
+      - { id: integration-tests, check: "Integration tests pass", status: PENDING, evidence: [] }
+      - { id: e2e-tests, check: "End-to-end tests pass", status: PENDING, evidence: [] }
+      - { id: production-build, check: "Production build succeeds", status: PENDING, evidence: [] }
+      - { id: runtime-verification, check: "Runtime verification succeeds", status: PENDING, evidence: [] }
+      - { id: no-critical-defects, check: "No unresolved critical defects", status: PENDING, evidence: [] }
+  G5_security:
+    title: Security
+    checks:
+      - { id: authn-authz-review, check: "Authentication and authorization reviewed", status: PENDING, evidence: [] }
+      - { id: secrets, check: "Secrets handled safely", status: PENDING, evidence: [] }
+      - { id: dependencies-checked, check: "Dependencies checked", status: PENDING, evidence: [] }
+      - { id: input-validation, check: "Input validation reviewed", status: PENDING, evidence: [] }
+      - { id: sensitive-operations, check: "Sensitive operations protected", status: PENDING, evidence: [] }
+  G6_deployment_readiness:
+    title: Deployment readiness
+    checks:
+      - { id: production-config, check: "Production configuration prepared", status: PENDING, evidence: [] }
+      - { id: env-documented, check: "Environment variables documented", status: PENDING, evidence: [] }
+      - { id: migrations-verified, check: "Database migrations verified", status: PENDING, evidence: [] }
+      - { id: deploy-config-validated, check: "Deployment configuration validated", status: PENDING, evidence: [] }
+      - { id: health-checks, check: "Health checks available", status: PENDING, evidence: [] }
+      - { id: rollback-documented, check: "Rollback strategy documented", status: PENDING, evidence: [] }
+  G7_delivery:
+    title: Delivery
+    checks:
+      - { id: source-complete, check: "Source code complete", status: PENDING, evidence: [] }
+      - { id: docs-accurate, check: "Documentation accurate", status: PENDING, evidence: [] }
+      - { id: feature-matrix, check: "Feature matrix complete", status: PENDING, evidence: [] }
+      - { id: test-report, check: "Test report complete", status: PENDING, evidence: [] }
+      - { id: limitations, check: "Known limitations disclosed", status: PENDING, evidence: [] }
+      - { id: deployment-status, check: "Deployment status verified", status: PENDING, evidence: [] }
+      - { id: fresh-setup, check: "A developer can install, configure, initialise the DB, run, test and build from the docs alone (fresh-clone run)", status: PENDING, evidence: [] }

@@ -10,6 +10,7 @@ const COMMANDS = {
   validate: () => import('./commands/validate.js'),
   skills: () => import('./commands/skills.js'),
   agents: () => import('./commands/agents.js'),
+  gates: () => import('./commands/gates.js'),
 };
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -26,6 +27,7 @@ Commands:
   validate    Validate content (source repo) or installation (project)
   skills      list | add <source> | approve <name> | remove <name>
   agents      list | show <name>
+  gates       Check final production acceptance gates (evidence required)
 
 Global options: --cwd <dir>  --json  --verbose  --help  --version
 Run \`ship-anything <command> --help\` for details.`;
@@ -43,6 +45,7 @@ const OPTIONS = {
   category: { type: 'string' },
   content: { type: 'boolean' },
   'allow-scripts': { type: 'boolean' },
+  rerun: { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
   version: { type: 'boolean', short: 'v' },
 };

@@ -105,6 +105,9 @@ PR-11  release-agent         release report; tag/push only if authorized  PR-10 
 
 ## Quality gates
 
+- Final acceptance: `ship-anything gates` returns DELIVERED (or BLOCKED with only external blockers named)
+  before PR-08 asks for deploy authorization. Gates and evidence rules: `.ship-anything/policies/acceptance-gates.md`.
+
 - Readiness checklist complete with evidence links (PR-01).
 - IaC dry-run reviewed; no unexpected destroy/replace operations.
 - Staging: smoke suite green, migrations applied cleanly, CWV/latency targets met if defined.

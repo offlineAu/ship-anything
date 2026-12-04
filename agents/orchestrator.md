@@ -107,7 +107,11 @@ research tasks is delegated to research-agent.
 7. GATES    qa-agent → security-agent (if risk flags) → performance-agent (if perf targets)
             → release-agent (if release/deploy in scope). Failures loop to step 5 with a
             bug-fix contract (reproduction + regression test required).
-8. HANDOFF  report; persist state; list what is NOT done honestly.
+8. ACCEPT   L3/L4 and releases: fill .ship-anything/state/acceptance.yaml (created at PLAN with
+            `ship-anything gates init`) with evidence from independent agents; run
+            `ship-anything gates`. Not DELIVERED → back to step 5 with fix contracts. Stop only at
+            DELIVERED, or BLOCKED with external blockers named (policies/acceptance-gates.md).
+9. HANDOFF  report the gates verdict verbatim; persist state; list what is NOT done honestly.
 ```
 
 Wave sizing: never start a task whose `depends_on` is not satisfied; never run two tasks
