@@ -5,6 +5,8 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-04
+
 ### Added
 - AI application support: `ai-engineer` agent, skills `llm-integration` (with a dependency-free
   `check-models.mjs` that verifies model IDs and capabilities against a provider's live `/models` endpoint),
