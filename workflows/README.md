@@ -9,6 +9,7 @@ Workflows are task-graph recipes the orchestrator executes. Each file has YAML f
 | [build-anything](build-anything.md) | L1–L4 | Master router: deliverables → level → composed workflows → merged waves | all others |
 | [product-discovery](product-discovery.md) | L2–L4 | Idea → product brief, MVP cut, testable acceptance criteria | — |
 | [website](website.md) | L1–L3 | Marketing/content/landing sites with a11y, SEO, Core Web Vitals | production-release |
+| [ai-application](ai-application.md) | L2–L4 | Features built on LLM calls: live-verified models, adapter, grounding, evals, injection tests | web-app, security-remediation, production-release |
 | [web-app](web-app.md) | L2–L3 | Single web client + API + data; contract-first parallel FE/BE | product-discovery, security-remediation, production-release |
 | [mobile-app](mobile-app.md) | L2–L4 | iOS/Android apps; device testing; gated store submission | product-discovery, production-release |
 | [desktop-app](desktop-app.md) | L2–L3 | Tauri/Electron/native apps; hardened IPC; signed installers | product-discovery, production-release |

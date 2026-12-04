@@ -8,7 +8,7 @@ level: [L1, L2, L3, L4]
 required_agents: [orchestrator]
 optional_agents: [product-director, architecture-agent, qa-agent, security-agent, release-agent]
 required_skills: [parallel-agent-coordination, requirements-analysis, context-management]
-composes: [product-discovery, website, web-app, mobile-app, desktop-app, fullstack-platform, 3d-product, video-production, clone-existing-product, reverse-engineer, improve-existing-project, legacy-modernization, security-remediation, production-release]
+composes: [product-discovery, ai-application, website, web-app, mobile-app, desktop-app, fullstack-platform, 3d-product, video-production, clone-existing-product, reverse-engineer, improve-existing-project, legacy-modernization, security-remediation, production-release]
 ---
 
 # Build anything (master router)
@@ -67,6 +67,7 @@ Routing table (a request may match several rows; compose all that match):
 | idea without defined users, scope or MVP; L3+ with no brief | product-discovery (always first) |
 | marketing / content / landing / docs site, little or no server state | website |
 | one web client with accounts, data, forms, dashboards | web-app |
+| chatbot, assistant, RAG, summarising, any feature that calls an LLM or embedding model | ai-application (+ web-app for the client) |
 | iOS / Android app | mobile-app |
 | Windows / macOS / Linux app | desktop-app |
 | ≥ 2 clients sharing a backend, or real-time, or payments across roles | fullstack-platform |

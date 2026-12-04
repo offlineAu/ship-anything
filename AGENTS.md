@@ -5,7 +5,7 @@ This repository is the **source** of SHIP ANYTHING: portable agents, skills, wor
 To *use* SHIP ANYTHING in another project, run `npx ship-anything init` there (see README).
 
 ## Layout
-- `agents/*.md` — 24 specialist agent definitions (canonical). Format: `docs/architecture/authoring-spec.md`.
+- `agents/*.md` — 25 specialist agent definitions (canonical). Format: `docs/architecture/authoring-spec.md`.
 - `skills/<name>/SKILL.md` — internal Agent Skills (canonical). Catalog: `docs/architecture/catalog.md`.
 - `workflows/*.md` — composable delivery workflows.
 - `.ship-anything/` — config, registry, policies, templates and adapter docs that `init` installs into projects.

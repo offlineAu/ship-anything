@@ -899,6 +899,80 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    llm-evals:
+      category: quality
+      version: 0.1.0
+      agents:
+        - ai-engineer
+        - qa-agent
+      workflows:
+        - ai-application
+      path: skills/llm-evals/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
+    llm-grounding:
+      category: software-engineering
+      version: 0.1.0
+      agents:
+        - ai-engineer
+        - backend-agent
+        - security-agent
+      workflows:
+        - ai-application
+      path: skills/llm-grounding/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
+    llm-integration:
+      category: software-engineering
+      version: 0.1.0
+      agents:
+        - ai-engineer
+        - backend-agent
+        - integration-agent
+      workflows:
+        - ai-application
+      path: skills/llm-integration/SKILL.md
+      license: MIT
+      has_scripts: true
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     mobile-development:
       category: software-engineering
       version: 0.1.0
@@ -2352,3 +2426,42 @@ skills:
       pin: null
       enabled: false
       security: { status: needs-review, notes: "Repo-internal skills under .agents/ (not a published skill pack). Needs ARGOS_TOKEN and a personal token for reviews; hosted SaaS." }
+    promptfoo:
+      source: promptfoo/promptfoo
+      license: MIT
+      classification: OPTIONAL
+      category: quality
+      agents: [ ai-engineer, qa-agent ]
+      role: "local LLM eval and red-team runner (YAML test suites, assertions, CI regression) for AI features; see docs/research/llm-providers-and-hallucination.md"
+      install: "npm install -D promptfoo@<pinned>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (npm 0.127.0; repo push 2026-12-03)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Tool, not a skill. Evals run locally but send prompts to whichever model providers the config names. Telemetry on by default (PROMPTFOO_DISABLE_TELEMETRY=1). README: now part of OpenAI, remains MIT. Red-team features generate adversarial content; run only against your own apps." }
+    deepeval:
+      source: confident-ai/deepeval
+      license: Apache-2.0
+      classification: OPTIONAL
+      category: quality
+      agents: [ ai-engineer, qa-agent ]
+      role: "pytest-style LLM evals (faithfulness, hallucination, answer relevancy, G-Eval) for Python stacks"
+      install: "pip install deepeval==<pinned>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (PyPI 4.3.7; repo push 2026-12-03)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Runs locally; the Confident AI cloud (deepeval login) is optional and receives test data if used. PostHog telemetry on by default (DEEPEVAL_TELEMETRY_OPT_OUT). Metrics are LLM-as-judge: pin and calibrate the judge model." }
+    ragas:
+      source: vibrantlabsai/ragas
+      license: Apache-2.0
+      classification: OPTIONAL
+      category: quality
+      agents: [ ai-engineer ]
+      role: "RAG metrics (faithfulness, context precision/recall) for retrieval-grounded features; repo moved from explodinggradients/ragas"
+      install: "pip install ragas==<pinned>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (PyPI 0.4.4; repo push 2026-11-14)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Library; runs locally but metrics call the LLM you configure. Usage analytics on by default (RAGAS_DO_NOT_TRACK=true)." }

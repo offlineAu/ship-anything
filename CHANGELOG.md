@@ -5,6 +5,17 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- AI application support: `ai-engineer` agent, skills `llm-integration` (with a dependency-free
+  `check-models.mjs` that verifies model IDs and capabilities against a provider's live `/models` endpoint),
+  `llm-grounding` (citations checked in code, abstention, schema validation, injection test cases) and
+  `llm-evals` (golden sets, pinned judges, CI thresholds), the `ai-application` workflow, gate G9 AI features,
+  `--profile ai`, and router detection of AI SDKs and Python manifests.
+- Research: `docs/research/llm-providers-and-hallucination.md` (OpenRouter, NVIDIA hosted API, FreeLLMAPI;
+  verified 2026-12-04).
+- Rule for every project: no invented external facts (model IDs, endpoints, parameters, SDK calls, versions)
+  without a live source recorded in `decisions.md`.
+
 ## [0.1.2] - 2026-12-04
 
 ### Added

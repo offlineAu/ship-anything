@@ -20,7 +20,7 @@ const hit = (text, kw) => {
 
 /** Read dependency names from package.json files at the root, apps/*, packages/* (monorepos). */
 export function detectStack(projectRoot, routing) {
-  const deps = new Set(); const files = new Set(); const manifests = [];
+  const deps = new Set(); const pips = new Set(); const files = new Set(); const manifests = [];
   const dirs = [projectRoot];
   for (const sub of ['apps', 'packages']) {
     const p = path.join(projectRoot, sub);
@@ -35,13 +35,22 @@ export function detectStack(projectRoot, routing) {
         manifests.push(path.relative(projectRoot, pj) || 'package.json');
       } catch { /* unreadable manifest: ignore */ }
     }
+    // Python: requirements*.txt and pyproject.toml (dependency names only, lowercased)
+    for (const f of fs.readdirSync(dir).filter((x) => /^requirements.*\.txt$/.test(x) || x === 'pyproject.toml')) {
+      const text = fs.readFileSync(path.join(dir, f), 'utf8');
+      const names = f === 'pyproject.toml'
+        ? [...text.matchAll(/["']([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(?:[<>=!~;][^"']*)?["']/g)].map((m) => m[1])
+        : text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#') && !l.startsWith('-')).map((l) => l.split(/[\s<>=!~;[]/)[0]);
+      for (const n of names) pips.add(n.toLowerCase().replace(/_/g, '-'));
+      manifests.push(path.relative(projectRoot, path.join(dir, f)) || f);
+    }
     for (const f of fs.readdirSync(dir)) files.add(f);
   }
   const detected = {};
   for (const [name, rule] of Object.entries(routing.stacks ?? {})) {
-    const npm = (rule.npm ?? []).filter((d) => deps.has(d));
+    const npm = [...(rule.npm ?? []).filter((d) => deps.has(d)), ...(rule.pip ?? []).filter((d) => pips.has(d)).map((d) => `pip:${d}`)];
     const fl = (rule.files ?? []).filter((f) => files.has(f));
-    if (npm.length || ((rule.files ?? []).length && fl.length === rule.files.length)) detected[name] = { via: [...npm.map((d) => `npm:${d}`), ...fl.map((f) => `file:${f}`)], skills: rule.skills ?? [] };
+    if (npm.length || ((rule.files ?? []).length && fl.length === rule.files.length)) detected[name] = { via: [...npm.map((d) => (d.startsWith('pip:') ? d : `npm:${d}`)), ...fl.map((f) => `file:${f}`)], skills: rule.skills ?? [] };
   }
   return { detected, manifests };
 }

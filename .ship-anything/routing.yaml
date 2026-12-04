@@ -38,6 +38,11 @@ project_types:
     agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
     skills: [frontend-design-direction, ui-ux-design, interaction-design, frontend-development, accessibility-engineering, playwright-cli-testing]
     optional: [design-critique, performance-optimization]
+  ai-app:
+    keywords: [ai, llm, chatbot, chat assistant, assistant, copilot, openrouter, nvidia nim, nim, build.nvidia.com, llama, gpt, rag, embeddings, retrieval, summarise, summarize, semantic search, prompt]
+    agents: [ai-engineer, backend-agent, design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [llm-integration, llm-grounding, llm-evals, frontend-design-direction, interaction-design, playwright-cli-testing]
+    optional: [api-development, security-audit, library-docs-lookup]
   redesign:
     keywords: [redesign, revamp, refresh the ui, modernize the ui, improve the design, looks dated, ui audit, ux audit, make it look better, polish]
     agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
@@ -69,6 +74,10 @@ features:
     keywords: [api, database, persist, crud, save, order, stock, inventory, submit, approve, seed, checkout, cart, booking]
     agents: [backend-agent, database-agent]
     skills: [api-development, database-engineering]
+  ai:
+    keywords: [ai, llm, chatbot, openrouter, nvidia nim, llama, gpt, rag, embeddings, summarise, summarize, semantic search]
+    agents: [ai-engineer]
+    skills: [llm-integration, llm-grounding, llm-evals]
   data-viz:
     keywords: [chart, charts, graph, kpi, metrics, visualization]
     skills: [dashboard-ui]
@@ -90,3 +99,9 @@ stacks:
   lenis:      { npm: [lenis, "@studio-freight/lenis"], skills: [scroll-storytelling] }
   playwright: { npm: ["@playwright/test", playwright], skills: [playwright-cli-testing] }
   laravel:    { files: [artisan, composer.json], skills: [] }
+  openai-sdk: { npm: [openai], pip: [openai], skills: [llm-integration] }
+  ai-sdk:     { npm: [ai, "@ai-sdk/openai", "@ai-sdk/openai-compatible", "@openrouter/ai-sdk-provider"], skills: [llm-integration] }
+  langchain:  { npm: [langchain, "@langchain/core"], pip: [langchain, langchain-core], skills: [llm-integration] }
+  llamaindex: { npm: [llamaindex], pip: [llama-index], skills: [llm-integration] }
+  litellm:    { pip: [litellm], skills: [llm-integration] }
+  python:     { files: [pyproject.toml], skills: [] }

@@ -114,3 +114,18 @@ gates:
       - { id: browser-tests, check: "Browser tests completed", status: PENDING, evidence: [] }
       - { id: visual-defects-retested, check: "Visual defects fixed and retested", status: PENDING, evidence: [] }
       - { id: no-placeholders, check: "No placeholder content or fake functionality in production paths", status: PENDING, evidence: [] }
+  # AI features: for any product that calls an LLM or embedding model. Mark NOT_APPLICABLE (with a reason)
+  # only when there is no model call. Skills: llm-integration, llm-grounding, llm-evals.
+  G9_ai:
+    title: AI features
+    checks:
+      - { id: models-verified-live, check: "Every configured provider/model ID verified against the provider's live models endpoint (or docs), with a startup/CI check that fails on unknown IDs", status: PENDING, evidence: [] }
+      - { id: capabilities-checked, check: "Features used per model (structured output, tools, streaming, context length) verified for that model, with a fallback when unsupported", status: PENDING, evidence: [] }
+      - { id: keys-server-side, check: "API keys only on the server (env vars), never in client bundles, logs or the repo", status: PENDING, evidence: [] }
+      - { id: failure-handling, check: "Timeouts, retries with backoff on 429/5xx, provider fallback and user-facing errors tested (including quota exhausted)", status: PENDING, evidence: [] }
+      - { id: outputs-validated, check: "Model outputs used by code are schema-validated (repair/retry or safe failure); nothing unvalidated reaches the database or UI as fact", status: PENDING, evidence: [] }
+      - { id: grounding, check: "Answers about the product's data are grounded in retrieved records/tools with citations, and the model abstains when the context lacks the answer", status: PENDING, evidence: [] }
+      - { id: injection-defence, check: "Prompt-injection and data-exfiltration cases tested (untrusted text in context can't trigger privileged actions)", status: PENDING, evidence: [] }
+      - { id: evals-pass, check: "Eval suite (golden set incl. unanswerable questions) passes its thresholds against the real configured models; results file committed", status: PENDING, evidence: [] }
+      - { id: cost-limits, check: "Token/cost budgets and per-user rate limits enforced; usage logged without storing raw sensitive prompts", status: PENDING, evidence: [] }
+      - { id: ai-disclosure, check: "UI discloses AI-generated content, shows sources where relevant, and lets the user recover from wrong output", status: PENDING, evidence: [] }

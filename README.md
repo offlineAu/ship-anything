@@ -27,9 +27,9 @@ SHIP ANYTHING fixes that by adding instructions to your project. It doesn't add 
 it, your agent works like a product team:
 
 - a **lead** (the *orchestrator*) that plans the work and keeps everyone honest;
-- **24 specialists** for frontend, backend, database, design, 3D, video, security, QA, release and more;
-- **69 skills**: step-by-step playbooks the specialists load only when they need them;
-- **15 workflows**: ready-made routes for a website, web app, mobile app, 3D product, video and other kinds of work;
+- **25 specialists** for frontend, backend, database, design, 3D, video, security, QA, release and more;
+- **72 skills**: step-by-step playbooks the specialists load only when they need them;
+- **16 workflows**: ready-made routes for a website, web app, mobile app, 3D product, video and other kinds of work;
 - **safety rules**: it asks you before anything risky, such as pushing code, deploying, publishing or spending money.
 
 It's all plain Markdown and YAML files in your project. You can read every rule, change any of them, or
@@ -259,7 +259,7 @@ See [workflows/README.md](workflows/README.md).
 
 ## Token efficiency
 
-Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-04 (24 agents, 69 skills, 15 workflows).
+Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-04 (24 agents, 72 skills, 15 workflows).
 This is a static measure of instruction volume, with tokens **estimated** as bytes/4:
 
 | Scenario | Est. tokens | % of load-everything baseline |

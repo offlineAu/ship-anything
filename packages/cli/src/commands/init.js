@@ -181,7 +181,7 @@ function printPlan(actions, verbose) {
   }
 }
 
-export const help = `ship-anything init [--agent claude|codex|opencode|cursor|gemini|generic|all[,..]] [--profile full|web|mobile|desktop|creative|reverse[,..]] [--dry-run] [--yes] [--force] [--verbose] [--cwd <dir>]
+export const help = `ship-anything init [--agent claude|codex|opencode|cursor|gemini|generic|all[,..]] [--profile full|web|mobile|desktop|creative|reverse|ai[,..]] [--dry-run] [--yes] [--force] [--verbose] [--cwd <dir>]
 
 Installs SHIP ANYTHING into the current project. Idempotent: unchanged files are skipped,
 files you modified are never overwritten (unless --force, which keeps a backup), and root

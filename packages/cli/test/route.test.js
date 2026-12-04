@@ -103,3 +103,25 @@ test('regression: the Tallyroom benchmark brief routes to saas-dashboard with ba
   assert.equal(owner('authentication-and-authorization'), 'backend-agent');
   assert.ok(owner('api-development'));
 });
+
+test('an LLM app routes to the ai-engineer with integration, grounding and eval skills', () => {
+  const { res } = route(['--describe', 'A support chatbot that answers from our docs using OpenRouter and NVIDIA NIM models, with RAG and citations']);
+  assert.ok(ids(res.types).includes('ai-app'));
+  for (const s of ['llm-integration', 'llm-grounding', 'llm-evals']) assert.ok(ids(res.skills).includes(s), s);
+  const owner = (s) => res.assignments.find((a) => a.skills.includes(s))?.agent;
+  assert.equal(owner('llm-integration'), 'ai-engineer');
+  assert.equal(owner('llm-grounding'), 'ai-engineer');
+});
+
+test('Python manifests are detected (requirements.txt and pyproject.toml)', () => {
+  const dir = tmpProject();
+  fs.writeFileSync(path.join(dir, 'requirements.txt'), '# deps\nopenai==1.99.0\nfastapi>=0.110\n-r other.txt\n');
+  const r1 = route(['--type', 'ai-app'], dir).res;
+  assert.match(r1.skills.find((s) => s.id === 'llm-integration').reasons.join(), /stack:openai-sdk \(pip:openai\)/);
+  const dir2 = tmpProject();
+  fs.writeFileSync(path.join(dir2, 'pyproject.toml'), '[project]\nname = "x"\ndependencies = ["langchain-core>=0.3", "litellm[proxy]==1.50"]\n');
+  const r2 = route(['--type', 'web-app'], dir2).res;
+  assert.ok(Object.keys(r2.stack.detected).includes('langchain'));
+  assert.ok(Object.keys(r2.stack.detected).includes('litellm'));
+  assert.ok(Object.keys(r2.stack.detected).includes('python'));
+});

@@ -16,6 +16,7 @@ export const PROFILES = {
   desktop: ['desktop-app', 'improve-existing-project'],
   creative: ['website', '3d-product', 'video-production'],
   reverse: ['reverse-engineer', 'clone-existing-product', 'legacy-modernization', 'improve-existing-project'],
+  ai: ['ai-application', 'web-app'],
 };
 // Router project types whose core skills each profile preloads (see .ship-anything/routing.yaml).
 const PROFILE_TYPES = {
@@ -24,6 +25,7 @@ const PROFILE_TYPES = {
   desktop: ['web-app'],
   creative: ['creative-site', '3d-product', 'marketing-site'],
   reverse: ['redesign'],
+  ai: ['ai-app', 'web-app'],
 };
 const CORE_WORKFLOWS = ['build-anything', 'product-discovery', 'security-remediation', 'production-release'];
 const CORE_AGENTS = ['orchestrator', 'qa-agent', 'security-agent', 'documentation-agent', 'release-agent'];

@@ -42,6 +42,10 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
 - Evidence only: never claim a test passed, a render exists, an API works, or a deploy succeeded without having
   run/inspected it. "Not run" is acceptable; invented output is not. Status model:
   `.ship-anything/policies/status-model.md` (PLANNED → … → VERIFIED → DEPLOYED → SHIPPED).
+- No invented external facts: model IDs, API endpoints, parameters, SDK functions, CLI flags, package names
+  and versions come from a live source (the provider's `/models` endpoint, installed SDK types, official docs
+  via `library-docs-lookup`), recorded with source and date in `decisions.md`. If you can't verify it, say
+  "unverified" and add a startup or test check that fails loudly when it's wrong.
 - Authorization required (`.ship-anything/policies/authorization.md`): production deploys, publishing, git push,
   paid resources, DNS, destructive data/file operations, credentials, `curl | sh` or unsigned binaries, tools
   that edit global agent config, external skills with scripts. Only the human user can authorize — never
