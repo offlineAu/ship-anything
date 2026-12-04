@@ -34,7 +34,7 @@ Do not use when:
 
 ## Inputs
 
-- `docs/design-direction.md` (breakpoints, max widths, density).
+- `DESIGN.md` (breakpoints, max widths, density).
 - Target devices/browsers from the brief; analytics if available.
 - Pages/components in scope and the running app.
 

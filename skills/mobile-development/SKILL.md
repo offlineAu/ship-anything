@@ -37,7 +37,7 @@ Do not use when:
 ## Inputs
 
 - Task contract, target platforms and minimum OS versions, device classes (phone, tablet).
-- Design direction (`.ship-anything/templates/design-direction.md`), API contract, offline
+- Design direction (`.ship-anything/templates/DESIGN.md`), API contract, offline
   requirements.
 - Existing project: `pubspec.yaml`, `package.json` + `app.json`/`app.config.*`, Xcode
   project/`Package.swift`, Gradle files.

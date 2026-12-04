@@ -14,7 +14,7 @@ test('--version and --help', () => {
 test('validate passes on the source repository', () => {
   const r = cli(['validate'], REPO);
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /agents 22/);
+  assert.match(r.out, /agents 24/);
 });
 
 test('validate checks an installed project', () => {
@@ -34,9 +34,9 @@ test('doctor reports and never fails on missing optional agents', () => {
   assert.ok(rows.every((x) => x.group !== 'agents' || x.status !== 'fail'));
 });
 
-test('agents list shows 22 agents', () => {
+test('agents list shows 24 agents', () => {
   const rows = JSON.parse(cli(['agents', 'list', '--json'], REPO).out);
-  assert.equal(rows.length, 22);
+  assert.equal(rows.length, 24);
   assert.ok(rows.find((a) => a.name === 'orchestrator'));
 });
 

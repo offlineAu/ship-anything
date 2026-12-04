@@ -23,6 +23,7 @@ export function buildOps(root, target, agentIds, profileNames = ['full']) {
     .replace(/^(\s*installed_agents:).*$/m, `$1 [${agentIds.join(', ')}]`);
   add(`${SA}/config.yaml`, config);
   add(`${SA}/registry.yaml`, fs.readFileSync(path.join(root, SA, 'registry.yaml'), 'utf8'));
+  add(`${SA}/routing.yaml`, fs.readFileSync(path.join(root, SA, 'routing.yaml'), 'utf8'));
   copyTree(path.join(root, SA, 'policies'), `${SA}/policies`);
   copyTree(path.join(root, SA, 'templates'), `${SA}/templates`, (f) => f !== 'project-instructions.md');
   copyTree(path.join(root, 'workflows'), `${SA}/workflows`);

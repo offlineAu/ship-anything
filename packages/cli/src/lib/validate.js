@@ -123,6 +123,17 @@ export function validateContent(root) {
   for (const [s, users] of skillUsers) if (!users.length) warn(`skills/${s}`, 'not referenced by any agent');
 
   // Workflows
+  // Skill router references must resolve.
+  const routingPath = path.join(root, '.ship-anything/routing.yaml');
+  if (fs.existsSync(routingPath)) {
+    let routing = null;
+    try { routing = YAML.parse(fs.readFileSync(routingPath, 'utf8')); } catch (e) { err('.ship-anything/routing.yaml', `does not parse: ${e.message}`); }
+    const groups = { ...(routing?.project_types ?? {}), ...(routing?.features ?? {}), ...(routing?.stacks ?? {}) };
+    for (const [gid, g] of Object.entries(groups)) {
+      for (const sk of [...(g.skills ?? []), ...(g.optional ?? [])]) if (!skillIds.has(sk)) err('.ship-anything/routing.yaml', `${gid} references unknown skill "${sk}"`);
+      for (const ag of g.agents ?? []) if (!agentIds.has(ag)) err('.ship-anything/routing.yaml', `${gid} references unknown agent "${ag}"`);
+    }
+  }
   for (const id of REQUIRED_WORKFLOWS) if (!workflowIds.has(id)) err('workflows/', `required workflow missing: ${id}`);
   for (const w of workflows) {
     const where = rel(w.file);

@@ -38,7 +38,7 @@ Do not use when:
 ## Inputs
 
 - User journeys and acceptance criteria from the brief/task contract.
-- `docs/design-direction.md`; existing UI or prototype.
+- `DESIGN.md`; existing UI or prototype.
 - Data model constraints (latency, validation rules, permissions).
 
 ## Procedure

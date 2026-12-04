@@ -6,7 +6,7 @@ description: >-
   integration, independent QA and a security gate. Also contributes a client track to
   fullstack-platform.
 level: [L2, L3]
-required_agents: [architecture-agent, frontend-agent, backend-agent, qa-agent]
+required_agents: [architecture-agent, frontend-agent, backend-agent, qa-agent, design-director, frontend-qa-reviewer]
 optional_agents: [ux-agent, database-agent, integration-agent, security-agent, performance-agent]
 required_skills: [architecture-planning, api-development, frontend-development, backend-development, testing-and-qa]
 composes: [product-discovery, security-remediation, production-release]
@@ -43,6 +43,8 @@ across roles → `fullstack-platform`; existing codebase changes → `improve-ex
   migrations; otherwise backend-agent handles a simple schema), `integration-agent`
   (third-party providers/webhooks), `security-agent` (required whenever auth, payments, PII
   or file upload are in scope), `performance-agent` (stated perf targets).
+- `design-director` (required): DESIGN.md approved before frontend work; `ux-agent` (optional) owns IA, forms and the state matrix.
+- `frontend-qa-reviewer` (required): runs the real app in a browser, forces every UI state, a11y and performance; evidence for gate G8.
 
 ## Skills and tools
 
@@ -57,7 +59,7 @@ Tools: project build/test scripts, Playwright, an OpenAPI mock server or generat
 id     agent               objective                                  depends_on          wave  owns
 WA-01  architecture-agent  stack ADR, module map, API contract,       -                   1     docs/architecture.md, docs/adr/**, docs/api/**
                            data model, authz rules → FROZEN
-WA-02  ux-agent            design direction, tokens, key screens      -                   1     docs/design/**, src/styles/tokens.*
+WA-02  design-director     design direction, tokens, key screens      -                   1     docs/design/**, src/styles/tokens.*
                            (optional)
 WA-03  database-agent      schema, migrations, seed fixtures          WA-01               2     db/**, src/server/models/**
 WA-04  integration-agent   provider wrappers, webhook handlers        WA-01               2     src/server/integrations/**

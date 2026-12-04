@@ -69,7 +69,7 @@ Do not use when:
    (`*.ios.tsx`/`*.web.tsx`, Dart conditional imports, KMP `expect`/`actual`) rather than
    runtime `if (platform)` branches spread through shared code.
 6. **Share design tokens** from one source (`DESIGN.md` per
-   `.ship-anything/templates/design-direction.md`), and respect platform conventions where
+   `.ship-anything/templates/DESIGN.md`), and respect platform conventions where
    they matter: navigation patterns, back behaviour, menus, keyboard shortcuts.
 7. **Delegate** platform-specific implementation to `mobile-development` and
    `desktop-development`, including signing, store requirements, permissions and auto-update.

@@ -11,6 +11,7 @@ const COMMANDS = {
   skills: () => import('./commands/skills.js'),
   agents: () => import('./commands/agents.js'),
   gates: () => import('./commands/gates.js'),
+  route: () => import('./commands/route.js'),
 };
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -28,6 +29,7 @@ Commands:
   skills      list | add <source> | approve <name> | remove <name>
   agents      list | show <name>
   gates       Check final production acceptance gates (evidence required)
+  route       Pick the agents and skills a frontend task needs (detects the stack)
 
 Global options: --cwd <dir>  --json  --verbose  --help  --version
 Run \`ship-anything <command> --help\` for details.`;
@@ -46,6 +48,8 @@ const OPTIONS = {
   content: { type: 'boolean' },
   'allow-scripts': { type: 'boolean' },
   rerun: { type: 'boolean' },
+  type: { type: 'string', short: 't' },
+  describe: { type: 'string', short: 'd' },
   help: { type: 'boolean', short: 'h' },
   version: { type: 'boolean', short: 'v' },
 };

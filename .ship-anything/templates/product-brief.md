@@ -8,7 +8,7 @@
 | Target users | |
 | Primary use cases | |
 | Platforms | web / mobile (iOS, Android) / desktop / API |
-| Design direction | (owned by ux-agent; link docs/design-direction.md) |
+| Design direction | (owned by ux-agent; link DESIGN.md) |
 | Integrations | payments, auth, email, maps, … |
 | Data | entities, retention, PII classification |
 | Security | auth model, roles, compliance constraints |

@@ -11,6 +11,12 @@ ChromeDevTools/chrome-devtools-mcp, upstash/context7, obra/superpowers, github/s
 count **as reported by the GitHub API on 2026-11-28**, and the same read-only method applies: nothing was cloned,
 installed or run.
 
+**2026-12-04 frontend additions.** Frontend design, UI engineering, motion, 3D and browser-QA candidates
+were evaluated on 2026-12-04 with the same read-only method, and previously covered design repos were
+re-verified. Full evidence, per-candidate sections, adaptable concepts and recommendations are in
+[reports/frontend-research-report.md](../../reports/frontend-research-report.md). Stars in that report are as
+reported by the GitHub API on 2026-12-04. REJECT rows from that round are listed here but have no registry entry.
+
 **Classification key**
 - **ADOPT**: recommended default. Still installed from upstream and pinned, never vendored without review.
 - **ADAPT**: re-express selected parts in our own skills, with attribution.
@@ -55,6 +61,29 @@ When the research notes and the registry differ, **the registry is final**. Ever
 | upstash/context7 | MIT (client only; backend private) | context7 | OPTIONAL |
 | obra/superpowers | MIT | superpowers | REFERENCE |
 | github/spec-kit | MIT | spec-kit | REFERENCE |
+| vercel-labs/agent-skills | MIT (README and frontmatter; no LICENSE file) | vercel-agent-skills | ADOPT (subset: react-best-practices, composition-patterns, web-design-guidelines) |
+| PyModel/react-frontend-skills | MIT | react-frontend-skills-pymodel | OPTIONAL |
+| gabros20/frontend-skill | MIT | frontend-skill-gabros20 | ADAPT |
+| emiliodominguez/threejs-skills | MIT (foundation skills forked from CloudAI-X, attributed) | threejs-skills-emiliodominguez | ADAPT |
+| CloudAI-X/threejs-skills | MIT | threejs-skills-cloudai-x | REFERENCE |
+| microsoft/playwright (Test Agents) | Apache-2.0 | playwright-test-agents | ADAPT |
+| greensock/gsap-skills | MIT (skills; GSAP library has its own license) | gsap-skills | ADOPT (when GSAP is used) |
+| darkroomengineering/lenis (`skills/lenis`) | MIT | lenis-skill | ADOPT (when Lenis is used) |
+| shadcn-ui/ui (`skills/shadcn`) | MIT | shadcn-skill | ADOPT (when components.json exists; strip allowed-tools) |
+| google-labs-code/design.md | Apache-2.0 | design-md-spec | ADOPT (format) |
+| addyosmani/web-quality-skills | MIT | web-quality-skills | ADAPT |
+| motiondivision/ai-kit | no LICENSE file (npm package says MIT) | motion-ai-kit | REFERENCE |
+| pmndrs/react-three-fiber (docs llms.txt + docs MCP) | MIT | r3f-docs-mcp | OPTIONAL |
+| dequelabs/axe-core-npm (`@axe-core/playwright`) | MPL-2.0 | axe-core-playwright | ADOPT (tool) |
+| GoogleChrome/lighthouse-ci | Apache-2.0 | lighthouse-ci | ADOPT (tool) |
+| GoogleChrome/web-vitals | Apache-2.0 | web-vitals | ADOPT (library) |
+| design-tokens/community-group (DTCG) | W3C Software and Document License | dtcg-format | REFERENCE |
+| argos-ci/argos (`argos-pr-review`) | MIT | argos-pr-review | REFERENCE |
+| tyfarrago-hub/taste | MIT text over mostly copied skills; credits incomplete | none | REJECT |
+| lost-pixel/lost-pixel | MIT | none | REJECT (archived 2026-04) |
+| garris/BackstopJS | MIT | none | REJECT (last release 2020) |
+| xrnavigation/web-a11y-plugin | no license | none | REJECT |
+| Thecsiz/tastemaker | MIT + CC-BY-4.0 | none | REJECT (screened only) |
 
 ---
 

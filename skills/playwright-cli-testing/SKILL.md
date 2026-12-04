@@ -28,6 +28,7 @@ reviewer can open: a screenshot, a trace or a short video.
 - Generating `@playwright/test` code from actions (each `playwright-cli` action prints the
   Playwright TypeScript it ran).
 - Debugging a failing Playwright test interactively.
+- Building or repairing E2E coverage for a user journey with a plan → generate → heal loop.
 - Capturing screenshots, traces or videos to attach to a QA report or pull request.
 
 Do not use when:
@@ -67,14 +68,28 @@ Do not use when:
    `expect` assertions on what the user sees, and run it with
    `PLAYWRIGHT_HTML_OPEN=never npx playwright test`. Repeat new tests a few times
    (`--repeat-each`) before calling them stable.
-7. Debug a failing test by running `PLAYWRIGHT_HTML_OPEN=never npx playwright test --debug=cli`
+7. **Coverage loop (plan → generate → heal)** when asked to build or repair a suite:
+   - *Seed.* One minimal seed test holds fixtures, auth and global setup. Run it first;
+     every generated test copies its pattern.
+   - *Plan.* Explore the journey (steps 2–5) and write a Markdown plan in the test
+     directory: scenarios, steps, expected results, data. The plan is the hand-off file
+     and is reviewed before generation.
+   - *Generate.* One spec per plan scenario, using step 6. Expected values come from the
+     plan and acceptance criteria, never from whatever the app shows today.
+   - *Heal.* Run the suite, take one failure at a time, find the root cause (selector,
+     timing, data or app change), fix it, re-run. Selector, wait and fixture fixes are
+     allowed. **If the fix would change an assertion or expected value, or the app's
+     behaviour changed, stop and report** the test, the expected and actual behaviour, and
+     the trace path. Don't edit the expectation and don't mark it `test.fixme()` to get a
+     green run; the owner decides whether it's a regression or an intended change.
+8. Debug a failing test by running `PLAYWRIGHT_HTML_OPEN=never npx playwright test --debug=cli`
    in the background, waiting for the printed session name, then
    `playwright-cli attach <session>` and `step-over`, `pause-at <file>:<line>`, `resume`. Stop
    the background run when done.
-8. Capture evidence deliberately (see Outputs): `screenshot --filename=<name>.png` (add
+9. Capture evidence deliberately (see Outputs): `screenshot --filename=<name>.png` (add
    `--full-page` when needed), `tracing-start` / `tracing-stop` around the journey, or
    `video-start <file>.webm` / `video-stop` for a flow. Open each image and say what it shows.
-9. Clean up: `playwright-cli -s=<task> close`, then `delete-data` if a persistent profile was
+10. Clean up: `playwright-cli -s=<task> close`, then `delete-data` if a persistent profile was
    used. `playwright-cli list` should not show leftover sessions from this task.
 
 ## Decision rules
@@ -90,6 +105,8 @@ Do not use when:
 | Dashboard | `playwright-cli show` is for a watching human. Never bind `show --host=0.0.0.0` on a shared network. |
 | Locators | Role > label > text > test id > CSS, same as `browser-automation`. |
 | Mocking | `route` only third-party services; keep the app's own API real for E2E. |
+| Healer scope | May fix locators, waits, fixtures and test data. May not change assertions, expected values or skip/fixme a test to pass; that is a stop-and-report. Upstream's healer is told to fix expected values without asking; we deliberately differ so regressions aren't hidden. |
+| `npx playwright init-agents` | Only on explicit user request, at a pinned version. It writes agent files and `.mcp.json` / `opencode.json` (merge behaviour unverified): inspect and back up those files first, review the diff after, and regenerate after Playwright upgrades. Registry entry `playwright-test-agents`. |
 
 ## Tools
 
@@ -104,6 +121,10 @@ Do not use when:
 - Attribution: workflow informed by microsoft/playwright-cli (Apache-2.0), README and
   `skills/playwright-cli` references read at commit dc5f4d5 (release v0.1.25, package 0.1.25).
   Text here is our own.
+- Attribution: the seed test and plan → generate → heal loop are adapted from microsoft/playwright
+  (Apache-2.0) Test Agents, `docs/src/test-agents-js.md` and
+  `packages/playwright/src/agents/playwright-test-healer.agent.md` @ 5735f7a (v1.65.2). Our
+  healer stop-and-report rule replaces upstream's "fix assertions and expected values".
 
 ## Quality standards
 
@@ -117,6 +138,7 @@ Do not use when:
 
 - Reusing the default session across tasks so cookies from one run leak into another.
 - Treating a recorded click sequence as a test without any `expect`.
+- A healer that "fixes" a failing test by updating the expected value, hiding a regression.
 - Saving `state-save` output in the repo with live session cookies.
 - Claiming the page rendered because `goto` returned, without a snapshot or viewed screenshot.
 - Using stale refs after navigation; take a new snapshot after each page change.
@@ -137,5 +159,7 @@ Do not use when:
   defect with evidence.
 - New tests passed repeated runs without flakes.
 - Every screenshot in the report was opened and described.
+- Any healer stop (behaviour change, assertion that would need editing) is reported, not
+  silently patched.
 - Any `run-code`/`eval` use is listed with its reason.
 - Sessions are closed and no credentials or state files are left in the working tree.

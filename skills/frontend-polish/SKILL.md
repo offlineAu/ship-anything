@@ -38,7 +38,7 @@ Do not use when:
 ## Inputs
 
 - Running app and the screens in scope.
-- `docs/design-direction.md` and token files.
+- `DESIGN.md` and token files.
 - Any review findings list.
 
 ## Procedure

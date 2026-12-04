@@ -25,7 +25,7 @@ then confirm the built result against that direction by looking at it.
 
 - A new product, screen or flow needs a visual and interaction direction.
 - An existing UI is being redesigned, restyled or called "generic", "AI-looking", "bland".
-- A design direction document (`docs/design-direction.md`) must be created or updated.
+- A design direction document (`DESIGN.md`) must be created or updated.
 - Built UI must be reviewed against its direction (rendered review).
 
 Do not use when:
@@ -73,8 +73,8 @@ Do not use when:
 10. **Mobile usability.** Thumb reach for primary actions, targets ≥24×24 CSS px
     (WCAG 2.5.8) with 44×44 preferred for primary touch actions, no hover-only affordances,
     input types/autocomplete set, safe areas.
-11. **Write the direction** to `docs/design-direction.md` using
-    `.ship-anything/templates/design-direction.md`. Specs reference token names, never raw hex.
+11. **Write the direction** to `DESIGN.md` using
+    `.ship-anything/templates/DESIGN.md`. Specs reference token names, never raw hex.
 12. **Rendered review** (after build). When a browser or screenshot tool exists: open the
     app at 375px and ≥1280px in light and dark, capture screenshots to `docs/design/review/`,
     do a keyboard-only pass, and compare against the direction. Record findings as
@@ -97,7 +97,7 @@ Do not use when:
 or `taste-skill` for marketing/landing sites (instead of, not alongside) — plus at most two
 supporting skills (`impeccable` for critique/audit, `emil-kowalski-skills` for motion).
 At most one end-of-turn design check. One direction format:
-`.ship-anything/templates/design-direction.md`.
+`.ship-anything/templates/DESIGN.md`.
 
 ## Tools
 
@@ -129,7 +129,7 @@ At most one end-of-turn design check. One direction format:
 
 ## Outputs
 
-- `docs/design-direction.md` (from `.ship-anything/templates/design-direction.md`).
+- `DESIGN.md` (from `.ship-anything/templates/DESIGN.md`).
 - Token definitions at the contract path (handed to `design-system-engineering`).
 - Screen/state specs in `docs/design/`.
 - Review mode: findings list plus screenshots in `docs/design/review/`.

@@ -1,0 +1,79 @@
+# SHIP ANYTHING skill router: which agents and skills to activate for a kind of project.
+# Used by `ship-anything route` and by the orchestrator at PLAN time. Only what matches is activated;
+# stack-specific skills require the stack to be DETECTED in the project (package.json etc.), never guessed.
+# Every task contract still lists at most `max_skills_per_task` skills.
+version: 1
+max_skills_per_task: 3
+
+# Project types: matched by --type, or by keywords in the request (--describe). The best score wins;
+# a second type is added only when it scores as high as the first.
+project_types:
+  saas-dashboard:
+    keywords: [dashboard, saas, admin, analytics, crm, back office, backoffice, portal, internal tool, b2b, management platform, enterprise, reporting, data-heavy, tables]
+    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [frontend-design-direction, ui-ux-design, design-system-engineering, dashboard-ui, accessibility-engineering, frontend-development, playwright-cli-testing]
+    optional: [interaction-design, performance-optimization, design-critique]
+  ecommerce:
+    keywords: [ecommerce, e-commerce, store, storefront, shop, checkout, cart, product catalog, catalogue, marketplace, merch]
+    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [frontend-design-direction, commerce-ux, responsive-design, frontend-development, performance-optimization, accessibility-engineering, playwright-cli-testing]
+    optional: [motion-design, design-critique, chrome-devtools-debugging]
+  marketing-site:
+    keywords: [landing page, marketing, launch page, homepage, website, brand site, agency site, waitlist, product site]
+    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [frontend-design-direction, ui-ux-design, responsive-design, frontend-development, performance-optimization, playwright-cli-testing]
+    optional: [motion-design, design-critique, frontend-polish]
+  creative-site:
+    keywords: [portfolio, creative, studio, editorial, immersive, experimental, award, showcase, art direction, cinematic]
+    agents: [design-director, ux-agent, frontend-agent, motion-agent, frontend-qa-reviewer]
+    skills: [frontend-design-direction, design-critique, motion-design, responsive-design, frontend-development, performance-optimization, playwright-cli-testing]
+    optional: [scroll-storytelling, threejs-production, interaction-design]
+  3d-product:
+    keywords: [3d, three.js, threejs, webgl, product viewer, configurator, 360, exploded view, react three fiber, r3f, model viewer]
+    agents: [design-director, threejs-agent, frontend-agent, motion-agent, frontend-qa-reviewer]
+    skills: [frontend-design-direction, threejs-production, 3d-product-production, motion-design, responsive-design, performance-optimization, playwright-cli-testing]
+    optional: [scroll-storytelling, chrome-devtools-debugging]
+  redesign:
+    keywords: [redesign, revamp, refresh the ui, modernize the ui, improve the design, looks dated, ui audit, ux audit, make it look better, polish]
+    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [existing-project-audit, design-critique, design-system-engineering, accessibility-engineering, performance-optimization, visual-regression]
+    optional: [frontend-polish, frontend-design-direction]
+
+# Feature triggers: added on top of the project type when the request mentions them.
+features:
+  scroll-storytelling:
+    keywords: [scroll, scrollytelling, storytelling, parallax, pinned, scroll-driven, scrolltrigger, image sequence]
+    agents: [motion-agent]
+    skills: [scroll-storytelling, motion-design]
+  3d:
+    keywords: [3d, three.js, threejs, webgl, glb, gltf, r3f, exploded]
+    agents: [threejs-agent]
+    skills: [threejs-production]
+  motion:
+    keywords: [animation, animated, micro-interaction, transitions, motion]
+    agents: [motion-agent]
+    skills: [motion-design, interaction-design]
+  forms:
+    keywords: [form, forms, checkout, signup, onboarding, wizard]
+    skills: [interaction-design]
+  data-viz:
+    keywords: [chart, charts, graph, kpi, metrics, visualization]
+    skills: [dashboard-ui]
+
+# Stacks: detected from the project's manifests. Skills listed here activate ONLY when detected.
+stacks:
+  react:      { npm: [react], skills: [react-patterns] }
+  next:       { npm: [next], skills: [react-patterns] }
+  remix:      { npm: ["@remix-run/react", "react-router"], skills: [react-patterns] }
+  vue:        { npm: [vue, nuxt], skills: [] }
+  svelte:     { npm: [svelte, "@sveltejs/kit"], skills: [] }
+  angular:    { npm: ["@angular/core"], skills: [] }
+  astro:      { npm: [astro], skills: [] }
+  tailwind:   { npm: [tailwindcss], skills: [] }
+  shadcn:     { files: [components.json], skills: [] }
+  three:      { npm: [three, "@react-three/fiber"], skills: [threejs-production] }
+  gsap:       { npm: [gsap], skills: [scroll-storytelling] }
+  motion:     { npm: [motion, framer-motion], skills: [motion-design] }
+  lenis:      { npm: [lenis, "@studio-freight/lenis"], skills: [scroll-storytelling] }
+  playwright: { npm: ["@playwright/test", playwright], skills: [playwright-cli-testing] }
+  laravel:    { files: [artisan, composer.json], skills: [] }

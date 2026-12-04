@@ -6,7 +6,7 @@ description: >-
   desktop) in parallel waves, with real-time, payments, independent QA, security gate,
   infrastructure and authorised release.
 level: [L3, L4]
-required_agents: [architecture-agent, backend-agent, database-agent, frontend-agent, qa-agent, security-agent]
+required_agents: [architecture-agent, backend-agent, database-agent, frontend-agent, qa-agent, security-agent, design-director, frontend-qa-reviewer]
 optional_agents: [product-director, ux-agent, mobile-agent, integration-agent, infrastructure-agent, monitoring-agent, performance-agent]
 required_skills: [architecture-planning, api-development, fullstack-development, database-engineering, authentication-and-authorization, testing-and-qa, security-audit]
 composes: [product-discovery, web-app, mobile-app, desktop-app, security-remediation, production-release]
@@ -44,6 +44,8 @@ Optional: `product-director` (via product-discovery), `ux-agent` (design system 
 clients), `mobile-agent` (mobile client), `integration-agent` (payments, email/SMS, maps),
 `infrastructure-agent` + `monitoring-agent` (when deploy in scope), `performance-agent`
 (real-time load or CWV targets).
+- `design-director` (required): one DESIGN.md and token package across all clients.
+- `frontend-qa-reviewer` (required): browser review of every web client against DESIGN.md; evidence for gate G8.
 
 ## Skills and tools
 
@@ -59,7 +61,7 @@ id     agent                 objective                                  depends_
 FP-01  architecture-agent    services, API contract, event schema       brief                 1     docs/architecture.md, docs/adr/**, docs/api/**
                              (AsyncAPI or typed), authz matrix,
                              tenancy, idempotency rules → FROZEN
-FP-02  ux-agent              cross-client design system + tokens        brief                 1     docs/design/**, packages/ui-tokens/**
+FP-02  design-director       cross-client design system + tokens        brief                 1     docs/design/**, packages/ui-tokens/**
 FP-03  database-agent        schema, migrations, seeds, indexes for     FP-01                 2     db/**
                              hot queries named in FP-01
 FP-04  integration-agent     payment provider wrapper (test mode),      FP-01                 2     services/api/src/integrations/**

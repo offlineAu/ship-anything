@@ -6,7 +6,7 @@ description: >-
   storage review and store-ready release builds. Store submission is authorization-gated.
 level: [L2, L3, L4]
 required_agents: [mobile-agent, qa-agent]
-optional_agents: [architecture-agent, ux-agent, backend-agent, security-agent, release-agent]
+optional_agents: [architecture-agent, ux-agent, backend-agent, security-agent, release-agent, design-director]
 required_skills: [mobile-development, cross-platform-development, accessibility-engineering, testing-and-qa]
 composes: [product-discovery, production-release]
 ---

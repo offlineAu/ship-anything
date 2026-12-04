@@ -86,3 +86,21 @@ gates:
       - { id: limitations, check: "Known limitations disclosed", status: PENDING, evidence: [] }
       - { id: deployment-status, check: "Deployment status verified", status: PENDING, evidence: [] }
       - { id: fresh-setup, check: "A developer can install, configure, initialise the DB, run, test and build from the docs alone (fresh-clone run)", status: PENDING, evidence: [] }
+  # Frontend release gate: for any product with a user interface. Mark the whole gate's checks
+  # NOT_APPLICABLE (with a reason) only when the product has no UI. Evidence: DESIGN.md, screenshots at
+  # 1440/1024/768/390, Playwright reports, axe and performance reports (see the frontend-qa-reviewer agent).
+  G8_frontend:
+    title: Frontend release
+    checks:
+      - { id: design-direction-approved, check: "Design direction approved against the project brief", status: PENDING, evidence: [] }
+      - { id: design-system-applied, check: "Design system documented (DESIGN.md) and consistently applied", status: PENDING, evidence: [] }
+      - { id: pages-and-journeys, check: "All required pages and user journeys implemented", status: PENDING, evidence: [] }
+      - { id: controls-and-forms, check: "All controls and forms work", status: PENDING, evidence: [] }
+      - { id: real-api-integration, check: "Real API and backend integration verified", status: PENDING, evidence: [] }
+      - { id: layouts-inspected, check: "Desktop and mobile layouts inspected", status: PENDING, evidence: [] }
+      - { id: ui-states, check: "Loading, empty, error and success states verified", status: PENDING, evidence: [] }
+      - { id: accessibility-reviewed, check: "Accessibility reviewed (WCAG 2.2 AA target)", status: PENDING, evidence: [] }
+      - { id: performance-reviewed, check: "Performance reviewed (LCP, INP, CLS, bundle, media, 3D)", status: PENDING, evidence: [] }
+      - { id: browser-tests, check: "Browser tests completed", status: PENDING, evidence: [] }
+      - { id: visual-defects-retested, check: "Visual defects fixed and retested", status: PENDING, evidence: [] }
+      - { id: no-placeholders, check: "No placeholder content or fake functionality in production paths", status: PENDING, evidence: [] }

@@ -8,7 +8,10 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
 1. Resume first: if `.ship-anything/state/plan.yaml` exists, continue from it.
 2. Classify the request (level L1–L4) with the `parallel-agent-coordination` skill. Classify by deliverables
    and risk, never by prompt length. L1 → do it directly with one skill.
-3. Pick workflow(s) from `.ship-anything/workflows/` (start with `build-anything.md`).
+3. Pick workflow(s) from `.ship-anything/workflows/` (start with `build-anything.md`). For any UI, run
+   `npx ship-anything route --describe "<request>"` and activate only the agents and skills it returns.
+   Design before code: design-director writes `DESIGN.md` (template in `.ship-anything/templates/`) and approves
+   it before UI implementation; frontend-qa-reviewer verifies in a real browser (acceptance gate G8).
 4. Write the plan and task contracts (`.ship-anything/templates/`). Delegate only to the specialists the task
    needs; run independent tasks in parallel only when their file ownership does not overlap.
    Every `required_agents` entry of each composed workflow gets a task (or a recorded DESCOPED reason).

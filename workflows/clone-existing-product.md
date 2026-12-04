@@ -6,8 +6,8 @@ description: >-
   into the matching build workflow. Never copies proprietary code, assets, trademarks or
   content, and never bypasses access controls.
 level: [L2, L3, L4]
-required_agents: [research-agent, product-director, ux-agent, qa-agent]
-optional_agents: [architecture-agent, frontend-agent, backend-agent, mobile-agent, security-agent]
+required_agents: [research-agent, product-director, qa-agent, design-director]
+optional_agents: [architecture-agent, frontend-agent, backend-agent, mobile-agent, security-agent, ux-agent, frontend-qa-reviewer]
 required_skills: [competitive-product-analysis, product-research, requirements-analysis, ui-ux-design]
 composes: [product-discovery, website, web-app, mobile-app, fullstack-platform, production-release]
 ---
@@ -42,6 +42,7 @@ part and offer the original-build path); understanding a system's internals → 
 - `qa-agent` (required): acceptance verification plus originality checks.
 - Build agents come from the composed build workflow, only those it requires.
 - `security-agent` (optional): when the clone handles auth/payments/PII.
+- `design-director` replaces ux-agent for the original direction and the distinctiveness review (ux-agent optional for IA).
 
 ## Skills and tools
 
@@ -64,13 +65,13 @@ CL-01  research-agent     public-surface analysis: features, flows,  CL-00      
 CL-02  product-director   brief: MVP parity set, deliberate          CL-01           3     docs/product-brief.md
                           differentiators, out-of-scope (via
                           product-discovery)
-CL-03  ux-agent           original design direction: name/brand      CL-02           4     docs/design/**, tokens
+CL-03  design-director    original design direction: name/brand      CL-02           4     docs/design/**, tokens
                           placeholders, palette, type, iconography
                           distinct from the target
 CL-04  (build workflow)   website / web-app / mobile-app /           CL-02, CL-03    5+    per composed workflow
                           fullstack-platform tasks
 CL-05  qa-agent           acceptance tests + originality check       CL-04 integrated  n   tests/**
-CL-06  ux-agent           distinctiveness review vs target           CL-04 integrated  n   docs/design/review-*.md
+CL-06  design-director    distinctiveness review vs target           CL-04 integrated  n   docs/design/review-*.md
                           screenshots
 CL-07  (production-release) when deploy in scope                     CL-05, CL-06    n+1   see production-release
 ```

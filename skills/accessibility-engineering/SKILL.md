@@ -39,7 +39,7 @@ Do not use when:
 ## Inputs
 
 - Running app URL or component sources; the list of primary user journeys.
-- `docs/design-direction.md` (tokens, focus style, motion rules).
+- `DESIGN.md` (tokens, focus style, motion rules).
 - Target standard (default WCAG 2.2 AA) and any stricter contractual requirement.
 
 ## Procedure
@@ -115,7 +115,7 @@ Do not use when:
 
 ## Outputs
 
-- Requirements section for `docs/design-direction.md` (accessibility line items).
+- Requirements section for `DESIGN.md` (accessibility line items).
 - Audit report: findings table (criterion, severity, location, evidence, fix).
 - Automated tool output files (JSON/HTML) at the path in the task contract.
 - Agent report per `.ship-anything/templates/agent-report.md`.

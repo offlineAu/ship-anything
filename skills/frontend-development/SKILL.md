@@ -40,7 +40,7 @@ Do not use when:
 ## Inputs
 
 - Task contract (`.ship-anything/templates/task-contract.yaml`): acceptance criteria and `owns:` globs.
-- Product brief, design direction (`DESIGN.md` per `.ship-anything/templates/design-direction.md`), API contract if any.
+- Product brief, design direction (`DESIGN.md` per `.ship-anything/templates/DESIGN.md`), API contract if any.
 - Existing repo: `package.json`, lockfile, framework config, lint/format config, test setup, `.ship-anything/state/repo-map.md`.
 - Target browsers, SEO needs, auth model, deployment target.
 
@@ -108,6 +108,7 @@ Do not use when:
   instead (one lead only). Optional upstream `anthropic-webapp-testing` for Playwright flows.
 - Related skills: `responsive-design`, `accessibility-engineering`, `frontend-polish`,
   `interaction-design`, `browser-automation`.
+- Before reporting TESTED, complete `references/production-checklist.md` (real data, states, auth, a11y, widths, budgets, no fakes, build).
 
 ## Quality standards
 

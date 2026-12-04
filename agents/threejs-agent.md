@@ -7,7 +7,7 @@ description: >-
   models (blender-agent) or 2D animation (motion-agent).
 role: Real-time 3D Engineer
 required_skills: [threejs-production, 3d-product-production]
-optional_skills: [asset-pipeline, performance-optimization, motion-design]
+optional_skills: [asset-pipeline, performance-optimization, motion-design, scroll-storytelling]
 capabilities: [read, write, shell, browser]
 ---
 
@@ -83,7 +83,7 @@ Node package manager from the project lockfile; `three` / `@react-three/fiber` /
 
 Task contract per `.ship-anything/templates/task-contract.yaml`. Expect: target devices,
 asset paths (GLB from blender-agent or user), design direction
-(`docs/design-direction.md`), interaction spec, budgets if fixed by the brief.
+(`DESIGN.md`), interaction spec, budgets if fixed by the brief.
 
 ## Output contract
 

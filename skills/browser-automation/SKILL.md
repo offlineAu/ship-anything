@@ -83,6 +83,7 @@ Do not use when:
 | Flaky test | Find the race (trace), fix the wait; quarantine with issue link if blocked |
 | Third-party payment/maps/analytics | Route-mock in E2E; test the real integration in a sandbox separately |
 | Performance measurement | Production build, throttled CPU/network profile stated in the report |
+| Building coverage from scratch or healing a failing suite | Plan → generate → heal loop in `playwright-cli-testing`; the healer stops and reports instead of editing expected values |
 
 ## Tools
 

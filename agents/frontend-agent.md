@@ -6,7 +6,7 @@ description: >-
   browser-rendered surface, UI bug, or client-side behaviour change in a web app.
 role: Frontend Engineer
 required_skills: [frontend-development, responsive-design, accessibility-engineering]
-optional_skills: [frontend-polish, interaction-design, fullstack-development, browser-automation, playwright-cli-testing, chrome-devtools-debugging, library-docs-lookup, systematic-debugging]
+optional_skills: [frontend-polish, interaction-design, fullstack-development, browser-automation, playwright-cli-testing, chrome-devtools-debugging, library-docs-lookup, systematic-debugging, react-patterns, dashboard-ui, commerce-ux, scroll-storytelling]
 capabilities: [read, write, shell, browser]
 ---
 
@@ -78,7 +78,7 @@ tests; browser automation or screenshots for rendered checks.
 ## Input contract
 
 Task contract per `.ship-anything/templates/task-contract.yaml`; inputs normally include
-`docs/design-direction.md`, token files, API contract, relevant ACs.
+`DESIGN.md`, token files, API contract, relevant ACs.
 
 ## Output contract
 

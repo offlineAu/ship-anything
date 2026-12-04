@@ -7,7 +7,7 @@ description: >-
   against the baseline.
 level: [L1, L2, L3]
 required_agents: [orchestrator, qa-agent]
-optional_agents: [architecture-agent, frontend-agent, backend-agent, database-agent, ux-agent, performance-agent, security-agent, documentation-agent]
+optional_agents: [architecture-agent, frontend-agent, backend-agent, database-agent, ux-agent, performance-agent, security-agent, documentation-agent, design-director, frontend-qa-reviewer]
 required_skills: [existing-project-audit, codebase-intelligence, repository-mapping, regression-prevention, testing-and-qa]
 composes: [security-remediation, legacy-modernization, production-release]
 ---

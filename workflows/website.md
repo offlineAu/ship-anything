@@ -5,7 +5,7 @@ description: >-
   state: information architecture, responsive accessible pages, SEO metadata, optional
   motion, and measured Core Web Vitals. Composes production-release when going live.
 level: [L1, L2, L3]
-required_agents: [frontend-agent, qa-agent]
+required_agents: [frontend-agent, qa-agent, design-director, frontend-qa-reviewer]
 optional_agents: [ux-agent, motion-agent, performance-agent, documentation-agent]
 required_skills: [frontend-development, responsive-design, accessibility-engineering, testing-and-qa]
 composes: [production-release]
@@ -31,7 +31,7 @@ multiple clients share a backend → `fullstack-platform`.
 ## Inputs
 
 - Brief or request; content (copy, images, logos) or permission to use placeholders.
-- Brand assets the user owns; `docs/design-direction.md` if it exists.
+- Brand assets the user owns; `DESIGN.md` if it exists.
 - Hosting target if known (affects framework/static export choice).
 
 ## Agents
@@ -42,6 +42,8 @@ multiple clients share a backend → `fullstack-platform`.
 - `motion-agent` (optional, only when animation is requested): `src/motion/**`.
 - `performance-agent` (optional, L3 or explicit perf targets): CWV audit and fixes plan.
 - `documentation-agent` (optional): content-editing guide for non-developers.
+- `design-director` (required): DESIGN.md before any component; `ux-agent` (optional) adds IA and the state matrix.
+- `frontend-qa-reviewer` (required): independent browser review at 1440/1024/768/390 px, a11y and performance; evidence for gate G8.
 
 ## Skills and tools
 
@@ -54,7 +56,7 @@ Lighthouse CLI (`npx lighthouse <url> --output json`).
 
 ```
 id     agent              objective                                    depends_on        wave  owns
-WS-01  ux-agent           IA (sitemap, page sections), tokens,         -                 1     docs/design/**, src/styles/tokens.*
+WS-01  design-director    IA (sitemap, page sections), tokens,         -                 1     docs/design/**, src/styles/tokens.*
                           design direction (optional)
 WS-02  frontend-agent     scaffold, layout, nav, footer, base          WS-01             2     src/** except src/motion/**
                           components, SEO defaults (title, meta, OG)
@@ -106,7 +108,7 @@ orchestrator as a fresh re-run ("verified in single-session mode").
 
 ## Deliverables
 
-Site source, tests in `tests/**`, `docs/design-direction.md` (if WS-01), Lighthouse JSON
+Site source, tests in `tests/**`, `DESIGN.md` (if WS-01), Lighthouse JSON
 summaries in `perf/` (if WS-07), README section: run, build, edit content, deploy.
 
 ## Completion conditions

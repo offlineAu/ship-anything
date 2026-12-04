@@ -8,7 +8,7 @@ Two concurrently running tasks may never own overlapping globs.
 | `package.json`, lockfiles, root configs, CI files, route/registry index files | orchestrator (integration checkpoints only) |
 | `docs/product-brief.md`, acceptance criteria | product-director |
 | `docs/architecture.md`, `docs/adr/**`, API contracts (`openapi.*`, `schema.graphql`, `*.proto`) | architecture-agent |
-| `docs/design-direction.md`, design tokens | ux-agent |
+| `DESIGN.md`, design tokens | ux-agent |
 | UI components, pages, client state, styles | frontend-agent |
 | Animations/transition modules, motion tokens | motion-agent (coordinated with frontend-agent) |
 | 3D scenes (`**/three/**`, `**/scene/**`) | threejs-agent |

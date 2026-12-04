@@ -355,6 +355,30 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    commerce-ux:
+      category: design
+      version: 0.1.0
+      agents:
+        - frontend-agent
+        - ux-agent
+        - design-director
+      workflows: []
+      path: skills/commerce-ux/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     competitive-product-analysis:
       category: product-intelligence
       version: 0.1.0
@@ -477,6 +501,30 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    dashboard-ui:
+      category: design
+      version: 0.1.0
+      agents:
+        - frontend-agent
+        - ux-agent
+        - design-director
+      workflows: []
+      path: skills/dashboard-ui/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     database-engineering:
       category: software-engineering
       version: 0.1.0
@@ -514,6 +562,29 @@ skills:
       license: MIT
       has_scripts: false
       has_references: false
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
+    design-critique:
+      category: quality
+      version: 0.1.0
+      agents:
+        - frontend-qa-reviewer
+        - design-director
+      workflows: []
+      path: skills/design-critique/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
       compatibility:
         - claude
         - codex
@@ -642,6 +713,29 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    frontend-design-direction:
+      category: design
+      version: 0.1.0
+      agents:
+        - design-director
+        - ux-agent
+      workflows: []
+      path: skills/frontend-design-direction/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     frontend-development:
       category: software-engineering
       version: 0.1.0
@@ -653,7 +747,7 @@ skills:
       path: skills/frontend-development/SKILL.md
       license: MIT
       has_scripts: false
-      has_references: false
+      has_references: true
       compatibility:
         - claude
         - codex
@@ -1038,6 +1132,28 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    react-patterns:
+      category: software-engineering
+      version: 0.1.0
+      agents:
+        - frontend-agent
+      workflows: []
+      path: skills/react-patterns/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     regression-prevention:
       category: quality
       version: 0.1.0
@@ -1223,6 +1339,30 @@ skills:
       license: MIT
       has_scripts: false
       has_references: false
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
+    scroll-storytelling:
+      category: design
+      version: 0.1.0
+      agents:
+        - motion-agent
+        - threejs-agent
+        - frontend-agent
+      workflows: []
+      path: skills/scroll-storytelling/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
       compatibility:
         - claude
         - codex
@@ -1532,7 +1672,7 @@ skills:
       maintenance: active
       pin: null
       enabled: false
-      security: { status: needs-review, notes: "Markdown only, no scripts (per research). Pin to a commit after 2c5958e (2026-11-06) when per-skill Apache-2.0 licensing applies." }
+      security: { status: needs-review, notes: "Markdown only, no scripts (re-verified 2026-12-04). SKILL.md last changed in 41bbe19 (2026-09-03, about 9.4 KB). Pin to a commit after 2c5958e (2026-11-06) when per-skill Apache-2.0 licensing applies." }
     anthropic-webapp-testing:
       source: anthropics/skills
       path: skills/webapp-testing
@@ -1589,7 +1729,7 @@ skills:
       maintenance: active
       pin: null
       enabled: false
-      security: { status: needs-review, notes: "Markdown only, no scripts or hooks (per research)." }
+      security: { status: needs-review, notes: "Mostly Markdown. Since 2026-12-02 (f2a50de) fix-layout-shift ships scripts/shifts.cjs (Node + playwright-core, spawns ffmpeg, writes report and videos locally; no network beyond the app URL found on read). Also a stray empty .pl file and skills/fix-layout-shift/Untitled. Now also packaged as a Claude Code plugin (cdc447a). See reports/frontend-research-report.md." }
     ui-ux-pro-max:
       source: nextlevelbuilder/ui-ux-pro-max-skill
       license: MIT
@@ -1950,3 +2090,265 @@ skills:
         status: needs-review
         notes: >-
           Python 3.11+ `specify` CLI via uv; writes slash commands, templates and scripts into agent directories. Community extensions, presets and bundles come from online catalogs and can register hooks — upstream itself says to review community code before installing. Overlaps our requirements-analysis and architecture-planning skills and our workflows.
+    # --- Frontend research additions (2026-12-04). Evidence: reports/frontend-research-report.md ---
+    vercel-agent-skills:
+      source: vercel-labs/agent-skills
+      license: MIT
+      classification: ADOPT
+      category: design
+      agents: [ frontend-agent, frontend-qa-reviewer ]
+      role: "React/Next.js performance rules, composition patterns and the Web Interface Guidelines review; subset only"
+      subset: [ react-best-practices, composition-patterns, web-design-guidelines ]
+      install: "npx skills add vercel-labs/agent-skills --skill <name>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (Vercel; HEAD 5a37a63, 2026-11-20)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          No root LICENSE file: MIT is stated in the README and in SKILL.md frontmatter only (ask upstream or pin with that caveat). The chosen skills are Markdown only. web-design-guidelines bundles a pinned snapshot (vercel-labs/web-interface-guidelines 434b7f9, SHA-256 in SKILL.md) and tells the agent not to fetch rules from the network. react-best-practices is about 27k tokens across 72 rule files and its AGENTS.md is 108 KB; load rules on demand, never AGENTS.md whole. Skip deploy-to-vercel, vercel-cli-with-tokens and vercel-optimize (scripts, tokens). The standalone web-interface-guidelines install.sh curls from main into global agent dirs; do not use it.
+    react-frontend-skills-pymodel:
+      source: PyModel/react-frontend-skills
+      license: MIT
+      classification: OPTIONAL
+      category: design
+      agents: [ frontend-agent ]
+      role: "stack pack for React 19, Next.js 16, Tailwind v4, shadcn, TanStack Query, Zod, RHF, nuqs, Vitest, Playwright, MSW; opt in per project"
+      install: "npx skills add PyModel/react-frontend-skills -s <names>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (single maintainer; v4.3.0 on 2026-12-02)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          Large (18 skills, ~1.7 MB of Markdown); install only the skills that match the stack. Copies three Vercel skills with attribution and documented corrections (UPSTREAM.md). Its web-design-guidelines fetches rules at run time from a pinned raw.githubusercontent.com URL. Optional MCP package (@pymodel/react-frontend-skills-mcp) serves the same files read-only. Companion CLI reads package.json only (detect.mjs read).
+    frontend-skill-gabros20:
+      source: gabros20/frontend-skill
+      license: MIT
+      classification: ADAPT
+      category: design
+      agents: [ frontend-agent ]
+      role: "concept source for state completeness, ownership boundaries and provenance indexing; do not install"
+      install: null
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active but unproven (single author, 0 stars, created 2026-07-21; v0.5.1 on 2026-11-20)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "One 20 KB SKILL.md plus 31 reference files (~141k tokens total). install.sh copies into home-directory agent folders. Repo-only scripts and a Remotion demo; nothing runs at skill time. Re-express concepts with attribution." }
+    threejs-skills-emiliodominguez:
+      source: emiliodominguez/threejs-skills
+      license: MIT
+      classification: ADAPT
+      category: creative-production
+      agents: [ threejs-agent ]
+      role: "model-first 3D workflow concepts (inspect, fix, optimize, scene doctor, upgrade linter, scroll stories); optional install of the model-* skills after script review"
+      install: "npx skills@1 add emiliodominguez/threejs-skills --skill <name>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: new (created 2026-10-27, 5 commits on one day)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          13 foundation skills are an attributed fork of CloudAI-X/threejs-skills (metadata.source, THIRD_PARTY_NOTICES.md). Scripts run Node and headless Chrome (inspect/render/doctor), npx gltf-transform with network access (optimize), Blender (convert), Poly Haven and Sketchfab downloads (SKETCHFAB_TOKEN) and the paid Tripo API (TRIPO_API_KEY, model-generate). install.sh defaults to user-wide installs. Scripts not audited line by line.
+    threejs-skills-cloudai-x:
+      source: CloudAI-X/threejs-skills
+      license: MIT
+      classification: REFERENCE
+      category: creative-production
+      agents: []
+      role: "origin of the three.js foundation skills; prefer the fork above, which adds model workflows"
+      install: null
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (last push 2026-10-19)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "13 Markdown-only skills, ~22-30 KB each." }
+    playwright-test-agents:
+      source: microsoft/playwright
+      path: packages/playwright/src/agents
+      license: Apache-2.0
+      classification: ADAPT
+      category: quality
+      agents: [ qa-agent, frontend-qa-reviewer ]
+      role: "planner / generator / healer loop and seed-test convention for E2E coverage; use concepts in our QA skills, run init-agents only on user request"
+      install: "npx playwright@<pinned> init-agents --loop=claude|codex|opencode   (user decision)"
+      compatibility: [ claude, codex, opencode ]
+      maintenance: active (Microsoft; v1.65.2 on 2026-12-01)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          init-agents writes agent definitions into .claude/agents, .codex/agents or .opencode/prompts and writes .mcp.json / opencode.json (calls writeFile; whether it merges existing config was not verified), plus a GitHub Copilot workflow for that loop. The MCP server is `npx playwright run-test-mcp-server`, which runs tests and evaluates scripts in the browser. Docs say to regenerate after every Playwright upgrade. The repo's .claude/skills are maintainer-only.
+    gsap-skills:
+      source: greensock/gsap-skills
+      license: MIT
+      classification: ADOPT
+      category: design
+      agents: [ motion-agent, frontend-agent, threejs-agent ]
+      role: "official GSAP and ScrollTrigger usage rules; activate only when the project uses GSAP"
+      install: "npx skills add https://github.com/greensock/gsap-skills"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: moderate (last commit 2026-04-21; no releases)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          8 Markdown-only skills (~23k tokens total), no scripts or hooks. Skill descriptions and README tell agents to recommend GSAP when the user has not picked a library; our motion-design selection table takes precedence. The skills are MIT; the GSAP library itself is under GreenSock's own no-charge license, not an OSI license; surface that to the user.
+    lenis-skill:
+      source: darkroomengineering/lenis
+      path: skills/lenis
+      license: MIT
+      classification: ADOPT
+      category: design
+      agents: [ motion-agent, frontend-agent, threejs-agent ]
+      role: "official Lenis smooth-scroll setup and debugging; activate only when the project uses or adds Lenis"
+      install: "npx skills add darkroomengineering/lenis --skill lenis"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (skill edited 2026-12-01, 7a8fa4f; library v1.3.30)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Single 18 KB SKILL.md (~4.5k tokens), Markdown only. Lives in the library repo, so pin a commit, not a branch. The npx skills install path was not tested and is not in the README." }
+    shadcn-skill:
+      source: shadcn-ui/ui
+      path: skills/shadcn
+      license: MIT
+      classification: ADOPT
+      category: design
+      agents: [ frontend-agent, ux-agent ]
+      role: "official shadcn/ui CLI, registry, composition and DESIGN.md-to-theme workflow; activate only when components.json exists or shadcn is chosen"
+      install: "npx skills add shadcn-ui/ui --skill shadcn   |   MCP: npx shadcn@<pinned> mcp init"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (skill commit 05e7346, 2026-12-03; shadcn@4.24.0)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          Frontmatter pre-approves Bash(npx shadcn@latest *) and the pnpm/bun equivalents, and the body injects `npx shadcn@latest info --json` as dynamic context, so the CLI runs (from npm, @latest) when the skill loads in Claude Code. Strip allowed-tools or pin the CLI version before enabling. Community registries are third-party code. About 36k tokens across 14 files. Also ships migrate-radix-to-base (optional).
+    design-md-spec:
+      source: google-labs-code/design.md
+      license: Apache-2.0
+      classification: ADOPT
+      category: design
+      agents: [ design-director, ux-agent, frontend-agent ]
+      role: "format spec for DESIGN.md (YAML tokens plus prose sections) and its lint/diff/export CLI; align our DESIGN.md template with it"
+      install: "spec: docs/spec.md (read only)   |   CLI: npx @google/design.md@<pinned> lint DESIGN.md   (user decision)"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (Google Labs; HEAD db977b3 2026-11-18; release 0.4.0; spec version alpha)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Spec is Markdown. CLI is Node (bun.lock in repo) and was not run or audited. Spec version is 'alpha'; expect breaking changes. Token model borrows DTCG typed groups and {path} references." }
+    web-quality-skills:
+      source: addyosmani/web-quality-skills
+      license: MIT
+      classification: ADAPT
+      category: quality
+      agents: [ performance-agent, frontend-qa-reviewer, qa-agent ]
+      role: "evidence-led Lighthouse / Core Web Vitals / accessibility / SEO audit method; adapt into our performance and QA skills, optional install"
+      install: "npx skills add addyosmani/web-quality-skills --skill <name>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: moderate (v2 on 2026-08-24, afa8da9)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "6 skills, ~31k tokens. One script, web-quality-audit/scripts/analyze.sh: a local grep-based smoke test (read; no network calls found). Recommends Chrome DevTools MCP, which has its own telemetry caveats (see chrome-devtools-mcp)." }
+    motion-ai-kit:
+      source: motiondivision/ai-kit
+      license: NOASSERTION
+      classification: REFERENCE
+      category: design
+      agents: []
+      role: "reference for Motion (motion.dev) usage: CSS-or-Motion decision table and performance tiers; do not vendor"
+      install: "npx motion-ai   (user decision; configures hosted MCP https://mcp.motion.dev)"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (Motion; motion-ai v14.5.0 on 2026-11-28)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          No LICENSE file in the repo; only the npm package.json says MIT, so the skill text is not cleared for reuse. Skills are served from a hosted MCP server and change without a reinstall (no pinning possible). Motion+ is a paid tier with sign-in. The installer writes project or home-directory agent config (incl. .codex/config.toml).
+    r3f-docs-mcp:
+      source: pmndrs/react-three-fiber
+      license: MIT
+      classification: OPTIONAL
+      category: creative-production
+      agents: [ threejs-agent ]
+      role: "official React Three Fiber docs for agents via https://r3f.docs.pmnd.rs/llms.txt (+ llms-full.txt) and a hosted docs MCP at docs.pmnd.rs/api/mcp"
+      install: "MCP (remote): docs.pmnd.rs/api/mcp   |   read llms.txt directly"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (repo pushed 2026-12-03)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Hosted service: queries leave the machine; content is unpinned docs, treat as untrusted data. No official R3F or drei SKILL.md exists (checked repo trees 2026-12-04). llms-full.txt existence not verified." }
+    axe-core-playwright:
+      source: dequelabs/axe-core-npm
+      path: packages/playwright
+      license: MPL-2.0
+      classification: ADOPT
+      category: quality
+      agents: [ qa-agent, frontend-qa-reviewer ]
+      role: "automated WCAG checks inside Playwright tests (AxeBuilder with tags, include/exclude) for accessibility-engineering and testing-and-qa"
+      install: "npm install -D @axe-core/playwright@<pinned>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (Deque; v4.14.1 on 2026-11-24, axe-core v4.14.1)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Library, not a skill: no agent config changes. MPL-2.0 is file-level copyleft; using it as a dev dependency is fine, modifying its files means publishing those changes. axe-core says it finds on average 57% of WCAG issues; manual checks stay mandatory." }
+    lighthouse-ci:
+      source: GoogleChrome/lighthouse-ci
+      license: Apache-2.0
+      classification: ADOPT
+      category: quality
+      agents: [ performance-agent, qa-agent ]
+      role: "lab performance/a11y assertions and budgets in CI (lhci autorun + assert) for performance-optimization"
+      install: "npm install -D @lhci/cli@<pinned>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (v0.16.1 on 2026-11-11)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Getting-started uses upload.target=temporary-public-storage, which publishes reports at a public URL. Use filesystem or a self-hosted LHCI server for private apps. Lab data only; pair with web-vitals field data." }
+    web-vitals:
+      source: GoogleChrome/web-vitals
+      license: Apache-2.0
+      classification: ADOPT
+      category: quality
+      agents: [ performance-agent, monitoring-agent ]
+      role: "field (RUM) measurement of LCP, INP and CLS with attribution builds"
+      install: "npm install web-vitals@<pinned>"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (commit 94b3b4b, 2026-11-09)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Browser library; sends nothing by itself. Whatever endpoint the app reports to is the app's own privacy decision." }
+    dtcg-format:
+      source: design-tokens/community-group
+      license: W3C-Software-and-Document
+      classification: REFERENCE
+      category: design
+      agents: [ design-director, frontend-agent ]
+      role: "W3C Design Tokens Community Group format (stable 2025.10) for token files and aliases in design-system-engineering"
+      install: null
+      compatibility: []
+      maintenance: active (draft dated 2026-09-08 after the 2025.10 release)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Specification only. Community Group Report, not a W3C Standard. Reports licensed under the W3C Software and Document License (LICENSE.md)." }
+    argos-pr-review:
+      source: argos-ci/argos
+      path: .agents/skills/argos-pr-review
+      license: MIT
+      classification: REFERENCE
+      category: quality
+      agents: []
+      role: "reference for intent-first review of visual diffs in PRs (visual-regression); the skill targets the hosted Argos service"
+      install: null
+      compatibility: []
+      maintenance: active (repo commit 6160577, 2026-12-03)
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Repo-internal skills under .agents/ (not a published skill pack). Needs ARGOS_TOKEN and a personal token for reviews; hosted SaaS." }

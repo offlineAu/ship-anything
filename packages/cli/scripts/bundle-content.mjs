@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const pkg = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = path.resolve(pkg, '../..');
 const out = path.join(pkg, 'content');
-const items = ['agents', 'skills', 'workflows', '.ship-anything/config.yaml', '.ship-anything/registry.yaml',
+const items = ['agents', 'skills', 'workflows', '.ship-anything/config.yaml', '.ship-anything/registry.yaml', '.ship-anything/routing.yaml',
   '.ship-anything/policies', '.ship-anything/templates', '.ship-anything/adapters', 'LICENSE'];
 
 fs.rmSync(out, { recursive: true, force: true });

@@ -43,12 +43,16 @@ Do not use when:
 
 1. Define the metric and scenario precisely: which metric (LCP, p95 latency, query time,
    frame time), which percentile, device/network profile, data volume.
-2. Baseline: measure at least 5 runs (lab) on a production build, record median and spread,
+2. Baseline before reading code: measure at least 5 runs (lab) on a production build, record median and spread,
    tool versions, hardware, throttling. Save raw output (`lighthouse --output=json`, k6
    summary JSON). Use field data when available; lab data explains, field data decides.
+   Keep two lists: **measured** findings (with the run that showed them) and **hypotheses**
+   from code reading. Never report a Core Web Vitals failure without runtime evidence; use
+   measured failures to decide which source to inspect.
 3. Profile to locate time:
    - Frontend: Chrome DevTools Performance panel, Lighthouse, `web-vitals` attribution
-     build, bundle analyzer (`npx vite-bundle-visualizer`, `@next/bundle-analyzer`,
+     build (for INP, split time into input delay, processing time and presentation
+     delay and fix the largest part), bundle analyzer (`npx vite-bundle-visualizer`, `@next/bundle-analyzer`,
      `source-map-explorer`).
    - Backend: tracing spans (OpenTelemetry), flame graphs (`0x`, `clinic flame`, `py-spy
      record`, `pprof`, `cargo flamegraph`).
@@ -94,6 +98,12 @@ Core Web Vitals ("good" thresholds, at the 75th percentile of page loads):
   for the user to accept rather than inventing one.
 - An improvement smaller than the measured noise is "no change".
 - Never trade correctness, security or accessibility for speed without user sign-off.
+- Tool routing, with fallbacks so optional setup never blocks the audit: DevTools trace
+  (or `chrome-devtools-debugging`) → Lighthouse CLI → PageSpeed Insights; field data from
+  the project's RUM/`web-vitals` → CrUX via PageSpeed Insights → state "no field data".
+  CWV claims need lab evidence and, where traffic exists, p75 field data.
+- Lighthouse CI: never use `temporary-public-storage` uploads by default; use filesystem
+  output or a self-hosted server, and run each URL several times.
 
 ## Tools
 
@@ -101,6 +111,12 @@ Core Web Vitals ("good" thresholds, at the 75th percentile of page loads):
   `web-vitals` library, Chrome DevTools.
 - k6, autocannon, wrk, Locust for load. OpenTelemetry, clinic.js, py-spy, pprof for profiling.
 - Database EXPLAIN tooling; `browser-automation` for scripted, repeatable lab runs.
+- Optional upstream: `web-quality-skills` (see .ship-anything/registry.yaml) for full
+  Lighthouse/CWV/a11y/SEO audit checklists.
+- Attribution: the measure-first audit method, measured-versus-hypothesis split, tool routing
+  with fallbacks and three-part INP diagnosis are adapted from addyosmani/web-quality-skills
+  (MIT) @ afa8da9 (`skills/web-quality-audit/SKILL.md`, `skills/core-web-vitals/SKILL.md`
+  and its INP reference). Our own words.
 
 ## Quality standards
 
@@ -114,6 +130,7 @@ Core Web Vitals ("good" thresholds, at the 75th percentile of page loads):
 - Optimizing without profiling (guessing the bottleneck).
 - Measuring a dev build or a single run.
 - Reporting estimated or "expected" improvements as results.
+- Listing code-reading hypotheses as measured CWV failures.
 - Adding caches without invalidation, creating stale-data bugs.
 - Load testing production or a paid third-party API without authorization.
 

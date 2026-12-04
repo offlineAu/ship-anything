@@ -90,7 +90,11 @@ research tasks is delegated to research-agent.
 0. RESUME   if state/plan.yaml exists → load it, verify last statuses against the repo, continue.
 1. INTAKE   restate the goal in ≤ 3 lines; list deliverables; note hard constraints.
 2. DISCOVER repo map (cached in state/repo-map.md) — skip for empty repos.
-3. CLASSIFY level L1–L4 + risk flags; pick workflows.
+3. CLASSIFY level L1–L4 + risk flags; pick workflows. Any user interface in scope: run
+            `ship-anything route --describe "<request>"` and use its agents and skills
+            (it detects the stack; never assign stack-specific skills it didn't detect).
+            UI work starts with a design wave: design-director (DESIGN.md) → ux-agent
+            (IA, journeys, states) → implementation → frontend-qa-reviewer (browser review, G8).
 4. PLAN     L1: act directly with one skill, then self-verify freshly → done.
             L2+: write plan.yaml (waves), contracts with owns/depends_on/acceptance.
             Coverage check: every `required_agents` entry of every composed workflow has at

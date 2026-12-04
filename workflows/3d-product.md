@@ -5,7 +5,7 @@ description: >-
   scenes, Blender-modelled or sourced models optimised to GLB, with licensing provenance,
   performance budgets, fallbacks and accessibility. Creative workflow; composes into web apps.
 level: [L2, L3, L4]
-required_agents: [threejs-agent, qa-agent]
+required_agents: [threejs-agent, qa-agent, design-director, frontend-qa-reviewer]
 optional_agents: [blender-agent, ux-agent, motion-agent, frontend-agent, performance-agent]
 required_skills: [threejs-production, 3d-product-production, asset-pipeline]
 composes: []
@@ -34,7 +34,7 @@ use `video-production` or plain images); game development with physics/netcode (
 - Target devices, per-project asset budgets (triangles, texture resolution, file size) —
   set in the task contract from the brief; if absent, architecture/perf sets them and
   records them as assumptions.
-- `docs/design-direction.md` (lighting mood, materials, palette).
+- `DESIGN.md` (lighting mood, materials, palette).
 
 ## Agents
 
@@ -45,6 +45,8 @@ use `video-production` or plain images); game development with physics/netcode (
 - `motion-agent` (optional): camera moves/scroll choreography beyond basic orbit controls.
 - `frontend-agent` (optional): mounting the component into pages it owns.
 - `performance-agent` (optional; required when budgets are tight or mobile is primary).
+- `design-director` (required): art direction in DESIGN.md (lighting, materials, motion personality).
+- `frontend-qa-reviewer` (required): device and width matrix, frame rate, fallbacks, reduced motion; evidence for gate G8.
 
 ## Skills and tools
 
@@ -58,7 +60,7 @@ glTF validator, Playwright screenshots of the canvas.
 
 ```
 id     agent               objective                                  depends_on       wave  owns
-3D-01  ux-agent            art direction: lighting, materials,        -                1     docs/design/3d/**
+3D-01  design-director     art direction: lighting, materials,        -                1     docs/design/3d/**
                            camera, interaction spec (optional)
 3D-02  blender-agent       model/source assets; record license +      3D-01            2     assets/3d/**, assets/3d/scripts/**
                            source per asset; scripted GLB export

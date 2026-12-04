@@ -37,7 +37,7 @@ Do not use when:
 
 ## Inputs
 
-- `docs/design-direction.md`.
+- `DESIGN.md`.
 - Stack: framework, styling approach (CSS variables, Tailwind, CSS-in-JS, native themes).
 - Existing component inventory and token files, if any.
 - Platforms to target (web, iOS, Android, desktop) — determines token export formats.
