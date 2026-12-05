@@ -128,4 +128,13 @@ For every data view and every mutation:
       an email or other personal data in the URL, history and logs (`method="post"` with an `action`, or no form).
 - [ ] **No enumeration:** signup, waitlist, login, reset and lookup responses are identical (status, body, timing
       class) for existing and new records; a 201-versus-200 difference tells anyone who is already registered.
+- [ ] **Brute-force limits belong to the target, not the session:** PIN, password and approval attempts are limited per
+      account (or per approver) with a lockout that survives logging in again. A per-session limit let a signed-in
+      user guess a 4-digit manager PIN in about 5 minutes by re-authenticating. Don't let failed attempts flood the
+      audit view either (aggregate or cap them).
+- [ ] **Global key handlers don't steal input:** a keypad or shortcut listening on `document` must ignore keystrokes
+      aimed at inputs, textareas and selects; digits typed in a reason field filled a PIN pad in a real build.
+- [ ] **Money boundary cases:** 100% discounts and zero totals can still be closed and reported (a comped check that
+      can only be voided loses the comp record); refunds reduce the totals, the payment-method split and top items
+      in reports; customer-facing receipts never print internal reasons.
 

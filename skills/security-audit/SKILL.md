@@ -113,6 +113,8 @@ Severity rubric:
 
 ## Common failures
 
+- Per-session attempt limits on PINs, passwords or approvals: logging in again resets them. A benchmark build had a "separate approval lock" that was per session, and a 4-digit manager PIN fell in about 5 minutes. Limit per account or approver, and test by re-authenticating between attempts.
+
 - Answering "already registered" differently from "new" (status code, body or timing) on signup, waitlist, login or lookup endpoints: it enumerates your users. A benchmark build's code comment promised identical responses while the status codes differed.
 
 - Testing a guarded page only with the credential the app issued. Always try a forged, guessed or

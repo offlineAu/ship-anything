@@ -294,10 +294,17 @@ export function buildBrief({ describe, types, features = [], entries, sch, date,
  * Lint a filled-in brief: sections present, no placeholders, and an honest evidence record.
  * Counts DISTINCT selected references (the same reference chosen for several needs is one).
  * Evidence levels: `inspected: browser` (opened live), `inspected: docs` (official docs/README/walkthrough
- * only), `inspected: no`. `yes` is accepted as an alias of browser. At least 3 distinct references need
+ * only), `inspected: no`. The old `yes` is rejected as ambiguous. At least 3 distinct references need
  * browser or docs evidence with an analysis path; at least 1 must be browser-inspected; fewer than 2
  * browser-inspected needs an `Evidence limits:` line saying what could not be observed.
  */
+/** Paths like analyses/<id>.md named on Selected lines (to cross-check the files themselves). */
+export function analysisPaths(text) {
+  const out = new Set();
+  for (const m of text.matchAll(/^- Selected: (.+)$/gm)) for (const p of m[1].matchAll(/analyses\/[A-Za-z0-9._-]+\.md/g)) out.add(p[0]);
+  return [...out];
+}
+
 export function lintBrief(text) {
   const problems = [];
   const heads = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
@@ -313,10 +320,11 @@ export function lintBrief(text) {
       const lvl = /inspected:\s*(browser|yes|docs|no)\b/i.exec(part)?.[1]?.toLowerCase();
       if (!name) continue;
       if (!lvl) { problems.push(`"${name}": a Selected entry must state inspected: browser | docs | no`); continue; }
+      if (lvl === 'yes') { problems.push(`"${name}": "inspected: yes" is ambiguous. Say "inspected: browser" (opened live) or "inspected: docs" (documentation or README only)`); continue; }
       const evidence = /analyses\/|\.md|inspection\.json|https?:\/\//i.test(part);
       const cur = refs.get(name) ?? { level: 'no', evidence: false };
-      const rank = { no: 0, docs: 1, browser: 2, yes: 2 };
-      if (rank[lvl] > rank[cur.level]) refs.set(name, { level: lvl === 'yes' ? 'browser' : lvl, evidence });
+      const rank = { no: 0, docs: 1, browser: 2 };
+      if (rank[lvl] > rank[cur.level]) refs.set(name, { level: lvl, evidence });
       else refs.set(name, cur);
     }
   }

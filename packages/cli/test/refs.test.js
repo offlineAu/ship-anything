@@ -27,7 +27,18 @@ const FIXTURE = list(
   { id: 'motion-story', name: 'Scroll story site', url: 'https://story.example.com/', category: 'scroll-storytelling', reference_type: 'motion-reference', relevance_tags: ['scroll', 'narrative'] },
 );
 
-const run = (dir, ...args) => cli(['refs', ...args], dir);
+// lint-brief now cross-checks the analysis files a brief names, so tests that exercise other rules first create valid ones.
+function ensureAnalyses(dir) {
+  const f = path.join(dir, 'reports/reference-selection.md');
+  if (!fs.existsSync(f)) return;
+  const base = path.join(dir, '.ship-anything/reference-intelligence/analyses');
+  fs.mkdirSync(base, { recursive: true });
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/analyses\/([A-Za-z0-9._-]+)\.md/g)) {
+    const file = path.join(base, `${m[1]}.md`);
+    if (!fs.existsSync(file)) fs.writeFileSync(file, `---\nid: ${m[1]}\n---\n\nInferred: placeholder analysis for a test.\n`);
+  }
+}
+const run = (dir, ...args) => { if (args[0] === 'lint-brief') ensureAnalyses(dir); return cli(['refs', ...args], dir); };
 
 test('validate accepts a well-formed library and reports its size', () => {
   const r = run(libProject(FIXTURE), 'validate');
@@ -125,20 +136,20 @@ test('lint-brief fails on a fresh skeleton and passes only a complete, evidence-
     'Relevant application references', 'Relevant component references', 'Relevant motion references', 'Relevant mobile references',
     'Patterns selected', 'Patterns rejected', 'Implementation implications', 'Originality requirements'];
   const done = sections.map((s) => `## ${s}\n\n- ${s} is written.\n`).join('\n')
-    + '\n- Selected: Resto POS, inspected: yes, analyses/resto-pos.md, teaches order entry\n'
-    + '- Selected: Metrics demo, inspected: yes, analyses/dash-demo.md, teaches KPI layout\n'
-    + '- Selected: Scroll story, inspected: yes, analyses/motion-story.md, teaches pinned storytelling\n';
+    + '\n- Selected: Resto POS, inspected: browser, analyses/resto-pos.md, teaches order entry\n'
+    + '- Selected: Metrics demo, inspected: browser, analyses/dash-demo.md, teaches KPI layout\n'
+    + '- Selected: Scroll story, inspected: browser, analyses/motion-story.md, teaches pinned storytelling\n';
   fs.writeFileSync(path.join(dir, 'reports/reference-selection.md'), done);
   const ok = run(dir, 'lint-brief');
   assert.equal(ok.code, 0, ok.out);
 
-  const claimed = done.replace('inspected: yes, analyses/dash-demo.md,', 'looked at it,');
+  const claimed = done.replace('inspected: browser, analyses/dash-demo.md,', 'looked at it,');
   fs.writeFileSync(path.join(dir, 'reports/reference-selection.md'), claimed);
   assert.equal(run(dir, 'lint-brief').code, 1, 'a Selected line must state inspected yes/no');
 
-  const missingEvidence = done.replace(/inspected: yes, analyses\/[a-z-]+\.md, /g, 'inspected: yes, ');
+  const missingEvidence = done.replace(/inspected: browser, analyses\/[a-z-]+\.md, /g, 'inspected: browser, ');
   fs.writeFileSync(path.join(dir, 'reports/reference-selection.md'), missingEvidence);
-  assert.equal(run(dir, 'lint-brief').code, 1, '"inspected: yes" needs an analysis path or evidence');
+  assert.equal(run(dir, 'lint-brief').code, 1, '"inspected: browser" needs an analysis path or evidence');
 });
 
 test('the shipped catalog (when seeded) validates, and refs works without init using bundled content', () => {
@@ -174,7 +185,7 @@ test('a generated brief contains no placeholder text outside its placeholders: f
   assert.doesNotMatch(header, /TO FILL/, 'the header must not trip its own lint');
   // resolve every placeholder, drop candidate Selected lines, add three evidence-backed ones
   const resolved = text.split('\n').filter((l) => !l.startsWith('- Selected:')).join('\n').replaceAll('TO FILL', 'Done')
-    + '\n- Selected: A, inspected: yes, analyses/a.md, teaches x\n- Selected: B, inspected: yes, analyses/b.md, teaches y\n- Selected: C, inspected: yes, analyses/c.md, teaches z\n';
+    + '\n- Selected: A, inspected: browser, analyses/a.md, teaches x\n- Selected: B, inspected: browser, analyses/b.md, teaches y\n- Selected: C, inspected: browser, analyses/c.md, teaches z\n';
   fs.writeFileSync(f, resolved);
   const r = run(dir, 'lint-brief');
   assert.equal(r.code, 0, r.out);
@@ -287,4 +298,34 @@ test('analyses: every "Observed" line needs an evidence pointer, so "observed" c
   assert.equal((bad.out.match(/claim without/g) ?? []).length, 2);
   fs.writeFileSync(a, '---\nid: wrong-id\n---\nInferred: x\n');
   assert.match(run(dir, 'validate').out, /front matter id must be "resto-pos-app"/);
+});
+
+test('lint-brief rejects the ambiguous "inspected: yes" and checks the analysis files themselves', () => {
+  const dir = libProject(FIXTURE);
+  const base = path.join(dir, '.ship-anything/reference-intelligence/analyses');
+  fs.mkdirSync(base, { recursive: true });
+  fs.mkdirSync(path.join(dir, 'reports'), { recursive: true });
+  const sections = ['Project category', 'Required pages', 'Important user journeys', 'Visual direction', 'Relevant reference websites',
+    'Relevant application references', 'Relevant component references', 'Relevant motion references', 'Relevant mobile references',
+    'Patterns selected', 'Patterns rejected', 'Implementation implications', 'Originality requirements'];
+  const body = sections.map((x) => `## ${x}\n\n- ${x} is written.\n`).join('\n');
+  const f = path.join(dir, 'reports/reference-selection.md');
+  const sel = (lvl) => `\n- Selected: A, inspected: ${lvl}, analyses/a.md, x\n- Selected: B, inspected: browser, analyses/b.md, y\n- Selected: C, inspected: docs, analyses/c.md, z\n`;
+  const mk = (id, text) => fs.writeFileSync(path.join(base, `${id}.md`), `---\nid: ${id}\n---\n\n${text}\n`);
+  // the old "yes" alias let docs-only evidence pass as browser inspection
+  fs.writeFileSync(f, body + sel('yes')); for (const id of ['a', 'b', 'c']) mk(id, 'Inferred: ok');
+  const yes = cli(['refs', 'lint-brief'], dir);
+  assert.equal(yes.code, 1);
+  assert.match(yes.out, /"inspected: yes" is ambiguous/);
+  // a named analysis must exist
+  fs.writeFileSync(f, body + sel('browser') + '\nEvidence limits: only two references could be opened.\n');
+  fs.rmSync(path.join(base, 'c.md'));
+  assert.match(cli(['refs', 'lint-brief'], dir).out, /analyses\/c\.md: analysis file not found/);
+  // and must pass the evidence rule: Observed claims need an [evidence: ...] pointer
+  mk('c', 'Observed (docs): sort indicator on the active column only');
+  const bad = cli(['refs', 'lint-brief'], dir);
+  assert.equal(bad.code, 1);
+  assert.match(bad.out, /analyses\/c\.md: line \d+: "Observed" claim without an \[evidence/);
+  mk('c', 'Observed (docs): sort indicator on the active column only [evidence: docs https://example.com/table]');
+  assert.equal(cli(['refs', 'lint-brief'], dir).code, 0, cli(['refs', 'lint-brief'], dir).out);
 });

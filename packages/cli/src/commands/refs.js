@@ -5,7 +5,7 @@ import YAML from 'yaml';
 import { findContentRoot } from '../lib/content.js';
 import { route } from '../lib/router.js';
 import {
-  refsPaths, loadSchemas, loadCatalog, validateCatalog, validateEntry, searchCatalog, buildBrief, lintBrief, normUrl,
+  refsPaths, loadSchemas, loadCatalog, validateCatalog, validateEntry, searchCatalog, buildBrief, lintBrief, lintAnalysis, analysisPaths, normUrl,
 } from '../lib/refs.js';
 import { ui } from '../lib/ui.js';
 
@@ -26,7 +26,7 @@ export async function run(args, opts) {
     case 'validate': return validate(paths, opts);
     case 'verify': return verify(paths, opts);
     case 'brief': return brief(cwd, contentRoot, paths, opts);
-    case 'lint-brief': return lint(cwd, rest[0] ?? opts.file);
+    case 'lint-brief': return lint(cwd, rest[0] ?? opts.file, paths);
     case 'inspect': return inspect(cwd, contentRoot, rest, opts);
     default: console.log(help); return sub ? 1 : 0;
   }
@@ -199,10 +199,17 @@ function brief(cwd, contentRoot, paths, opts) {
   return 0;
 }
 
-function lint(cwd, file) {
+function lint(cwd, file, paths) {
   const f = path.resolve(cwd, file ?? 'reports/reference-selection.md');
   if (!fs.existsSync(f)) { ui.error(`${path.relative(cwd, f)} not found. Create it with: ship-anything refs brief --describe "<request>"`); return 1; }
-  const problems = lintBrief(fs.readFileSync(f, 'utf8'));
+  const text = fs.readFileSync(f, 'utf8');
+  const problems = lintBrief(text);
+  // the analyses named on Selected lines must exist and pass the evidence rule (Observed claims need [evidence: ...])
+  for (const rel of analysisPaths(text)) {
+    const hit = [path.join(paths.base, rel), path.join(cwd, rel), path.join(cwd, '.ship-anything/reference-intelligence', rel)].find((x) => fs.existsSync(x));
+    if (!hit) { problems.push(`${rel}: analysis file not found`); continue; }
+    for (const m of lintAnalysis(fs.readFileSync(hit, 'utf8'), path.basename(rel, '.md'))) problems.push(`${rel}: ${m}`);
+  }
   if (problems.length) { for (const p of problems) ui.error(p); ui.error(`${path.relative(cwd, f)}: not ready (${problems.length} problem(s))`); return 1; }
   ui.ok(`${path.relative(cwd, f)}: complete (sections present, no placeholders, inspected references recorded)`);
   return 0;
