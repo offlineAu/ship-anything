@@ -200,10 +200,13 @@ export const BRIEF_SECTIONS = [
 ];
 export const FILL = 'TO FILL';
 
-export function buildBrief({ describe, types, entries, sch, date, limit = 3, now }) {
+export function buildBrief({ describe, types, features = [], entries, sch, date, limit = 3, now }) {
   const lines = []; const push = (...l) => lines.push(...l);
   const primary = types[0] ?? 'web-app';
-  const needs = types.flatMap((t) => (sch.needs.needs[t] ?? []).map((n) => ({ ...n, projectType: t })));
+  const needs = [
+    ...types.flatMap((t) => (sch.needs.needs[t] ?? []).map((n) => ({ ...n, projectType: t }))),
+    ...features.flatMap((f) => (sch.needs.features?.[f] ?? []).map((n) => ({ ...n, projectType: `feature:${f}` }))),
+  ];
   const seen = new Set();
   const used = new Set(); // spread: an entry is a candidate for one need only, so the library isn't one source repeated
   const perNeed = needs.map((n) => {
@@ -222,7 +225,7 @@ export function buildBrief({ describe, types, entries, sch, date, limit = 3, now
     '| Date | Query or source | Tool | Result / limitation |', '|---|---|---|---|',
     `| ${date} | catalog search per need (below) | \`ship-anything refs search\` | metadata candidates only |`,
     `| | ${FILL}: live web search, Inspo MCP if installed, design galleries (human-browse-only sources noted) | | |`, '');
-  push('## Project category', '', `- Router project type(s): ${types.length ? types.join(', ') : '(none matched)'}.`, `- ${FILL}: one sentence on what the product is and who uses it.`, '');
+  push('## Project category', '', `- Router project type(s): ${types.length ? types.join(', ') : '(none matched)'}${features.length ? `; features: ${features.join(', ')}` : ''}.`, `- ${FILL}: one sentence on what the product is and who uses it.`, '');
   push('## Required pages', '', `- ${FILL}: list every page/screen the product needs.`, '');
   push('## Important user journeys', '', `- ${FILL}: the 3–5 journeys that decide whether the product is good.`, '');
   push('## Visual direction', '', `- ${FILL}: the direction the references support (hand to design-director; DESIGN.md owns the final system).`, '');

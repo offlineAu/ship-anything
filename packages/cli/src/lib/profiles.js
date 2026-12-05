@@ -27,6 +27,8 @@ const PROFILE_TYPES = {
   reverse: ['redesign'],
   ai: ['ai-app', 'web-app'],
 };
+// Skills a profile always preloads regardless of routing (the profile's own specialism).
+const PROFILE_SKILLS = { creative: ['scroll-storytelling', 'motion-design', 'threejs-production'], ai: ['llm-integration', 'llm-grounding', 'llm-evals'] };
 const CORE_WORKFLOWS = ['build-anything', 'product-discovery', 'security-remediation', 'production-release'];
 const CORE_AGENTS = ['orchestrator', 'qa-agent', 'security-agent', 'documentation-agent', 'release-agent'];
 const CORE_CATEGORIES = ['efficiency'];
@@ -55,6 +57,7 @@ export function resolveProfile(root, names) {
   for (const s of listSkills(root).filter((x) => x.data)) {
     if (CORE_CATEGORIES.includes(s.data.metadata?.category)) skills.add(s.id);
   }
+  for (const s of names.flatMap((n) => PROFILE_SKILLS[n] ?? [])) skills.add(s);
   const routingFile = path.join(root, '.ship-anything/routing.yaml');
   if (fs.existsSync(routingFile)) {
     const routing = YAML.parse(fs.readFileSync(routingFile, 'utf8'));

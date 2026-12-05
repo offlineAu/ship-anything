@@ -131,6 +131,10 @@ export function validateContent(root) {
     try {
       const needs = YAML.parse(fs.readFileSync(path.join(rp.schemasDir, 'needs.yaml'), 'utf8'));
       const routing = YAML.parse(fs.readFileSync(path.join(root, '.ship-anything/routing.yaml'), 'utf8'));
+      for (const [f, list] of Object.entries(needs.features ?? {})) {
+        if (!routing.features?.[f]) err('reference-intelligence/schemas/needs.yaml', `feature "${f}" is not in routing.yaml`);
+        for (const n of list ?? []) if (Object.keys(n).sort().join(',') !== 'need,query,types') err('reference-intelligence/schemas/needs.yaml', `feature ${f}: entry ${JSON.stringify(n.need ?? n)} must have exactly need, query, types`);
+      }
       for (const [t, list] of Object.entries(needs.needs ?? {})) {
         if (!routing.project_types?.[t]) err('reference-intelligence/schemas/needs.yaml', `project type "${t}" is not in routing.yaml`);
         for (const n of list ?? []) {

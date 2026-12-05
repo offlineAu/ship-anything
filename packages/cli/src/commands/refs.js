@@ -182,14 +182,14 @@ async function verify(paths, opts) {
 function brief(cwd, contentRoot, paths, opts) {
   const describe = opts.describe ?? '';
   const { sch, entries } = loadAll(paths);
-  let types;
-  if (opts.type) types = String(opts.type).split(',').map((s) => s.trim()).filter(Boolean);
-  else {
-    try { types = route({ contentRoot, projectRoot: cwd, describe }).types.map((t) => t.id); } catch { types = []; }
-  }
+  let types; let features = [];
+  try {
+    const routed = route({ contentRoot, projectRoot: cwd, describe, type: opts.type });
+    types = routed.types.map((t) => t.id); features = routed.features.map((f) => f.id);
+  } catch { types = opts.type ? String(opts.type).split(',').map((s) => s.trim()).filter(Boolean) : []; }
   if (!types.length) { ui.error('Could not infer a project type. Pass --type (e.g. saas-dashboard, pos-app, ecommerce, marketing-site, creative-site, 3d-product, web-app, redesign, ai-app) or a clearer --describe.'); return 1; }
   const usable = entries.filter((e) => !e._unreachable);
-  const { markdown, perNeed } = buildBrief({ describe, types, entries: usable, sch, date: today() });
+  const { markdown, perNeed } = buildBrief({ describe, types, features, entries: usable, sch, date: today() });
   const out = path.resolve(cwd, opts.out ?? 'reports/reference-selection.md');
   if (fs.existsSync(out) && !opts.force) { ui.error(`${path.relative(cwd, out)} exists. Pass --force to overwrite, or --out <path>.`); return 1; }
   fs.mkdirSync(path.dirname(out), { recursive: true });

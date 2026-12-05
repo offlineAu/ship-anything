@@ -46,3 +46,16 @@ needs:
     - { need: "Chat and assistant interfaces", query: "ai chat interface assistant", types: [production-app] }
     - { need: "Sources, citations and uncertainty UI", query: "ai assistant citations sources chat", types: [production-app, workflow-reference] }
     - { need: "Settings, history and onboarding", query: "settings onboarding activity feed", types: [production-app, component-reference] }
+# Added on top of the project type's needs when the router detects the feature in the request.
+features:
+  scroll-storytelling:
+    - { need: "Scroll-linked and pinned storytelling (how it is actually built)", query: "scroll storytelling scroll animation pinned sections scrollytelling", types: [motion-reference, marketing-site] }
+    - { need: "Reduced-motion and mobile handling of motion-heavy sites", query: "scroll animation mobile reduced motion image sequence", types: [motion-reference, technical-reference] }
+  motion:
+    - { need: "Interaction details (transitions, cursor, micro-interactions)", query: "page transitions micro-interactions cursor navigation animation", types: [motion-reference, component-reference] }
+  3d:
+    - { need: "Interactive 3D and product presentation", query: "interactive 3d three.js product configurator webgl", types: [motion-reference, technical-reference] }
+  data-viz:
+    - { need: "Charts and data visualisation patterns", query: "charts data visualization sparkline analytics", types: [production-app, component-reference] }
+  forms:
+    - { need: "Form and validation patterns", query: "forms validation wizard multi-step", types: [component-reference, production-app] }

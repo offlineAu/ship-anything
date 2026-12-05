@@ -257,3 +257,19 @@ test('needs.yaml entries are well-formed (comma-containing values are quoted) an
 });
 
 function await_import_yaml() { return YAML_LIB; }
+
+test('a motion-led request gets motion needs from the router features, not only the project type', () => {
+  const dir = libProject(FIXTURE);
+  const r = run(dir, 'brief', '--describe', 'Launch website for a smart lamp with a scroll-driven storytelling hero, parallax and page transitions');
+  assert.equal(r.code, 0, r.out);
+  const text = fs.readFileSync(path.join(dir, 'reports/reference-selection.md'), 'utf8');
+  assert.match(text, /features: .*scroll-storytelling/);
+  assert.match(text, /Need: Scroll-linked and pinned storytelling/);
+  assert.match(text, /\*\*Scroll story site\*\*/);
+});
+
+test('the creative profile preloads the motion skills', () => {
+  const dir = tmpProject();
+  assert.equal(cli(['init', '--agent', 'claude', '--profile', 'creative', '--yes'], dir).code, 0);
+  for (const s of ['scroll-storytelling', 'motion-design', 'threejs-production']) assert.ok(fs.existsSync(path.join(dir, '.claude/skills', s, 'SKILL.md')), s);
+});
