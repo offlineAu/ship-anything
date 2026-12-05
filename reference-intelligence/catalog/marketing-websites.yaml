@@ -1,0 +1,200 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: linear-site
+  name: "Linear"
+  url: "https://linear.app"
+  category: saas-marketing
+  subcategory: "issue tracking product site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["issue tracking", "project management", "software teams", "roadmaps"]
+  workflow_tags: ["issues", "cycles", "roadmaps"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: vercel-site
+  name: "Vercel"
+  url: "https://vercel.com"
+  category: saas-marketing
+  subcategory: "developer cloud platform site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["developer platform", "deployments", "frontend cloud", "ai"]
+  workflow_tags: ["deploy", "preview", "observability"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: notion-site
+  name: "Notion"
+  url: "https://www.notion.com"
+  category: saas-marketing
+  subcategory: "workspace product site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["workspace", "docs", "wiki", "projects", "ai"]
+  workflow_tags: ["docs", "databases", "projects"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: figma-site
+  name: "Figma"
+  url: "https://www.figma.com"
+  category: saas-marketing
+  subcategory: "design platform site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["design tool", "collaboration", "prototyping", "dev mode"]
+  workflow_tags: ["design", "prototype", "handoff"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: framer-site
+  name: "Framer"
+  url: "https://www.framer.com"
+  category: saas-marketing
+  subcategory: "website builder site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["website builder", "design", "publishing", "animation"]
+  workflow_tags: ["design", "publish", "cms"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: raycast-site
+  name: "Raycast"
+  url: "https://www.raycast.com"
+  category: product-site
+  subcategory: "launcher app site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["launcher", "productivity", "extensions", "macos"]
+  workflow_tags: ["search", "extensions", "ai"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: resend-site
+  name: "Resend"
+  url: "https://resend.com"
+  category: saas-marketing
+  subcategory: "email API for developers"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["email api", "developers", "transactional email", "react email"]
+  workflow_tags: ["send email", "templates"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: supabase-site
+  name: "Supabase"
+  url: "https://supabase.com"
+  category: saas-marketing
+  subcategory: "open source Postgres platform site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["postgres", "backend", "auth", "open source", "developers"]
+  workflow_tags: ["database", "auth", "storage"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: basecamp-site
+  name: "Basecamp"
+  url: "https://basecamp.com"
+  category: saas-marketing
+  subcategory: "project management product site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["project management", "remote teams", "simple software"]
+  workflow_tags: ["to-dos", "message boards", "schedule"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: clerk-site
+  name: "Clerk"
+  url: "https://clerk.com"
+  category: saas-marketing
+  subcategory: "authentication product site"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["authentication", "user management", "developers", "components"]
+  workflow_tags: ["sign-in", "organizations", "user profile"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

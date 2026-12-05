@@ -82,7 +82,7 @@ Node package manager from the project lockfile; `three` / `@react-three/fiber` /
 ## Input contract
 
 Task contract per `.ship-anything/templates/task-contract.yaml`. Expect: target devices,
-asset paths (GLB from blender-agent or user), design direction
+asset paths (GLB from blender-agent or user), the 3D and motion references in `reports/reference-selection.md`, design direction
 (`DESIGN.md`), interaction spec, budgets if fixed by the brief.
 
 ## Output contract

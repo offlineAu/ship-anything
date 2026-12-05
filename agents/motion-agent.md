@@ -7,7 +7,7 @@ description: >-
   Not for 3D scenes (threejs-agent) or rendered video (video-agent).
 role: Motion Designer / Engineer
 required_skills: [motion-design, interaction-design]
-optional_skills: [visual-effects, accessibility-engineering, scroll-storytelling]
+optional_skills: [visual-effects, accessibility-engineering, scroll-storytelling, reference-analysis]
 capabilities: [read, write, shell, browser]
 ---
 
@@ -79,7 +79,8 @@ of states when available.
 ## Input contract
 
 Task contract per `.ship-anything/templates/task-contract.yaml`. Expect: components or
-routes to animate, design direction (`DESIGN.md`), existing tokens,
+routes to animate, design direction (`DESIGN.md`), the motion references in `reports/reference-selection.md`
+(study how real motion experiences work before building: sampled scroll evidence in their analyses), existing tokens,
 framework, any brand motion principles.
 
 ## Output contract

@@ -1,0 +1,160 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: allbirds
+  name: "Allbirds"
+  url: "https://www.allbirds.com"
+  category: ecommerce
+  subcategory: "DTC footwear storefront"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["ecommerce", "footwear", "sustainability", "storefront"]
+  workflow_tags: ["browse", "product detail", "cart"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Live storefront; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: glossier
+  name: "Glossier"
+  url: "https://www.glossier.com"
+  category: ecommerce
+  subcategory: "DTC beauty storefront"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["ecommerce", "beauty", "brand", "storefront"]
+  workflow_tags: ["browse", "product detail", "cart"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Live storefront; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: aesop
+  name: "Aesop"
+  url: "https://www.aesop.com"
+  category: luxury-brand
+  subcategory: "premium skincare storefront"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: null
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["ecommerce", "skincare", "premium brand", "editorial"]
+  workflow_tags: ["browse", "product detail", "gifting"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Live storefront; do not reuse assets or copy. Automated request returned HTTP 403; not verified, not retried"
+  inspection_status: uninspected
+  confidence: low
+  analysis_location: null
+
+- id: patagonia
+  name: "Patagonia"
+  url: "https://www.patagonia.com"
+  category: ecommerce
+  subcategory: "outdoor apparel storefront"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["ecommerce", "apparel", "outdoor", "storefront"]
+  workflow_tags: ["browse", "filters", "product detail"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Live storefront; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: warby-parker
+  name: "Warby Parker"
+  url: "https://www.warbyparker.com"
+  category: ecommerce
+  subcategory: "eyewear storefront"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: null
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["ecommerce", "eyewear", "try-on", "storefront"]
+  workflow_tags: ["browse", "product detail", "home try-on"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Live storefront; do not reuse assets or copy. Automated request returned HTTP 403; not verified, not retried"
+  inspection_status: uninspected
+  confidence: low
+  analysis_location: null
+
+- id: saleor-demo
+  name: "Saleor demo storefront"
+  url: "https://demo.saleor.io"
+  category: ecommerce
+  subcategory: "open source headless commerce demo"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: production-app
+  access: public-demo
+  relevance_tags: ["ecommerce", "headless commerce", "storefront", "graphql"]
+  workflow_tags: ["browse", "cart", "checkout"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Saleor open-source demo (BSD-3); public storefront, test data"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: sylius-demo
+  name: "Sylius demo shop"
+  url: "https://demo.sylius.com"
+  category: ecommerce
+  subcategory: "open source commerce demo"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: production-app
+  access: public-demo
+  relevance_tags: ["ecommerce", "symfony", "storefront", "open source"]
+  workflow_tags: ["browse", "cart", "checkout"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Sylius open-source demo (MIT); public storefront, test data"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: bagisto-demo
+  name: "Bagisto demo store"
+  url: "https://demo.bagisto.com"
+  category: ecommerce
+  subcategory: "open source Laravel commerce demo"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: null
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["ecommerce", "laravel", "storefront", "multi-vendor"]
+  workflow_tags: ["browse", "cart", "checkout"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source Laravel commerce (MIT); demo loads not verified (challenge markers on first request); do not copy assets. Automated request returned HTTP 200 or a challenge page; not verified, not retried"
+  inspection_status: uninspected
+  confidence: low
+  analysis_location: null

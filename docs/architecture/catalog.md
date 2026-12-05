@@ -2,13 +2,13 @@
 
 Canonical names. The validator checks every reference against `agents/` and `skills/`.
 
-## Skills by category (72)
+## Skills by category (75)
 
 | Category | Skills |
 |---|---|
 | product-intelligence | product-discovery, product-research, reverse-engineering, requirements-analysis, architecture-planning, competitive-product-analysis, existing-project-audit, rust-modernization, craft-anything-analysis, spec-driven-development |
 | software-engineering | frontend-development, backend-development, fullstack-development, database-engineering, api-development, integration-engineering, authentication-and-authorization, mobile-development, desktop-development, cross-platform-development, library-docs-lookup, react-patterns, llm-grounding, llm-integration |
-| design | ui-ux-design, design-system-engineering, accessibility-engineering, frontend-polish, interaction-design, responsive-design, motion-design, visual-regression, commerce-ux, dashboard-ui, frontend-design-direction, scroll-storytelling |
+| design | ui-ux-design, design-system-engineering, accessibility-engineering, frontend-polish, interaction-design, responsive-design, motion-design, visual-regression, commerce-ux, dashboard-ui, frontend-design-direction, scroll-storytelling, reference-analysis, reference-discovery, reference-inspection |
 | creative-production | threejs-production, blender-production, 3d-product-production, remotion-production, video-editing, sound-design, visual-effects, asset-pipeline, creative-direction |
 | quality | testing-and-qa, browser-automation, api-testing, security-audit, performance-optimization, regression-prevention, production-readiness, code-review, chrome-devtools-debugging, playwright-cli-testing, systematic-debugging, design-critique, llm-evals |
 | delivery | infrastructure-engineering, deployment, release-management, documentation, environment-management, ci-cd, observability |
@@ -46,3 +46,5 @@ Canonical names. The validator checks every reference against `agents/` and `ski
 | design-director | frontend-design-direction, ui-ux-design, design-system-engineering | design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui |
 | frontend-qa-reviewer | playwright-cli-testing, design-critique, accessibility-engineering | chrome-devtools-debugging, visual-regression, performance-optimization, browser-automation |
 | ai-engineer | llm-integration, llm-grounding, llm-evals | library-docs-lookup, api-development, security-audit, integration-engineering, database-engineering |
+| reference-inspector | reference-inspection | playwright-cli-testing, chrome-devtools-debugging, design-critique, scroll-storytelling |
+| reference-researcher | reference-discovery, reference-analysis | reference-inspection, library-docs-lookup, product-research, competitive-product-analysis |

@@ -5,8 +5,8 @@ description: >-
   scenes, Blender-modelled or sourced models optimised to GLB, with licensing provenance,
   performance budgets, fallbacks and accessibility. Creative workflow; composes into web apps.
 level: [L2, L3, L4]
-required_agents: [threejs-agent, qa-agent, design-director, frontend-qa-reviewer]
-optional_agents: [blender-agent, ux-agent, motion-agent, frontend-agent, performance-agent]
+required_agents: [threejs-agent, qa-agent, design-director, frontend-qa-reviewer, reference-researcher]
+optional_agents: [blender-agent, ux-agent, motion-agent, frontend-agent, performance-agent, reference-inspector]
 required_skills: [threejs-production, 3d-product-production, asset-pipeline]
 composes: []
 ---
@@ -60,7 +60,9 @@ glTF validator, Playwright screenshots of the canvas.
 
 ```
 id     agent               objective                                  depends_on       wave  owns
-3D-01  design-director     art direction: lighting, materials,        -                1     docs/design/3d/**
+3D-00  reference-researcher  live discovery + inspection → reports/       -                1     reports/reference-selection.md,
+                           reference-selection.md (motion + 3D refs)                                            reference-intelligence/analyses/**
+3D-01  design-director     art direction: lighting, materials,        3D-00            2     docs/design/3d/**
                            camera, interaction spec (optional)
 3D-02  blender-agent       model/source assets; record license +      3D-01            2     assets/3d/**, assets/3d/scripts/**
                            source per asset; scripted GLB export

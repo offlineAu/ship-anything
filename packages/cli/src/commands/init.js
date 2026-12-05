@@ -24,6 +24,9 @@ export function buildOps(root, target, agentIds, profileNames = ['full']) {
   add(`${SA}/config.yaml`, config);
   add(`${SA}/registry.yaml`, fs.readFileSync(path.join(root, SA, 'registry.yaml'), 'utf8'));
   add(`${SA}/routing.yaml`, fs.readFileSync(path.join(root, SA, 'routing.yaml'), 'utf8'));
+  // Reference library: shared catalog, schemas, analyses and source policies are managed; `local/` is the user's.
+  const riDir = path.join(root, 'reference-intelligence');
+  if (fs.existsSync(riDir)) copyTree(riDir, `${SA}/reference-intelligence`, (f) => !f.startsWith('local/') && !f.startsWith('reports/'));
   copyTree(path.join(root, SA, 'policies'), `${SA}/policies`);
   copyTree(path.join(root, SA, 'templates'), `${SA}/templates`, (f) => f !== 'project-instructions.md');
   copyTree(path.join(root, 'workflows'), `${SA}/workflows`);

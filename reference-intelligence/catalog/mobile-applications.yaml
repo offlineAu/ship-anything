@@ -1,0 +1,180 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: apple-hig
+  name: "Apple Human Interface Guidelines"
+  url: "https://developer.apple.com/design/human-interface-guidelines/"
+  category: mobile-navigation
+  subcategory: "iOS design guidance"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: docs-only
+  relevance_tags: ["ios", "design guidelines", "components", "patterns"]
+  workflow_tags: ["navigation", "controls", "layout"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: apple-hig-tab-bars
+  name: "Apple HIG Tab bars"
+  url: "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+  category: mobile-navigation
+  subcategory: "iOS tab bar guidance"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: docs-only
+  relevance_tags: ["tab bar", "ios", "navigation"]
+  workflow_tags: ["tab navigation"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: apple-hig-apple-pay
+  name: "Apple HIG Apple Pay"
+  url: "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+  category: mobile-checkout
+  subcategory: "Apple Pay design guidance"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: docs-only
+  relevance_tags: ["apple pay", "checkout", "payments", "buttons"]
+  workflow_tags: ["payment sheet", "buttons"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: material-3
+  name: "Material Design 3"
+  url: "https://m3.material.io"
+  category: mobile-navigation
+  subcategory: "Android and cross-platform design system"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: docs-only
+  relevance_tags: ["material design", "components", "android", "theming"]
+  workflow_tags: ["components", "foundations"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; Apache-2.0 components, do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: material-3-navigation-bar
+  name: "Material 3 navigation bar"
+  url: "https://m3.material.io/components/navigation-bar/overview"
+  category: mobile-navigation
+  subcategory: "bottom navigation guidance"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: docs-only
+  relevance_tags: ["navigation bar", "bottom navigation", "android"]
+  workflow_tags: ["primary destinations"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: android-design-mobile
+  name: "Android mobile design guidance"
+  url: "https://developer.android.com/design/ui/mobile"
+  category: mobile-workflow
+  subcategory: "Android UI design"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: docs-only
+  relevance_tags: ["android", "mobile design", "adaptive layouts"]
+  workflow_tags: ["layouts", "navigation"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: stripe-mobile-payments-docs
+  name: "Stripe mobile payments docs"
+  url: "https://docs.stripe.com/payments/mobile"
+  category: mobile-checkout
+  subcategory: "native mobile payments"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["mobile payments", "payment sheet", "ios", "android"]
+  workflow_tags: ["accept payments in apps"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: google-pay-brand
+  name: "Google Pay brand guidelines"
+  url: "https://developers.google.com/pay/api/web/guides/brand-guidelines"
+  category: mobile-checkout
+  subcategory: "payment button guidance"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: docs-only
+  relevance_tags: ["google pay", "payment button", "checkout", "brand"]
+  workflow_tags: ["payment buttons"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: shopify-pos-ui-extensions
+  name: "Shopify POS UI extensions docs"
+  url: "https://shopify.dev/docs/api/pos-ui-extensions"
+  category: mobile-pos
+  subcategory: "POS extensibility"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["pos", "mobile pos", "extensions", "shopify"]
+  workflow_tags: ["extend POS tiles and screens"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

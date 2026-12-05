@@ -1,0 +1,90 @@
+# Reference taxonomy: the vocabulary for `category` in catalog entries and the keyword index `refs search` uses
+# to infer what kind of reference a query needs. Add categories here before using them in entries.
+version: 1
+groups:
+  business-app: Business applications
+  public-site: Public-facing websites
+  motion: Interaction and motion
+  component: Application components
+  mobile: Mobile experiences
+categories:
+  # A. Business applications
+  saas-dashboard:        { group: business-app, title: SaaS dashboards, keywords: [saas, dashboard, b2b, overview page, kpi, admin dashboard] }
+  admin-panel:           { group: business-app, title: Admin panels, keywords: [admin, admin panel, back office, backoffice, internal tool, management console] }
+  crm:                   { group: business-app, title: CRM, keywords: [crm, customer relationship, sales pipeline, contacts, leads, deals] }
+  erp:                   { group: business-app, title: ERP, keywords: [erp, enterprise resource, operations suite, procurement, supply chain] }
+  pos:                   { group: business-app, title: Point of sale, keywords: [pos, point of sale, cashier, register, terminal, till, checkout counter, restaurant pos, retail pos, kitchen display] }
+  inventory:             { group: business-app, title: Inventory management, keywords: [inventory, stock, warehouse, sku, stock control, purchase orders] }
+  order-management:      { group: business-app, title: Order management, keywords: [order management, orders, fulfilment, fulfillment, order queue, order tracking] }
+  restaurant-management: { group: business-app, title: Restaurant management, keywords: [restaurant management, restaurant, menu management, table service, kitchen, franchise] }
+  hr:                    { group: business-app, title: HR management, keywords: [hr, human resources, employees, recruiting, people ops, leave, timesheets] }
+  payroll:               { group: business-app, title: Payroll, keywords: [payroll, payslips, salaries, wages] }
+  accounting:            { group: business-app, title: Accounting, keywords: [accounting, bookkeeping, invoices, invoicing, ledger, expenses] }
+  finance:               { group: business-app, title: Finance, keywords: [finance, fintech, banking, payments dashboard, treasury, wallet, transactions] }
+  booking:               { group: business-app, title: Booking systems, keywords: [booking, reservations, appointments, scheduling, calendar booking] }
+  project-management:    { group: business-app, title: Project management, keywords: [project management, tasks, issues, sprint, roadmap, kanban] }
+  customer-support:      { group: business-app, title: Customer support, keywords: [customer support, helpdesk, tickets, inbox, support desk] }
+  analytics:             { group: business-app, title: Analytics, keywords: [analytics, reporting, metrics, charts, bi, business intelligence, insights] }
+  ai-app:                { group: business-app, title: AI applications, keywords: [ai, llm, chatbot, assistant, copilot, generative, chat interface] }
+  multi-tenant:          { group: business-app, title: Multi-tenant platforms, keywords: [multi-tenant, multitenant, workspaces, organizations, teams, tenant] }
+  multi-branch:          { group: business-app, title: Multi-branch management, keywords: [multi-branch, multi branch, franchise, locations, branches, stores network, head office] }
+  # B. Public-facing websites
+  corporate-site:        { group: public-site, title: Corporate websites, keywords: [corporate, company website, enterprise website, about us] }
+  agency-site:           { group: public-site, title: Agency websites, keywords: [agency, studio website, creative agency, design studio] }
+  ecommerce:             { group: public-site, title: Ecommerce, keywords: [ecommerce, e-commerce, online store, shop, storefront, retail, product catalog, merch] }
+  product-site:          { group: public-site, title: Product websites, keywords: [product website, product page, hardware product, app website] }
+  restaurant-site:       { group: public-site, title: Restaurant websites, keywords: [restaurant website, cafe, food, menu website, pizza, dining] }
+  portfolio:             { group: public-site, title: Portfolio websites, keywords: [portfolio, personal portfolio, showcase, creative portfolio] }
+  landing-page:          { group: public-site, title: Landing pages, keywords: [landing page, launch page, waitlist, one page, one-page] }
+  saas-marketing:        { group: public-site, title: SaaS marketing pages, keywords: [saas marketing, saas landing, pricing page, software marketing] }
+  editorial:             { group: public-site, title: Editorial websites, keywords: [editorial, magazine, publication, long read, journalism, blog design] }
+  luxury-brand:          { group: public-site, title: Luxury brands, keywords: [luxury, premium brand, fashion, jewellery, jewelry, high-end] }
+  personal-brand:        { group: public-site, title: Personal brands, keywords: [personal brand, creator website, author site, speaker] }
+  # C. Interaction and motion
+  page-transitions:      { group: motion, title: Page transitions, keywords: [page transition, route transition, view transition] }
+  scroll-animation:      { group: motion, title: Scroll animations, keywords: [scroll animation, scroll triggered, scroll-triggered, reveal on scroll, scrolltrigger, gsap] }
+  scroll-storytelling:   { group: motion, title: Scroll storytelling, keywords: [scroll storytelling, scrollytelling, narrative scroll, story scroll, pinned sections] }
+  parallax:              { group: motion, title: Parallax, keywords: [parallax, depth scroll, layered scroll] }
+  horizontal-scroll:     { group: motion, title: Horizontal scrolling, keywords: [horizontal scroll, side scroll, horizontal gallery] }
+  image-sequence:        { group: motion, title: Image sequence animation, keywords: [image sequence, frame sequence, scroll video, apple style scroll] }
+  video-transition:      { group: motion, title: Video transitions, keywords: [video transition, video background, video hero, fullscreen video] }
+  product-3d:            { group: motion, title: 3D product animation, keywords: [3d product, product viewer, product configurator, exploded view, 360, product animation] }
+  interactive-3d:        { group: motion, title: Interactive 3D scenes, keywords: [3d, three.js, threejs, webgl, react three fiber, r3f, interactive 3d, 3d scene] }
+  micro-interactions:    { group: motion, title: Micro-interactions, keywords: [micro-interaction, micro interaction, hover effect, button animation, feedback animation] }
+  navigation-animation:  { group: motion, title: Navigation animations, keywords: [navigation animation, menu animation, animated menu, fullscreen menu] }
+  cursor-interaction:    { group: motion, title: Cursor interactions, keywords: [cursor, custom cursor, magnetic, cursor follow] }
+  loading-sequence:      { group: motion, title: Loading sequences, keywords: [loading sequence, preloader, intro animation, loader] }
+  interactive-typography: { group: motion, title: Interactive typography, keywords: [interactive typography, kinetic type, text animation, variable font animation] }
+  # D. Application components
+  sidebar:               { group: component, title: Sidebars, keywords: [sidebar, side nav, side navigation, app shell] }
+  navigation:            { group: component, title: Navigation systems, keywords: [navigation, navbar, nav, menu, breadcrumbs, tabs, top bar] }
+  data-table:            { group: component, title: Data tables, keywords: [data table, table, datagrid, data grid, sortable table, pagination] }
+  charts:                { group: component, title: Charts, keywords: [chart, charts, graph, data visualization, dataviz, sparkline] }
+  filters:               { group: component, title: Filters, keywords: [filter, filters, faceted, facets, filter bar, saved views] }
+  search:                { group: component, title: Search, keywords: [search, search bar, autocomplete, typeahead, global search] }
+  forms:                 { group: component, title: Forms, keywords: [form, forms, input, validation, field, form design] }
+  wizard:                { group: component, title: Wizards, keywords: [wizard, stepper, multi-step, multi step, step form] }
+  modal:                 { group: component, title: Modals, keywords: [modal, dialog, drawer, sheet, popover] }
+  command-palette:       { group: component, title: Command palettes, keywords: [command palette, command menu, cmd k, quick actions] }
+  kanban:                { group: component, title: Kanban boards, keywords: [kanban, board view, drag and drop board, swimlane] }
+  calendar:              { group: component, title: Calendar interfaces, keywords: [calendar, scheduler, agenda, timeline view, date picker] }
+  checkout:              { group: component, title: Checkout, keywords: [checkout, payment form, guest checkout, order summary] }
+  cart:                  { group: component, title: Shopping carts, keywords: [cart, shopping cart, basket, mini cart] }
+  product-selector:      { group: component, title: Product selectors, keywords: [product selector, variant selector, configurator, size picker, options picker, modifiers] }
+  pos-terminal:          { group: component, title: POS terminals, keywords: [pos terminal, order entry, ticket, tender, split bill, modifiers screen] }
+  payment-screen:        { group: component, title: Payment screens, keywords: [payment screen, payment methods, tip screen, receipt, card reader] }
+  notifications:         { group: component, title: Notifications, keywords: [notification, notifications, toast, alerts, inbox notifications] }
+  activity-feed:         { group: component, title: Activity feeds, keywords: [activity feed, audit log, timeline, history, changelog] }
+  settings-page:         { group: component, title: Settings pages, keywords: [settings, preferences, account settings, configuration page] }
+  user-management:       { group: component, title: User management, keywords: [user management, members, invite users, team members, accounts list] }
+  permission-management: { group: component, title: Permission management, keywords: [permissions, roles, rbac, access control, role editor] }
+  empty-state:           { group: component, title: Empty states, keywords: [empty state, zero state, no results, first use] }
+  onboarding:            { group: component, title: Onboarding, keywords: [onboarding, first run, setup checklist, product tour, activation] }
+  # E. Mobile experiences
+  mobile-dashboard:      { group: mobile, title: Mobile dashboards, keywords: [mobile dashboard, mobile analytics, app dashboard] }
+  mobile-pos:            { group: mobile, title: Mobile POS, keywords: [mobile pos, handheld pos, tablet pos, mobile register] }
+  mobile-ecommerce:      { group: mobile, title: Mobile ecommerce, keywords: [mobile ecommerce, mobile shopping, shopping app] }
+  mobile-navigation:     { group: mobile, title: Mobile navigation, keywords: [mobile navigation, bottom nav, tab bar, hamburger, mobile menu] }
+  mobile-checkout:       { group: mobile, title: Mobile checkout, keywords: [mobile checkout, apple pay, mobile payment] }
+  mobile-forms:          { group: mobile, title: Mobile forms, keywords: [mobile form, mobile input, mobile keyboard] }
+  mobile-workflow:       { group: mobile, title: Mobile-first workflows, keywords: [mobile first, mobile workflow, field app, on the go] }

@@ -27,8 +27,8 @@ SHIP ANYTHING fixes that by adding instructions to your project. It doesn't add 
 it, your agent works like a product team:
 
 - a **lead** (the *orchestrator*) that plans the work and keeps everyone honest;
-- **25 specialists** for frontend, backend, database, design, 3D, video, security, QA, release and more;
-- **72 skills**: step-by-step playbooks the specialists load only when they need them;
+- **27 specialists** for frontend, backend, database, design, 3D, video, security, QA, release and more;
+- **75 skills**: step-by-step playbooks the specialists load only when they need them;
 - **16 workflows**: ready-made routes for a website, web app, mobile app, 3D product, video and other kinds of work;
 - **safety rules**: it asks you before anything risky, such as pushing code, deploying, publishing or spending money.
 
@@ -206,6 +206,7 @@ a good delivery lead brings:
 | `validate` | Validate content (in this repo) or an installation (in a project) |
 | `skills list \| add <src> \| approve <name> \| remove <name>` | Manage skills. External skills are quarantined and statically reviewed, and are never executed by the CLI. |
 | `agents list \| show <name>` | Inspect the specialists |
+| `refs search \| brief \| inspect \| add \| lint-brief \| verify` | Reference Intelligence: find real products to learn from, inspect public sites in a real browser (robots.txt respected), and write the project's reference-selection report before design starts |
 | `route [--describe "…"] [--type …]` | Pick the agents and skills a UI task needs; detects the stack (React-only skills never land on Vue/Svelte projects) |
 | `gates [init] [--rerun]` | Check the 7 final acceptance gates. PASS counts only with evidence (a passing command or an existing artifact); `--rerun` re-executes recorded test commands. Exit 0 = DELIVERED |
 
@@ -259,7 +260,7 @@ See [workflows/README.md](workflows/README.md).
 
 ## Token efficiency
 
-Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-04 (24 agents, 72 skills, 15 workflows).
+Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-04 (24 agents, 75 skills, 15 workflows).
 This is a static measure of instruction volume, with tokens **estimated** as bytes/4:
 
 | Scenario | Est. tokens | % of load-everything baseline |

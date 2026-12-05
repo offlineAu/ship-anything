@@ -8,7 +8,7 @@ description: >-
   looks generic or inconsistent across pages.
 role: Frontend Design Director
 required_skills: [frontend-design-direction, ui-ux-design, design-system-engineering]
-optional_skills: [design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui]
+optional_skills: [design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui, reference-discovery, reference-analysis]
 capabilities: [read, write, web, browser]
 ---
 
@@ -34,7 +34,8 @@ precisely enough that any implementer produces the same result, and never a defa
 
 ## Responsibilities
 
-1. Read the brief, existing UI, brand assets and DESIGN.md if present. Inspect a running
+1. Read `reports/reference-selection.md` first (the studied real-world references and the patterns
+   chosen and rejected), then the brief, existing UI, brand assets and DESIGN.md if present. Inspect a running
    product before redesigning it, and keep what works.
 2. Write the design brief with `frontend-design-direction`: who it's for, the one feeling it
    must give, 2–4 references (what to borrow from each), 2+ anti-references.
@@ -74,7 +75,7 @@ frontend-qa-reviewer or a browser tool for approval reviews.
 
 ## Input contract
 
-Task contract with `docs/product-brief.md` (or the request), existing UI paths/screenshots,
+Task contract with `docs/product-brief.md` (or the request), `reports/reference-selection.md`, existing UI paths/screenshots,
 brand assets, and the routed project type from `ship-anything route`.
 
 ## Output contract

@@ -1,0 +1,160 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: hubspot-crm
+  name: "HubSpot CRM"
+  url: "https://www.hubspot.com/products/crm"
+  category: crm
+  subcategory: "CRM platform"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "contacts", "deals", "pipeline", "marketing automation"]
+  workflow_tags: ["contact records", "deal pipeline", "reporting"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: pipedrive
+  name: "Pipedrive"
+  url: "https://www.pipedrive.com"
+  category: crm
+  subcategory: "sales pipeline CRM"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "sales pipeline", "deals", "sales automation"]
+  workflow_tags: ["pipeline management", "deals", "activities"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: salesforce-crm
+  name: "Salesforce CRM"
+  url: "https://www.salesforce.com/crm/"
+  category: crm
+  subcategory: "enterprise CRM"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "enterprise", "sales", "service", "ai"]
+  workflow_tags: ["sales pipeline", "service", "reporting"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: twenty-crm
+  name: "Twenty CRM"
+  url: "https://twenty.com"
+  category: crm
+  subcategory: "open source CRM"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "open source", "customizable", "contacts", "deals"]
+  workflow_tags: ["views", "contacts", "pipelines"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; project is open source (check license); do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: attio
+  name: "Attio"
+  url: "https://attio.com"
+  category: crm
+  subcategory: "modern customizable CRM"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "customizable", "collaboration", "contacts", "workflows"]
+  workflow_tags: ["data model", "lists", "automation"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: close-crm
+  name: "Close"
+  url: "https://www.close.com"
+  category: crm
+  subcategory: "sales CRM"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "sales", "calling", "email", "leads"]
+  workflow_tags: ["calling", "email sequences", "pipeline"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: zoho-crm
+  name: "Zoho CRM"
+  url: "https://www.zoho.com/crm/"
+  category: crm
+  subcategory: "SMB and enterprise CRM"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "sales", "automation", "analytics"]
+  workflow_tags: ["leads", "deals", "automation"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: espocrm-demo
+  name: "EspoCRM"
+  url: "https://www.espocrm.com"
+  category: crm
+  subcategory: "open source CRM"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["crm", "open source", "self-hosted", "leads", "accounts"]
+  workflow_tags: ["leads", "opportunities", "workflows"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source CRM (AGPL); marketing site, do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

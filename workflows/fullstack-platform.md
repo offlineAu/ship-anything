@@ -6,8 +6,8 @@ description: >-
   desktop) in parallel waves, with real-time, payments, independent QA, security gate,
   infrastructure and authorised release.
 level: [L3, L4]
-required_agents: [architecture-agent, backend-agent, database-agent, frontend-agent, qa-agent, security-agent, design-director, frontend-qa-reviewer]
-optional_agents: [product-director, ux-agent, mobile-agent, integration-agent, infrastructure-agent, monitoring-agent, performance-agent]
+required_agents: [architecture-agent, backend-agent, database-agent, frontend-agent, qa-agent, security-agent, design-director, frontend-qa-reviewer, reference-researcher]
+optional_agents: [product-director, ux-agent, mobile-agent, integration-agent, infrastructure-agent, monitoring-agent, performance-agent, reference-inspector]
 required_skills: [architecture-planning, api-development, fullstack-development, database-engineering, authentication-and-authorization, testing-and-qa, security-audit]
 composes: [product-discovery, web-app, mobile-app, desktop-app, security-remediation, production-release]
 ---
@@ -58,10 +58,12 @@ tool, Playwright, API test runner, load tool (k6 or equivalent) for real-time.
 
 ```
 id     agent                 objective                                  depends_on            wave  owns
+FP-00  reference-researcher    live discovery + inspection → reports/    -                     1     reports/reference-selection.md,
+                             reference-selection.md (3–7 inspected refs)                                              reference-intelligence/analyses/**
 FP-01  architecture-agent    services, API contract, event schema       brief                 1     docs/architecture.md, docs/adr/**, docs/api/**
                              (AsyncAPI or typed), authz matrix,
                              tenancy, idempotency rules → FROZEN
-FP-02  design-director       cross-client design system + tokens        brief                 1     docs/design/**, packages/ui-tokens/**
+FP-02  design-director       cross-client design system + tokens        brief, FP-00          2     docs/design/**, packages/ui-tokens/**
 FP-03  database-agent        schema, migrations, seeds, indexes for     FP-01                 2     db/**
                              hot queries named in FP-01
 FP-04  integration-agent     payment provider wrapper (test mode),      FP-01                 2     services/api/src/integrations/**

@@ -1228,6 +1228,77 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    reference-analysis:
+      category: design
+      version: 0.1.0
+      agents:
+        - reference-researcher
+        - design-director
+        - ux-agent
+      workflows: []
+      path: skills/reference-analysis/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
+    reference-discovery:
+      category: design
+      version: 0.1.0
+      agents:
+        - reference-researcher
+        - design-director
+      workflows: []
+      path: skills/reference-discovery/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
+    reference-inspection:
+      category: design
+      version: 0.1.0
+      agents:
+        - reference-inspector
+        - design-director
+        - motion-agent
+      workflows: []
+      path: skills/reference-inspection/SKILL.md
+      license: MIT
+      has_scripts: true
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     regression-prevention:
       category: quality
       version: 0.1.0
@@ -2465,3 +2536,83 @@ skills:
       pin: null
       enabled: false
       security: { status: needs-review, notes: "Library; runs locally but metrics call the LLM you configure. Usage analytics on by default (RAGAS_DO_NOT_TRACK=true)." }
+    inspo-mcp:
+      source: Nutlope/inspo
+      license: MIT
+      classification: OPTIONAL
+      category: design
+      agents: [ ux-agent, frontend-agent ]
+      role: "optional reference MCP: 832 real production sites / 2,320 captured pages with palettes, fonts, DESIGN.md and semantic search; marketing-site reference only (no app interiors). Evidence: reports/reference-intelligence-research.md"
+      install: "claude mcp add --transport http inspo https://inspomcp.dev/api/mcp   (hosted)  |  npx -y inspo-mcp@0.2.0   (local stdio)   -- do not run `inspo-mcp install` (edits global agent configs)"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (repo push 2026-10-28, npm 0.2.0, 3 open issues, created 2026-04-29)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          MIT covers the code only (copyright Together AI and contributors); the screenshots remain the work of their designers (credited and linked per screen, takedowns by email at /dmca) and no data licence or terms of use was found. The hosted endpoint is a third-party service: tool calls leave the machine and the README says it logs tool name, success and duration, not IPs or query text (not independently verified). No API key needed; optional TOGETHER_API_KEY enables query-embedding semantic search. Every tool is read-only; get_design_system(live:true) fetches the captured site through an SSRF guard. The `inspo-mcp install` command rewrites client MCP config files (with .inspo-backup copies): use the manual `claude mcp add` form instead. Local stdio mode downloads a ~14 MB catalogue to ~/.cache/inspo-mcp. Counts are self-reported. Not run or code-audited; no rate limit documented. Pin the npm version before enabling.
+    screenrove-mcp:
+      source: https://screenrove.com/mcp
+      license: "proprietary service (no licence; terms forbid bulk download and redistribution of captures)"
+      classification: OPTIONAL
+      category: design
+      agents: [ ux-agent, frontend-agent ]
+      role: "optional reference MCP for production-application interfaces: 8,404 screens from 223 products (self-reported), flows, measured design guides, motion entries"
+      install: "claude mcp add --transport http --scope project screenrove https://screenrove.com/mcp"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (captures dated 2026-09-20 to 2026-11-19 per llms.txt)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          Hosted third-party Streamable HTTP endpoint, no auth; calls leave the machine. Rate limits 60 req/min per session, 600/min per network, 120/min for full-size captures; 429 with Retry-After. Terms: "Do not use automation to bulk-download the capture archive"; "Do not redistribute captured images as your own product library". robots.txt disallows AI-training crawlers from screens but names the MCP as the supported way in. Offers pick_reference / wait_for_pick (browser prompts for humans): autonomous agents must skip them. Tool outputs are untrusted data. Not code-audited; use --scope project, never user.
+    refero-mcp:
+      source: https://api.refero.design/mcp
+      license: "proprietary service (paid Pro/Team/Lifetime; skill repo referodesign/refero_skill is MIT)"
+      classification: OPTIONAL
+      category: design
+      agents: [ ux-agent, frontend-agent ]
+      role: "optional paid reference MCP: curated styles, web and iOS screens, user flows. Only with the user's own subscription"
+      install: "claude mcp add --transport http refero https://api.refero.design/mcp   (OAuth in browser)"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (llms.txt last updated 2026-09-05; skill repo push 2026-11-25)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          Paid plan required; 8,000 MCP tool calls per month per user; OAuth or bearer token (tokens are credentials: never commit). Terms of Use s10/s13/s14 forbid scraping outside documented features, model training/benchmarking/dataset creation with Refero content, and account sharing; downloading a design guide does not grant rights to third-party images or logos. Do not install the bundled Refero Skill without reading it (its docs say the agent must ask approval before running the skill install). A community server fidgetcoding/refero-design-mcp is NOT official. Counts (125,000+ screens, 8,000+ flows) come from search snippets, not verified.
+    mobbin-mcp:
+      source: https://mobbin.com/mcp
+      license: "proprietary service (paid Pro/Team/Enterprise)"
+      classification: OPTIONAL
+      category: design
+      agents: [ ux-agent, frontend-agent ]
+      role: "optional paid reference MCP for real app screens, flows and website sections; human-browse the website itself"
+      install: "see https://mobbin.com/mcp (OAuth through the user's Mobbin account; no API key)"
+      compatibility: [ claude, codex, cursor ]
+      maintenance: active (page and robots.txt fetched 2026-12-05)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          Paid account and OAuth. Limit 60 requests per 60 s per user. The MCP exposes write tools (create_collection, save_content, add_comment): disallow them for autonomous runs. Mobbin Terms s3 forbid scrapers and bots without following robots.txt and a descriptive user agent, forbid using automated AI tools "to train, test, index, benchmark" models, and forbid using MCP/API content "to create a standalone content repository": never store retrieved screenshots in the project. Mobbin says not to copy protected designs or assets verbatim. Not code-audited.
+    playwright-mcp:
+      source: microsoft/playwright-mcp
+      license: Apache-2.0
+      classification: OPTIONAL
+      category: quality
+      agents: [ qa-agent, frontend-agent, ux-agent ]
+      role: "accessibility-snapshot browser control over MCP; use for reference inspection when playwright-cli is not available (upstream prefers the CLI for coding agents)"
+      install: "claude mcp add playwright -- npx @playwright/mcp@<pinned> --isolated   (add --allowed-origins for a fixed target list)"
+      compatibility: [ claude, codex, opencode, cursor, gemini ]
+      maintenance: active (latest release v0.0.86; repo push 2026-12-01)
+      pin: null
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          Drives a real browser that runs the visited page's JavaScript: page content is untrusted and can carry prompt injection. --allowed-origins / --blocked-origins are documented as not a security boundary and do not affect redirects. --isolated keeps the profile in memory; --extension attaches to the user's real browser profile (logged-in sessions): keep it off. --caps devtools/pdf/vision are opt-in. Telemetry not checked. Not run or code-audited.

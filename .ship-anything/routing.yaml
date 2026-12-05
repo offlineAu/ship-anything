@@ -10,43 +10,48 @@ max_skills_per_task: 3
 project_types:
   saas-dashboard:
     keywords: [dashboard, saas, admin, analytics, crm, back office, backoffice, portal, internal tool, b2b, management platform, enterprise, reporting, data-heavy, table, queue, approval, approve, workflow, inbox, kpi, team, manager, expense, invoice, ticket, record]
-    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
-    skills: [frontend-design-direction, ui-ux-design, design-system-engineering, dashboard-ui, accessibility-engineering, frontend-development, playwright-cli-testing]
+    agents: [design-director, reference-researcher, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [reference-discovery, frontend-design-direction, ui-ux-design, design-system-engineering, dashboard-ui, accessibility-engineering, frontend-development, playwright-cli-testing]
     optional: [interaction-design, performance-optimization, design-critique]
   ecommerce:
     keywords: [ecommerce, e-commerce, store, storefront, shop, checkout, cart, product catalog, catalogue, marketplace, merch]
-    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
-    skills: [frontend-design-direction, commerce-ux, responsive-design, frontend-development, performance-optimization, accessibility-engineering, playwright-cli-testing]
+    agents: [design-director, reference-researcher, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [reference-discovery, frontend-design-direction, commerce-ux, responsive-design, frontend-development, performance-optimization, accessibility-engineering, playwright-cli-testing]
     optional: [motion-design, design-critique, chrome-devtools-debugging]
   marketing-site:
     keywords: [landing page, marketing, launch page, homepage, website, brand site, agency site, waitlist, product site]
-    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
-    skills: [frontend-design-direction, ui-ux-design, responsive-design, frontend-development, performance-optimization, playwright-cli-testing]
+    agents: [design-director, reference-researcher, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [reference-discovery, frontend-design-direction, ui-ux-design, responsive-design, frontend-development, performance-optimization, playwright-cli-testing]
     optional: [motion-design, design-critique, frontend-polish]
   creative-site:
     keywords: [portfolio, creative, studio, editorial, immersive, experimental, award, showcase, art direction, cinematic]
-    agents: [design-director, ux-agent, frontend-agent, motion-agent, frontend-qa-reviewer]
-    skills: [frontend-design-direction, design-critique, motion-design, responsive-design, frontend-development, performance-optimization, playwright-cli-testing]
+    agents: [design-director, reference-researcher, ux-agent, frontend-agent, motion-agent, frontend-qa-reviewer]
+    skills: [reference-discovery, frontend-design-direction, design-critique, motion-design, responsive-design, frontend-development, performance-optimization, playwright-cli-testing]
     optional: [scroll-storytelling, threejs-production, interaction-design]
   3d-product:
     keywords: [3d, three.js, threejs, webgl, product viewer, configurator, 360, exploded view, react three fiber, r3f, model viewer]
-    agents: [design-director, threejs-agent, frontend-agent, motion-agent, frontend-qa-reviewer]
-    skills: [frontend-design-direction, threejs-production, 3d-product-production, motion-design, responsive-design, performance-optimization, playwright-cli-testing]
+    agents: [design-director, reference-researcher, threejs-agent, frontend-agent, motion-agent, frontend-qa-reviewer]
+    skills: [reference-discovery, frontend-design-direction, threejs-production, 3d-product-production, motion-design, responsive-design, performance-optimization, playwright-cli-testing]
     optional: [scroll-storytelling, chrome-devtools-debugging]
   web-app:
     keywords: [web app, webapp, app, sign in, login, account, user, submit, track]
-    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
-    skills: [frontend-design-direction, ui-ux-design, interaction-design, frontend-development, accessibility-engineering, playwright-cli-testing]
+    agents: [design-director, reference-researcher, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [reference-discovery, frontend-design-direction, ui-ux-design, interaction-design, frontend-development, accessibility-engineering, playwright-cli-testing]
     optional: [design-critique, performance-optimization]
   ai-app:
     keywords: [ai, llm, chatbot, chat assistant, assistant, copilot, openrouter, nvidia nim, nim, build.nvidia.com, llama, gpt, rag, embeddings, retrieval, summarise, summarize, semantic search, prompt]
-    agents: [ai-engineer, backend-agent, design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
+    agents: [ai-engineer, reference-researcher, backend-agent, design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
     skills: [llm-integration, llm-grounding, llm-evals, frontend-design-direction, interaction-design, playwright-cli-testing]
     optional: [api-development, security-audit, library-docs-lookup]
+  pos-app:
+    keywords: [pos, point of sale, cashier, register, till, restaurant pos, retail pos, kitchen display, kitchen, orders queue, table service, tablet pos, inventory, stock, franchise, branch, multi-branch]
+    agents: [design-director, ux-agent, frontend-agent, reference-researcher, frontend-qa-reviewer]
+    skills: [reference-discovery, frontend-design-direction, ui-ux-design, interaction-design, dashboard-ui, frontend-development, accessibility-engineering, playwright-cli-testing]
+    optional: [design-critique, responsive-design, performance-optimization]
   redesign:
     keywords: [redesign, revamp, refresh the ui, modernize the ui, improve the design, looks dated, ui audit, ux audit, make it look better, polish]
-    agents: [design-director, ux-agent, frontend-agent, frontend-qa-reviewer]
-    skills: [existing-project-audit, design-critique, design-system-engineering, accessibility-engineering, performance-optimization, visual-regression]
+    agents: [design-director, reference-researcher, ux-agent, frontend-agent, frontend-qa-reviewer]
+    skills: [reference-discovery, existing-project-audit, design-critique, design-system-engineering, accessibility-engineering, performance-optimization, visual-regression]
     optional: [frontend-polish, frontend-design-direction]
 
 # Feature triggers: added on top of the project type when the request mentions them.

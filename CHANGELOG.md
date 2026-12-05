@@ -5,6 +5,15 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Reference Intelligence Engine: agents `reference-researcher` and `reference-inspector`; skills
+  `reference-discovery`, `reference-analysis` and `reference-inspection` (with `inspect-site.mjs`, a polite
+  Playwright inspector that respects robots.txt, never evades blocks and records only verifiable facts);
+  `ship-anything refs search | show | list | add | validate | verify | brief | lint-brief | inspect`;
+  `reference-intelligence/` library (taxonomy, entry schema, 110 metadata-only seed entries verified
+  2026-12-05, source policies for 31 sources); gate G10 Reference-driven design; `pos-app` router type;
+  research in `reports/reference-intelligence-research.md`.
+
 ## [0.1.3] - 2026-12-04
 
 ### Added

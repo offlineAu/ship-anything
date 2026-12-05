@@ -1,0 +1,220 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: react-admin
+  name: "react-admin"
+  url: "https://marmelab.com/react-admin/"
+  category: admin-panel
+  subcategory: "React admin framework docs"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["admin panel", "react", "crud", "data grid", "back office"]
+  workflow_tags: ["list views", "edit forms", "filters", "auth"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); docs reference"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: refine-dev
+  name: "Refine"
+  url: "https://refine.dev"
+  category: admin-panel
+  subcategory: "React framework for internal tools"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: public
+  relevance_tags: ["admin panel", "internal tools", "react", "crud"]
+  workflow_tags: ["crud", "data tables", "auth", "access control"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); marketing and docs site"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: retool
+  name: "Retool"
+  url: "https://retool.com"
+  category: admin-panel
+  subcategory: "internal tool builder"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["internal tools", "admin panel", "low-code", "dashboards"]
+  workflow_tags: ["build apps", "connect data", "workflows"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: appsmith
+  name: "Appsmith"
+  url: "https://www.appsmith.com"
+  category: admin-panel
+  subcategory: "open source internal tool builder"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["internal tools", "admin panel", "low-code", "open source"]
+  workflow_tags: ["build apps", "widgets", "queries"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; project open source; do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: django-admin-docs
+  name: "Django admin site documentation"
+  url: "https://docs.djangoproject.com/en/stable/ref/contrib/admin/"
+  category: admin-panel
+  subcategory: "auto-generated admin"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["admin panel", "django", "crud", "model admin", "permissions"]
+  workflow_tags: ["model lists", "filters", "inline edit", "permissions"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs (BSD project); reference only"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: filament
+  name: "Filament"
+  url: "https://filamentphp.com"
+  category: admin-panel
+  subcategory: "Laravel admin panel framework"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: public
+  relevance_tags: ["admin panel", "laravel", "tables", "forms", "dashboard"]
+  workflow_tags: ["resources", "tables", "forms", "widgets"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); project site"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: laravel-nova
+  name: "Laravel Nova"
+  url: "https://nova.laravel.com"
+  category: admin-panel
+  subcategory: "Laravel admin panel"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["admin panel", "laravel", "resources", "metrics", "back office"]
+  workflow_tags: ["resources", "filters", "lenses", "metrics"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Commercial product; marketing site, do not copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: tailadmin
+  name: "TailAdmin"
+  url: "https://tailadmin.com"
+  category: admin-panel
+  subcategory: "Tailwind admin dashboard templates"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["admin dashboard", "tailwind", "templates", "react", "nextjs"]
+  workflow_tags: ["dashboard templates", "tables", "forms"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Template vendor marketing site; check licenses before reuse"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: strapi
+  name: "Strapi"
+  url: "https://strapi.io"
+  category: admin-panel
+  subcategory: "headless CMS admin"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["headless cms", "content management", "admin panel", "open source"]
+  workflow_tags: ["content types", "roles", "media library"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; project open source; do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: payload-cms
+  name: "Payload CMS"
+  url: "https://payloadcms.com"
+  category: admin-panel
+  subcategory: "code-first headless CMS and admin"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["headless cms", "admin panel", "nextjs", "open source"]
+  workflow_tags: ["collections", "access control", "live preview"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; project open source (MIT); do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: erpnext
+  name: "ERPNext"
+  url: "https://frappe.io/erpnext"
+  category: erp
+  subcategory: "open source ERP"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["erp", "open source", "accounting", "inventory", "hr", "manufacturing"]
+  workflow_tags: ["accounting", "inventory", "hr"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source ERP (GPL-3); marketing site, do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

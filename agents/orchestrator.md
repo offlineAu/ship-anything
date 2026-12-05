@@ -93,7 +93,10 @@ research tasks is delegated to research-agent.
 3. CLASSIFY level L1–L4 + risk flags; pick workflows. Any user interface in scope: run
             `ship-anything route --describe "<request>"` and use its agents and skills
             (it detects the stack; never assign stack-specific skills it didn't detect).
-            UI work starts with a design wave: design-director (DESIGN.md) → ux-agent
+            UI work starts with live reference discovery (reference-researcher →
+            reports/reference-selection.md from REAL inspected products; never design from a
+            vague category), then a design wave: design-director (DESIGN.md, citing the
+            references) → ux-agent
             (IA, journeys, states) → implementation → frontend-qa-reviewer (browser review, G8).
 4. PLAN     L1: act directly with one skill, then self-verify freshly → done.
             L2+: write plan.yaml (waves), contracts with owns/depends_on/acceptance.

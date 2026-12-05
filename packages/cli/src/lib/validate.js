@@ -3,6 +3,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import { listAgents, listSkills, listWorkflows, walk } from './content.js';
 import { h2Headings } from './frontmatter.js';
+import { refsPaths, validateCatalog } from './refs.js';
 
 export const AGENT_HEADINGS = [
   'Role', 'Mission', 'Scope', 'Responsibilities', 'Exclusions', 'Required skills', 'Optional skills',
@@ -123,6 +124,16 @@ export function validateContent(root) {
   for (const [s, users] of skillUsers) if (!users.length) warn(`skills/${s}`, 'not referenced by any agent');
 
   // Workflows
+  // Reference library: entries must satisfy the schema/taxonomy; needs must point at real router project types.
+  if (fs.existsSync(path.join(root, 'reference-intelligence', 'schemas'))) {
+    const rp = refsPaths(root, root);
+    for (const e of validateCatalog(rp).errors) err(`reference-intelligence/${e.where}`, e.msg);
+    try {
+      const needs = YAML.parse(fs.readFileSync(path.join(rp.schemasDir, 'needs.yaml'), 'utf8'));
+      const routing = YAML.parse(fs.readFileSync(path.join(root, '.ship-anything/routing.yaml'), 'utf8'));
+      for (const t of Object.keys(needs.needs ?? {})) if (!routing.project_types?.[t]) err('reference-intelligence/schemas/needs.yaml', `project type "${t}" is not in routing.yaml`);
+    } catch (e) { err('reference-intelligence/schemas', `needs.yaml/routing.yaml unreadable: ${e.message}`); }
+  }
   // Skill router references must resolve.
   const routingPath = path.join(root, '.ship-anything/routing.yaml');
   if (fs.existsSync(routingPath)) {

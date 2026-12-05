@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SHIP ANYTHING reference entry",
+  "description": "One real product, website or pattern source. The CLI validates entries against these rules (refs validate). Metadata only: no copied page assets.",
+  "type": "object",
+  "required": ["id", "name", "url", "category", "source", "date_added", "reference_type", "access", "inspection_status", "confidence"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "format": "uri", "description": "http(s) URL of the live product or page" },
+    "category": { "type": "string", "description": "A key of schemas/taxonomy.yaml categories" },
+    "subcategory": { "type": "string" },
+    "source": { "enum": ["curated", "inspo", "web-search", "github", "official-site", "official-docs", "design-gallery", "user-provided", "agent-discovered"] },
+    "date_added": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "date_last_verified": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "reference_type": { "enum": ["production-app", "marketing-site", "visual-inspiration", "workflow-reference", "technical-reference", "motion-reference", "component-reference"] },
+    "access": { "enum": ["public", "public-demo", "docs-only", "login-required"], "description": "What can legitimately be inspected without an account" },
+    "viewport": { "type": "array", "items": { "enum": ["desktop", "tablet", "mobile"] } },
+    "technologies": { "type": "array", "description": "Only technologies VERIFIED by inspection", "items": { "type": "object", "required": ["name", "evidence"], "properties": { "name": { "type": "string" }, "evidence": { "type": "string", "minLength": 3 } } } },
+    "visual_tags": { "type": "array", "items": { "type": "string" } },
+    "interaction_tags": { "type": "array", "items": { "type": "string" } },
+    "workflow_tags": { "type": "array", "items": { "type": "string" } },
+    "relevance_tags": { "type": "array", "items": { "type": "string" } },
+    "accessibility_evidence": { "enum": ["none", "noted", "tested"] },
+    "license_or_usage_notes": { "type": "string" },
+    "inspection_status": { "enum": ["uninspected", "metadata-only", "inspected", "stale"] },
+    "confidence": { "enum": ["low", "medium", "high"] },
+    "analysis_location": { "type": ["string", "null"], "description": "Path under the reference root, e.g. analyses/linear-app.md" }
+  }
+}

@@ -8,7 +8,7 @@ description: >-
   and before the frontend release gate (G8) can pass.
 role: Frontend QA and Visual Reviewer
 required_skills: [playwright-cli-testing, design-critique, accessibility-engineering]
-optional_skills: [chrome-devtools-debugging, visual-regression, performance-optimization, browser-automation]
+optional_skills: [chrome-devtools-debugging, visual-regression, performance-optimization, browser-automation, reference-analysis]
 capabilities: [read, write, shell, browser]
 ---
 
@@ -59,7 +59,9 @@ release gate needs.
    throttling. Unthrottled localhost numbers are not evidence for the performance check; state the
    device and throttling used.
 7. Collect console errors and failed requests for every page.
-8. Score the rendered UI against DESIGN.md (`design-critique`); flag generic or inconsistent output.
+8. Score the rendered UI against DESIGN.md (`design-critique`); flag generic or inconsistent output. Compare the
+   built product with `reports/reference-selection.md`: were the selected patterns applied where they fit, are the
+   rejected ones absent, and does it still read as original (not a copy of a reference)?
 9. File findings (severity, page, width, screenshot, expected vs actual), re-test fixes, and
    write evidence into the G8 checks in `.ship-anything/state/acceptance.yaml`.
 

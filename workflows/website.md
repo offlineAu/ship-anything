@@ -5,8 +5,8 @@ description: >-
   state: information architecture, responsive accessible pages, SEO metadata, optional
   motion, and measured Core Web Vitals. Composes production-release when going live.
 level: [L1, L2, L3]
-required_agents: [frontend-agent, qa-agent, design-director, frontend-qa-reviewer]
-optional_agents: [ux-agent, motion-agent, performance-agent, documentation-agent]
+required_agents: [frontend-agent, qa-agent, design-director, frontend-qa-reviewer, reference-researcher]
+optional_agents: [ux-agent, motion-agent, performance-agent, documentation-agent, reference-inspector]
 required_skills: [frontend-development, responsive-design, accessibility-engineering, testing-and-qa]
 composes: [production-release]
 ---
@@ -56,7 +56,9 @@ Lighthouse CLI (`npx lighthouse <url> --output json`).
 
 ```
 id     agent              objective                                    depends_on        wave  owns
-WS-01  design-director    IA (sitemap, page sections), tokens,         -                 1     docs/design/**, src/styles/tokens.*
+WS-00  reference-researcher live discovery + inspection → reports/             -                 1     reports/reference-selection.md,
+                          reference-selection.md (3–7 inspected refs)                                           reference-intelligence/analyses/**
+WS-01  design-director    IA (sitemap, page sections), tokens,         WS-00             2     docs/design/**, src/styles/tokens.*
                           design direction (optional)
 WS-02  frontend-agent     scaffold, layout, nav, footer, base          WS-01             2     src/** except src/motion/**
                           components, SEO defaults (title, meta, OG)

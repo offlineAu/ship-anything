@@ -6,8 +6,8 @@ description: >-
   integration, independent QA and a security gate. Also contributes a client track to
   fullstack-platform.
 level: [L2, L3]
-required_agents: [architecture-agent, frontend-agent, backend-agent, qa-agent, design-director, frontend-qa-reviewer]
-optional_agents: [ux-agent, database-agent, integration-agent, security-agent, performance-agent]
+required_agents: [architecture-agent, frontend-agent, backend-agent, qa-agent, design-director, frontend-qa-reviewer, reference-researcher]
+optional_agents: [ux-agent, database-agent, integration-agent, security-agent, performance-agent, reference-inspector]
 required_skills: [architecture-planning, api-development, frontend-development, backend-development, testing-and-qa]
 composes: [product-discovery, security-remediation, production-release]
 ---
@@ -57,9 +57,11 @@ Tools: project build/test scripts, Playwright, an OpenAPI mock server or generat
 
 ```
 id     agent               objective                                  depends_on          wave  owns
+WA-00  reference-researcher  live discovery + inspection → reports/        -                   1     reports/reference-selection.md,
+                           reference-selection.md (3–7 inspected refs)                                          reference-intelligence/analyses/**
 WA-01  architecture-agent  stack ADR, module map, API contract,       -                   1     docs/architecture.md, docs/adr/**, docs/api/**
                            data model, authz rules → FROZEN
-WA-02  design-director     DESIGN.md: direction, tokens, key screens  -                   1     DESIGN.md, src/styles/tokens.*
+WA-02  design-director     DESIGN.md: direction, tokens, key screens  WA-00               2     DESIGN.md, src/styles/tokens.*
 WA-03  database-agent      schema, migrations, seed fixtures          WA-01               2     db/**, src/server/models/**
 WA-04  integration-agent   provider wrappers, webhook handlers        WA-01               2     src/server/integrations/**
                            (optional)

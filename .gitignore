@@ -13,3 +13,7 @@ packages/cli/content/
 .ship-anything/quarantine/
 .ship-anything/state/sessions/
 !.ship-anything/**/.gitkeep
+
+# Reference Intelligence: maintainer scratch (verification overlays, local additions)
+reference-intelligence/local/
+.ship-anything/reference-intelligence/

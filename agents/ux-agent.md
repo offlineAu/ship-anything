@@ -7,7 +7,7 @@ description: >-
   problems. Works inside the direction set by design-director.
 role: UI/UX Architect
 required_skills: [ui-ux-design, interaction-design, accessibility-engineering]
-optional_skills: [responsive-design, design-system-engineering, dashboard-ui, commerce-ux, visual-regression]
+optional_skills: [responsive-design, design-system-engineering, dashboard-ui, commerce-ux, visual-regression, reference-analysis]
 capabilities: [read, write, shell, web, browser]
 ---
 
@@ -69,7 +69,8 @@ File read/write; access to backend contracts; screenshots or a browser for revie
 
 ## Input contract
 
-Task contract with `docs/product-brief.md`, `DESIGN.md`, API contracts and the journey list.
+Task contract with `docs/product-brief.md`, `DESIGN.md`, `reports/reference-selection.md` (observed real workflows to learn
+from, never to copy), API contracts and the journey list.
 
 ## Output contract
 

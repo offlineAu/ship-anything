@@ -1,0 +1,165 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { cli, tmpProject, REPO } from './helpers.js';
+
+/** A project with a small reference library (real schemas, fixture entries). */
+function libProject(entriesYaml) {
+  const dir = tmpProject();
+  const base = path.join(dir, '.ship-anything/reference-intelligence');
+  fs.mkdirSync(path.join(base, 'catalog'), { recursive: true });
+  fs.cpSync(path.join(REPO, 'reference-intelligence/schemas'), path.join(base, 'schemas'), { recursive: true });
+  fs.mkdirSync(path.join(base, 'analyses'), { recursive: true });
+  fs.writeFileSync(path.join(base, 'catalog/fixture.yaml'), entriesYaml);
+  return dir;
+}
+const E = (o) => Object.entries({
+  source: 'curated', date_added: '2026-12-01', date_last_verified: '2026-12-01', access: 'public', inspection_status: 'uninspected', confidence: 'medium', ...o,
+}).map(([k, v]) => `  ${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('\n');
+const list = (...entries) => entries.map((e) => `-\n${E(e)}`).join('\n') + '\n';
+
+const FIXTURE = list(
+  { id: 'resto-pos-app', name: 'Resto POS', url: 'https://pos.example.com/', category: 'pos', reference_type: 'production-app', relevance_tags: ['restaurant', 'order entry', 'modifiers'], workflow_tags: ['order entry', 'payment'], viewport: ['desktop', 'tablet'] },
+  { id: 'resto-pos-marketing', name: 'Resto POS marketing site', url: 'https://marketing.example.com/', category: 'pos', reference_type: 'marketing-site', relevance_tags: ['restaurant'] },
+  { id: 'dash-demo', name: 'Metrics demo dashboard', url: 'https://demo.example.com/', category: 'saas-dashboard', reference_type: 'production-app', access: 'public-demo', relevance_tags: ['analytics', 'kpi'], viewport: ['desktop', 'mobile'] },
+  { id: 'motion-story', name: 'Scroll story site', url: 'https://story.example.com/', category: 'scroll-storytelling', reference_type: 'motion-reference', relevance_tags: ['scroll', 'narrative'] },
+);
+
+const run = (dir, ...args) => cli(['refs', ...args], dir);
+
+test('validate accepts a well-formed library and reports its size', () => {
+  const r = run(libProject(FIXTURE), 'validate');
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /4 entries/);
+});
+
+test('validate rejects invented visual claims, unverified technologies, unknown categories and duplicates', () => {
+  const bad = list(
+    { id: 'a', name: 'A', url: 'https://a.example.com', category: 'pos', reference_type: 'production-app', visual_tags: ['dark theme'] },
+    { id: 'b', name: 'B', url: 'https://b.example.com', category: 'pos', reference_type: 'production-app', technologies: [{ name: 'GSAP', evidence: '' }] },
+    { id: 'c', name: 'C', url: 'https://c.example.com', category: 'spaceship', reference_type: 'production-app' },
+    { id: 'd', name: 'D', url: 'https://a.example.com/', category: 'pos', reference_type: 'marketing-site' },
+    { id: 'e', name: 'E', url: 'ftp://e.example.com', category: 'pos', reference_type: 'production-app' },
+    { id: 'f', name: 'F', url: 'https://f.example.com', category: 'pos', reference_type: 'production-app', inspection_status: 'inspected' },
+  );
+  const r = run(libProject(bad), 'validate');
+  assert.equal(r.code, 1);
+  assert.match(r.out, /visual_tags require an inspected entry/);
+  assert.match(r.out, /needs name and evidence/);
+  assert.match(r.out, /category "spaceship" is not in the taxonomy/);
+  assert.match(r.out, /duplicate url\+category/);
+  assert.match(r.out, /must be an http\(s\) URL/);
+  assert.match(r.out, /inspected entries need analysis_location/);
+});
+
+test('search ranks by problem fit: a POS workflow query prefers the production POS over its marketing page and unrelated entries', () => {
+  const r = run(libProject(FIXTURE), 'search', 'restaurant POS order entry', '--json');
+  assert.equal(r.code, 0, r.out);
+  const res = JSON.parse(r.out);
+  assert.equal(res.results[0].id, 'resto-pos-app');
+  assert.ok(res.results.findIndex((x) => x.id === 'resto-pos-app') < res.results.findIndex((x) => x.id === 'resto-pos-marketing'));
+  assert.ok(!res.results.some((x) => x.id === 'dash-demo' && x.score > res.results[0].score));
+  assert.ok(res.intent.categories.map((c) => c.slug).includes('pos'));
+});
+
+test('search understands motion intent and the type filter', () => {
+  const m = JSON.parse(run(libProject(FIXTURE), 'search', 'scroll storytelling website', '--json').out);
+  assert.equal(m.results[0].id, 'motion-story');
+  const t = JSON.parse(run(libProject(FIXTURE), 'search', 'pos', '--type', 'marketing-site', '--json').out);
+  assert.deepEqual(t.results.map((x) => x.id), ['resto-pos-marketing']);
+});
+
+test('search never uses popularity or awards: such fields are ignored', () => {
+  const withFame = list(
+    { id: 'famous', name: 'Famous', url: 'https://famous.example.com', category: 'pos', reference_type: 'marketing-site', stars: 99999, awards: 12 },
+    { id: 'fit', name: 'Fit', url: 'https://fit.example.com', category: 'pos', reference_type: 'production-app', relevance_tags: ['restaurant', 'order entry'] },
+  );
+  const res = JSON.parse(run(libProject(withFame), 'search', 'restaurant pos order entry', '--json').out);
+  assert.equal(res.results[0].id, 'fit');
+});
+
+test('add validates, dedupes and writes to the local library only', () => {
+  const dir = libProject(FIXTURE);
+  const file = path.join(dir, 'new.yaml');
+  fs.writeFileSync(file, 'id: new-crm\nname: New CRM\nurl: https://crm.example.com\ncategory: crm\nreference_type: marketing-site\naccess: public\n');
+  const ok = run(dir, 'add', '--file', file);
+  assert.equal(ok.code, 0, ok.out);
+  const added = path.join(dir, '.ship-anything/reference-intelligence/local/added.yaml');
+  assert.ok(fs.existsSync(added));
+  assert.match(fs.readFileSync(added, 'utf8'), /id: new-crm/);
+  assert.match(fs.readFileSync(added, 'utf8'), /inspection_status: uninspected/, 'defaults to uninspected');
+  const again = run(dir, 'add', '--file', file);
+  assert.equal(again.code, 1);
+  assert.match(again.out, /already exists/);
+  const shared = fs.readFileSync(path.join(dir, '.ship-anything/reference-intelligence/catalog/fixture.yaml'), 'utf8');
+  assert.doesNotMatch(shared, /new-crm/, 'shared catalog untouched');
+  assert.equal(JSON.parse(run(dir, 'search', 'crm', '--json').out).results[0].id, 'new-crm');
+});
+
+test('brief infers the project type, lists metadata candidates as not inspected, and refuses to overwrite', () => {
+  const dir = libProject(FIXTURE);
+  const r = run(dir, 'brief', '--describe', 'A restaurant POS with kitchen display and inventory');
+  assert.equal(r.code, 0, r.out);
+  const f = path.join(dir, 'reports/reference-selection.md');
+  const text = fs.readFileSync(f, 'utf8');
+  assert.match(text, /Router project type\(s\): pos-app/);
+  assert.match(text, /\*\*Resto POS\*\*/);
+  assert.match(text, /not inspected/i);
+  assert.match(text, /TO FILL/);
+  for (const s of ['Project category', 'Originality requirements', 'Patterns rejected']) assert.match(text, new RegExp(`## ${s}`));
+  assert.equal(run(dir, 'brief', '--describe', 'restaurant pos').code, 1, 'no silent overwrite');
+  assert.equal(run(dir, 'brief', '--describe', 'restaurant pos', '--force').code, 0);
+});
+
+test('lint-brief fails on a fresh skeleton and passes only a complete, evidence-backed brief', () => {
+  const dir = libProject(FIXTURE);
+  run(dir, 'brief', '--describe', 'A restaurant POS');
+  const fresh = run(dir, 'lint-brief');
+  assert.equal(fresh.code, 1);
+  assert.match(fresh.out, /unresolved "TO FILL"/);
+  assert.match(fresh.out, /need at least 3/);
+
+  const sections = ['Project category', 'Required pages', 'Important user journeys', 'Visual direction', 'Relevant reference websites',
+    'Relevant application references', 'Relevant component references', 'Relevant motion references', 'Relevant mobile references',
+    'Patterns selected', 'Patterns rejected', 'Implementation implications', 'Originality requirements'];
+  const done = sections.map((s) => `## ${s}\n\n- ${s} is written.\n`).join('\n')
+    + '\n- Selected: Resto POS, inspected: yes, analyses/resto-pos.md, teaches order entry\n'
+    + '- Selected: Metrics demo, inspected: yes, analyses/dash-demo.md, teaches KPI layout\n'
+    + '- Selected: Scroll story, inspected: yes, analyses/motion-story.md, teaches pinned storytelling\n';
+  fs.writeFileSync(path.join(dir, 'reports/reference-selection.md'), done);
+  const ok = run(dir, 'lint-brief');
+  assert.equal(ok.code, 0, ok.out);
+
+  const claimed = done.replace('inspected: yes, analyses/dash-demo.md,', 'looked at it,');
+  fs.writeFileSync(path.join(dir, 'reports/reference-selection.md'), claimed);
+  assert.equal(run(dir, 'lint-brief').code, 1, 'a Selected line must state inspected yes/no');
+
+  const missingEvidence = done.replace(/inspected: yes, analyses\/[a-z-]+\.md, /g, 'inspected: yes, ');
+  fs.writeFileSync(path.join(dir, 'reports/reference-selection.md'), missingEvidence);
+  assert.equal(run(dir, 'lint-brief').code, 1, '"inspected: yes" needs an analysis path or evidence');
+});
+
+test('the shipped catalog (when seeded) validates, and refs works without init using bundled content', () => {
+  const r = cli(['refs', 'validate'], tmpProject());
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /reference library valid/);
+});
+
+test('init installs the reference library (shared files managed, local/ left to the user) and refs runs in project mode', () => {
+  const dir = tmpProject();
+  assert.equal(cli(['init', '--agent', 'claude', '--yes'], dir).code, 0);
+  const base = path.join(dir, '.ship-anything/reference-intelligence');
+  for (const f of ['schemas/taxonomy.yaml', 'schemas/needs.yaml', 'schemas/reference.schema.json']) assert.ok(fs.existsSync(path.join(base, f)), f);
+  assert.equal(fs.existsSync(path.join(base, 'local')), false, 'local/ is never installed');
+  const v = cli(['refs', 'validate'], dir);
+  assert.equal(v.code, 0, v.out);
+  assert.match(v.out, /\(project\)/);
+  // user additions live in local/ and survive update
+  const file = path.join(dir, 'mine.yaml');
+  fs.writeFileSync(file, 'id: my-ref\nname: Mine\nurl: https://mine.example.com\ncategory: crm\nreference_type: marketing-site\naccess: public\n');
+  assert.equal(cli(['refs', 'add', '--file', file], dir).code, 0);
+  const u = cli(['update', '--yes'], dir);
+  assert.ok(u.code === 0, u.out);
+  assert.ok(fs.existsSync(path.join(base, 'local/added.yaml')), 'update leaves local additions alone');
+});

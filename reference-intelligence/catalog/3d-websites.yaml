@@ -1,0 +1,180 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: bruno-simon
+  name: "Bruno Simon portfolio"
+  url: "https://bruno-simon.com"
+  category: interactive-3d
+  subcategory: "3D driving portfolio"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["portfolio", "three.js", "3d", "interactive"]
+  workflow_tags: ["explore world"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Personal portfolio; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: lusion
+  name: "Lusion"
+  url: "https://lusion.co"
+  category: interactive-3d
+  subcategory: "creative studio"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["creative studio", "webgl", "3d", "interactive"]
+  workflow_tags: ["case studies"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Studio site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: igloo-inc
+  name: "Igloo Inc"
+  url: "https://www.igloo.inc"
+  category: interactive-3d
+  subcategory: "brand site with 3D"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["brand site", "3d", "webgl"]
+  workflow_tags: ["explore site"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Brand site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: threejs-examples
+  name: "three.js examples"
+  url: "https://threejs.org/examples/"
+  category: interactive-3d
+  subcategory: "official WebGL examples"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: public
+  relevance_tags: ["three.js", "webgl", "3d", "examples", "webgpu"]
+  workflow_tags: ["browse examples"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT) examples; reference with attribution"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: r3f-docs
+  name: "React Three Fiber docs"
+  url: "https://r3f.docs.pmnd.rs"
+  category: interactive-3d
+  subcategory: "React renderer for three.js"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["react three fiber", "three.js", "react", "3d"]
+  workflow_tags: ["scenes", "hooks", "events"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); docs reference"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: spline-site
+  name: "Spline"
+  url: "https://spline.design"
+  category: interactive-3d
+  subcategory: "3D design tool for the web"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["3d design", "web 3d", "interactive", "design tool"]
+  workflow_tags: ["design", "export", "embed"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: model-viewer
+  name: "model-viewer"
+  url: "https://modelviewer.dev"
+  category: product-3d
+  subcategory: "web component for 3D models and AR"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: public
+  relevance_tags: ["3d model", "web component", "ar", "product viewer"]
+  workflow_tags: ["view 3d models", "ar"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (Apache-2.0) from Google; docs and examples"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: babylonjs
+  name: "Babylon.js"
+  url: "https://www.babylonjs.com"
+  category: interactive-3d
+  subcategory: "open source 3D engine"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: public
+  relevance_tags: ["3d engine", "webgl", "webgpu", "open source"]
+  workflow_tags: ["playground", "showcase"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (Apache-2.0) engine site"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: playcanvas
+  name: "PlayCanvas"
+  url: "https://playcanvas.com"
+  category: interactive-3d
+  subcategory: "web 3D engine and editor"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["3d engine", "webgl", "editor", "web games"]
+  workflow_tags: ["editor", "publish"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Engine is open source (MIT); marketing site"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

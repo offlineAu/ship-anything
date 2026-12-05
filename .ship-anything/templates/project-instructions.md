@@ -12,6 +12,8 @@ UNDERSTAND → PLAN → DESIGN → BUILD → TEST → REFINE → SHIP → VERIFY
    `npx ship-anything route --describe "<request>"` and activate only the agents and skills it returns. Run it
    again right after scaffolding: stack-specific skills (e.g. `react-patterns`) are only detected once
    `package.json` exists.
+   Study before design: for any UI, run `npx ship-anything refs brief --describe "<request>"`, then live discovery
+   and inspection of 3–7 real, relevant references; `npx ship-anything refs lint-brief` must pass before design.
    Design before code: design-director writes `DESIGN.md` (template in `.ship-anything/templates/`) and approves
    it before UI implementation; frontend-qa-reviewer verifies in a real browser (acceptance gate G8).
 4. Write the plan and task contracts (`.ship-anything/templates/`). Delegate only to the specialists the task

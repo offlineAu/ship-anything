@@ -1,0 +1,180 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: plausible-live-demo
+  name: "Plausible Analytics live demo dashboard"
+  url: "https://plausible.io/plausible.io"
+  category: analytics
+  subcategory: "web analytics, public live dashboard"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: production-app
+  access: public-demo
+  relevance_tags: ["web analytics", "privacy-friendly", "traffic dashboard"]
+  workflow_tags: ["filtering", "date range", "top sources"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Public live dashboard of plausible.io's own stats; inspect only, do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: grafana-play
+  name: "Grafana Play public playground"
+  url: "https://play.grafana.org"
+  category: saas-dashboard
+  subcategory: "observability dashboards, public playground"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: production-app
+  access: public-demo
+  relevance_tags: ["observability", "metrics", "dashboards", "panels"]
+  workflow_tags: ["dashboard browsing", "time range", "variables"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official public Grafana playground (AGPL project); inspect only"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: simple-analytics-live
+  name: "Simple Analytics public dashboard"
+  url: "https://dashboard.simpleanalytics.com/simpleanalytics.com"
+  category: analytics
+  subcategory: "web analytics, public live dashboard"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: production-app
+  access: public-demo
+  relevance_tags: ["web analytics", "privacy-friendly", "traffic dashboard"]
+  workflow_tags: ["date range", "top pages"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Public dashboard of the vendor's own site; inspect only, do not copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: umami-live-demo
+  name: "Umami cloud public share dashboard"
+  url: "https://cloud.umami.is/analytics/eu/share/LGazGOecbDtaIwDr/umami.is"
+  category: analytics
+  subcategory: "web analytics, shared dashboard"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: production-app
+  access: public-demo
+  relevance_tags: ["web analytics", "open source", "traffic dashboard"]
+  workflow_tags: ["date range", "filters", "realtime"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Public share link for umami.is stats (Umami is MIT licensed); inspect only"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: posthog-site
+  name: "PostHog"
+  url: "https://posthog.com"
+  category: analytics
+  subcategory: "product analytics suite"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["product analytics", "session replay", "feature flags", "experiments"]
+  workflow_tags: ["funnels", "dashboards", "experiments"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: metabase-site
+  name: "Metabase"
+  url: "https://www.metabase.com"
+  category: analytics
+  subcategory: "business intelligence"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["business intelligence", "dashboards", "embedded analytics", "sql"]
+  workflow_tags: ["dashboards", "questions", "embedding"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: stripe-dashboard-docs
+  name: "Stripe Dashboard basics (docs)"
+  url: "https://docs.stripe.com/dashboard/basics"
+  category: finance
+  subcategory: "payments dashboard workflows"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: workflow-reference
+  access: docs-only
+  relevance_tags: ["payments dashboard", "transactions", "balance", "payouts"]
+  workflow_tags: ["search", "view payments", "manage customers", "refunds"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs describing the Dashboard workflows; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: superset-docs
+  name: "Apache Superset documentation"
+  url: "https://superset.apache.org"
+  category: analytics
+  subcategory: "open source BI"
+  source: github
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["business intelligence", "dashboards", "charts", "open source"]
+  workflow_tags: ["explore data", "build charts", "dashboards"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Apache 2.0 open source project; docs reference only"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: tremor-blocks
+  name: "Tremor Blocks"
+  url: "https://blocks.tremor.so"
+  category: saas-dashboard
+  subcategory: "dashboard component blocks"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["dashboard", "kpi cards", "charts", "tables", "react"]
+  workflow_tags: ["copy-paste dashboard blocks"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source block library; check license before reuse"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

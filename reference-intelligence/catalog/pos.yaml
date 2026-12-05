@@ -1,0 +1,260 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: toast-pos-site
+  name: "Toast restaurant POS"
+  url: "https://pos.toasttab.com"
+  category: pos
+  subcategory: "restaurant POS"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: null
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["restaurant pos", "handheld", "kitchen display", "online ordering", "payments"]
+  workflow_tags: ["order entry", "kitchen tickets", "payments", "reporting"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy. Automated request returned HTTP 403; not verified, not retried"
+  inspection_status: uninspected
+  confidence: low
+  analysis_location: null
+
+- id: square-restaurants
+  name: "Square for Restaurants"
+  url: "https://squareup.com/us/en/point-of-sale/restaurants"
+  category: pos
+  subcategory: "restaurant POS"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["restaurant pos", "table service", "kitchen display", "handheld"]
+  workflow_tags: ["order entry", "tabs", "payments", "kitchen tickets"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: lightspeed-restaurant
+  name: "Lightspeed Restaurant POS"
+  url: "https://www.lightspeedhq.com/pos/restaurant/"
+  category: pos
+  subcategory: "restaurant POS"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["restaurant pos", "table management", "menu", "inventory"]
+  workflow_tags: ["order entry", "split bill", "reporting"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: clover-pos
+  name: "Clover POS"
+  url: "https://www.clover.com"
+  category: pos
+  subcategory: "retail and restaurant POS hardware and software"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["pos", "terminals", "retail", "restaurant", "payments"]
+  workflow_tags: ["checkout", "payments", "reporting"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: shopify-pos
+  name: "Shopify POS"
+  url: "https://www.shopify.com/pos"
+  category: pos
+  subcategory: "retail POS"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["retail pos", "unified commerce", "inventory", "payments"]
+  workflow_tags: ["in-store checkout", "inventory sync", "staff"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: touchbistro
+  name: "TouchBistro"
+  url: "https://www.touchbistro.com"
+  category: pos
+  subcategory: "restaurant POS on iPad"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: null
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["restaurant pos", "ipad", "table service", "menus"]
+  workflow_tags: ["order entry", "tables", "payments"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy. Automated request returned HTTP 200 or a challenge page; not verified, not retried"
+  inspection_status: uninspected
+  confidence: low
+  analysis_location: null
+
+- id: loyverse
+  name: "Loyverse POS"
+  url: "https://loyverse.com"
+  category: pos
+  subcategory: "free POS for small business"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["pos", "small business", "inventory", "receipts"]
+  workflow_tags: ["sales", "inventory", "receipts", "reports"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: odoo-pos-site
+  name: "Odoo Point of Sale"
+  url: "https://www.odoo.com/app/point-of-sale-shop"
+  category: pos
+  subcategory: "POS module of Odoo"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["pos", "restaurant", "retail", "inventory", "erp"]
+  workflow_tags: ["order entry", "payments", "receipts"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: odoo-pos-docs
+  name: "Odoo Point of Sale documentation"
+  url: "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale.html"
+  category: pos
+  subcategory: "POS docs: orders, restaurant, payments"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: workflow-reference
+  access: docs-only
+  relevance_tags: ["pos", "restaurant", "payments", "receipts", "restaurant floor"]
+  workflow_tags: ["order entry", "modifiers", "payment methods", "receipts", "tables"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs (CC BY-SA) walking through POS workflows; attribute if quoting"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: unicenta-pos
+  name: "uniCenta oPOS"
+  url: "https://unicenta.com"
+  category: pos
+  subcategory: "open source POS"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["open source pos", "retail", "hospitality"]
+  workflow_tags: ["sales", "stock", "reports"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source POS (GPL); check license before reuse"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: floreant-pos
+  name: "Floreant POS"
+  url: "https://floreant.org"
+  category: pos
+  subcategory: "open source restaurant POS"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["open source pos", "restaurant", "kitchen display"]
+  workflow_tags: ["order entry", "kitchen", "reports"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source restaurant POS; check license before reuse"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: opensourcepos-github
+  name: "Open Source Point of Sale (GitHub)"
+  url: "https://github.com/opensourcepos/opensourcepos"
+  category: pos
+  subcategory: "open source web POS"
+  source: github
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["open source pos", "web based", "inventory", "receipts"]
+  workflow_tags: ["sales register", "receipts", "stock"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source web POS (MIT); repo and docs only, demo needs login"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: square-pos-api-docs
+  name: "Square POS API docs"
+  url: "https://developer.squareup.com/docs/pos-api/what-it-does"
+  category: mobile-pos
+  subcategory: "mobile POS integration"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: docs-only
+  relevance_tags: ["mobile pos", "square", "payments", "point of sale api"]
+  workflow_tags: ["take payments from apps", "receipts"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official developer docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

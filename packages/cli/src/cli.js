@@ -12,6 +12,7 @@ const COMMANDS = {
   agents: () => import('./commands/agents.js'),
   gates: () => import('./commands/gates.js'),
   route: () => import('./commands/route.js'),
+  refs: () => import('./commands/refs.js'),
 };
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -30,6 +31,7 @@ Commands:
   agents      list | show <name>
   gates       Check final production acceptance gates (evidence required)
   route       Pick the agents and skills a frontend task needs (detects the stack)
+  refs        Reference Intelligence: search, inspect and brief real-product references
 
 Global options: --cwd <dir>  --json  --verbose  --help  --version
 Run \`ship-anything <command> --help\` for details.`;
@@ -49,6 +51,11 @@ const OPTIONS = {
   'allow-scripts': { type: 'boolean' },
   rerun: { type: 'boolean' },
   type: { type: 'string', short: 't' },
+  limit: { type: 'string' },
+  out: { type: 'string', short: 'o' },
+  file: { type: 'string', short: 'f' },
+  ids: { type: 'string' },
+  id: { type: 'string' },
   describe: { type: 'string', short: 'd' },
   help: { type: 'boolean', short: 'h' },
   version: { type: 'boolean', short: 'v' },

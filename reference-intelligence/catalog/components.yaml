@@ -1,0 +1,240 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: polaris
+  name: "Shopify Polaris"
+  url: "https://shopify.dev/docs/api/polaris"
+  category: data-table
+  subcategory: "admin design system"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["design system", "admin", "data table", "filters", "empty state"]
+  workflow_tags: ["index tables", "filters", "empty states"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open-source design system (MIT); reference with attribution"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: carbon-data-table
+  name: "Carbon Design System data table"
+  url: "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines"
+  category: data-table
+  subcategory: "IBM data table guidance"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["data table", "design system", "enterprise", "sorting"]
+  workflow_tags: ["sorting", "selection", "batch actions"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (Apache-2.0) design system"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: atlassian-design
+  name: "Atlassian Design System"
+  url: "https://atlassian.design"
+  category: navigation
+  subcategory: "design system"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["design system", "navigation", "forms", "onboarding"]
+  workflow_tags: ["components", "patterns"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: govuk-design-system
+  name: "GOV.UK Design System"
+  url: "https://design-system.service.gov.uk"
+  category: forms
+  subcategory: "public service patterns"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["forms", "validation", "accessibility", "patterns", "wizard"]
+  workflow_tags: ["question pages", "error messages", "check answers"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); reference with attribution"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: primer
+  name: "GitHub Primer"
+  url: "https://primer.style"
+  category: navigation
+  subcategory: "GitHub design system"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["design system", "components", "navigation", "data table"]
+  workflow_tags: ["components", "patterns"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); reference with attribution"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: shadcn-ui
+  name: "shadcn/ui"
+  url: "https://ui.shadcn.com"
+  category: command-palette
+  subcategory: "component collection"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["components", "tailwind", "react", "command", "data table", "sidebar"]
+  workflow_tags: ["blocks", "sidebar", "tables", "forms"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); reference with attribution"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: radix-ui
+  name: "Radix UI"
+  url: "https://www.radix-ui.com"
+  category: modal
+  subcategory: "accessible primitives"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: public
+  relevance_tags: ["primitives", "accessibility", "dialog", "dropdown", "react"]
+  workflow_tags: ["dialogs", "menus", "popovers"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); docs reference"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: ant-design
+  name: "Ant Design"
+  url: "https://ant.design"
+  category: data-table
+  subcategory: "enterprise UI design system"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["design system", "enterprise", "table", "forms", "admin"]
+  workflow_tags: ["table", "form", "layout"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); reference with attribution"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: mui
+  name: "MUI"
+  url: "https://mui.com"
+  category: data-table
+  subcategory: "React component library"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["react", "components", "data grid", "material design"]
+  workflow_tags: ["data grid", "forms", "navigation"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT core); reference with attribution"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: stripe-checkout-docs
+  name: "Stripe Checkout docs"
+  url: "https://docs.stripe.com/payments/checkout"
+  category: checkout
+  subcategory: "hosted checkout"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: workflow-reference
+  access: docs-only
+  relevance_tags: ["checkout", "payments", "hosted payment page", "order summary"]
+  workflow_tags: ["prebuilt checkout page", "payment methods"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: gitlab-pajamas
+  name: "GitLab Pajamas"
+  url: "https://design.gitlab.com"
+  category: filters
+  subcategory: "GitLab design system"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["design system", "filtered search", "tables", "empty state", "onboarding"]
+  workflow_tags: ["filtered search", "tables", "empty states"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT) design system"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: fluent-2
+  name: "Fluent 2"
+  url: "https://fluent2.microsoft.design"
+  category: navigation
+  subcategory: "Microsoft design system"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: component-reference
+  access: public
+  relevance_tags: ["design system", "microsoft", "components", "accessibility"]
+  workflow_tags: ["components", "foundations"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Official docs; do not copy text"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

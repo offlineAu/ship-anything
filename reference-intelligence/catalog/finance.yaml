@@ -1,0 +1,200 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: stripe-site
+  name: "Stripe"
+  url: "https://stripe.com"
+  category: finance
+  subcategory: "payments platform marketing"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["payments", "billing", "financial infrastructure", "developers"]
+  workflow_tags: ["checkout", "billing", "payouts"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: wise
+  name: "Wise"
+  url: "https://wise.com"
+  category: finance
+  subcategory: "international money transfers"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["money transfer", "multi-currency", "fees", "fintech"]
+  workflow_tags: ["send money", "convert currency"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: mercury
+  name: "Mercury"
+  url: "https://mercury.com"
+  category: finance
+  subcategory: "startup banking"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["business banking", "startups", "treasury", "fintech"]
+  workflow_tags: ["accounts", "payments", "cards"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: revolut
+  name: "Revolut"
+  url: "https://www.revolut.com"
+  category: finance
+  subcategory: "consumer fintech app"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: null
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["fintech", "banking", "cards", "multi-currency"]
+  workflow_tags: ["accounts", "cards", "transfers"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy. Automated request returned HTTP 403; not verified, not retried"
+  inspection_status: uninspected
+  confidence: low
+  analysis_location: null
+
+- id: monzo
+  name: "Monzo"
+  url: "https://monzo.com"
+  category: finance
+  subcategory: "digital bank"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["digital bank", "cards", "savings", "fintech"]
+  workflow_tags: ["accounts", "pots", "cards"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: ramp
+  name: "Ramp"
+  url: "https://ramp.com"
+  category: finance
+  subcategory: "corporate cards and spend management"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["spend management", "corporate cards", "expenses", "accounting automation"]
+  workflow_tags: ["cards", "expenses", "bill pay"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: actual-budget-demo
+  name: "Actual Budget demo"
+  url: "https://demo.actualbudget.org"
+  category: finance
+  subcategory: "open source budgeting app demo"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: production-app
+  access: public-demo
+  relevance_tags: ["budgeting", "personal finance", "open source", "transactions"]
+  workflow_tags: ["budgets", "accounts", "transaction import"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT); official public demo; inspect only"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: invoice-ninja
+  name: "Invoice Ninja"
+  url: "https://invoiceninja.com"
+  category: accounting
+  subcategory: "open source invoicing"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["invoicing", "quotes", "expenses", "open source", "payments"]
+  workflow_tags: ["invoices", "payments", "client portal"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; project open source (check license); do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: firefly-iii
+  name: "Firefly III"
+  url: "https://www.firefly-iii.org"
+  category: finance
+  subcategory: "open source personal finance manager"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["personal finance", "open source", "budgets", "transactions"]
+  workflow_tags: ["budgets", "rules", "reports"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (AGPL); marketing/docs site, do not copy assets"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: xero
+  name: "Xero"
+  url: "https://www.xero.com"
+  category: accounting
+  subcategory: "small business accounting"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["accounting", "invoicing", "bank reconciliation", "small business"]
+  workflow_tags: ["invoicing", "reconciliation", "reporting"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null

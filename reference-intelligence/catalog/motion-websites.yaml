@@ -1,0 +1,220 @@
+# Seed entries: metadata only, uninspected. Verified 2026-12-05 by HTTP request where date_last_verified is set.
+- id: apple-iphone
+  name: "Apple iPhone product pages"
+  url: "https://www.apple.com/iphone/"
+  category: product-site
+  subcategory: "product storytelling pages"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["product pages", "hardware", "apple", "product storytelling"]
+  workflow_tags: ["compare models", "buy"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: apple-airpods-pro
+  name: "Apple AirPods Pro"
+  url: "https://www.apple.com/airpods-pro/"
+  category: image-sequence
+  subcategory: "product page"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["product page", "hardware", "audio", "apple"]
+  workflow_tags: ["features", "buy"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Marketing site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: active-theory
+  name: "Active Theory"
+  url: "https://activetheory.net"
+  category: interactive-3d
+  subcategory: "creative studio"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["creative studio", "webgl", "interactive experiences"]
+  workflow_tags: ["case studies"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Studio portfolio; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: locomotive
+  name: "Locomotive"
+  url: "https://locomotive.ca"
+  category: scroll-animation
+  subcategory: "digital studio"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["digital studio", "agency", "web design", "motion"]
+  workflow_tags: ["case studies"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Studio site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: darkroom-engineering
+  name: "Darkroom Engineering"
+  url: "https://darkroom.engineering"
+  category: scroll-animation
+  subcategory: "studio and open source tools"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["studio", "web development", "open source", "scroll"]
+  workflow_tags: ["projects", "tools"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Studio site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: basement-studio
+  name: "Basement Studio"
+  url: "https://basement.studio"
+  category: micro-interactions
+  subcategory: "brand and web studio"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["studio", "branding", "web design", "interactive"]
+  workflow_tags: ["case studies"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Studio site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: cuberto
+  name: "Cuberto"
+  url: "https://cuberto.com"
+  category: cursor-interaction
+  subcategory: "design and development agency"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["agency", "mobile", "web design", "interactive"]
+  workflow_tags: ["case studies"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Agency site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: makemepulse
+  name: "Makemepulse"
+  url: "https://makemepulse.com"
+  category: scroll-storytelling
+  subcategory: "creative studio"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: marketing-site
+  access: public
+  relevance_tags: ["creative studio", "interactive experiences", "webgl"]
+  workflow_tags: ["case studies"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Studio site; do not reuse assets or copy"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: gsap-site
+  name: "GSAP"
+  url: "https://gsap.com"
+  category: scroll-animation
+  subcategory: "animation library site and docs"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: motion-reference
+  access: public
+  relevance_tags: ["animation library", "scrolltrigger", "javascript", "timelines"]
+  workflow_tags: ["scroll triggers", "timelines"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Library docs and demos; check license terms before using GSAP"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: motion-dev
+  name: "Motion (motion.dev)"
+  url: "https://motion.dev"
+  category: micro-interactions
+  subcategory: "animation library docs"
+  source: official-docs
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: motion-reference
+  access: public
+  relevance_tags: ["animation library", "react", "javascript", "layout animation"]
+  workflow_tags: ["gestures", "layout animations", "scroll"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Library docs with examples; check license before reuse"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
+
+- id: lenis
+  name: "Lenis smooth scroll"
+  url: "https://lenis.dev/"
+  category: scroll-animation
+  subcategory: "smooth scroll library"
+  source: official-site
+  date_added: 2026-12-05
+  date_last_verified: 2026-12-05
+  reference_type: technical-reference
+  access: public
+  relevance_tags: ["smooth scroll", "library", "javascript"]
+  workflow_tags: ["smooth scrolling"]
+  visual_tags: []
+  interaction_tags: []
+  technologies: []
+  license_or_usage_notes: "Open source (MIT) library site"
+  inspection_status: uninspected
+  confidence: medium
+  analysis_location: null
