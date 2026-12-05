@@ -50,7 +50,7 @@ In an installed project the engine lives under `.ship-anything/reference-intelli
 | `verify` (`--ids a,b`) | `ship-anything refs verify --ids grafana-play` |
 | `brief --describe "<request>"` (`--type`, `--out`, `--force`) | `ship-anything refs brief --describe "restaurant management platform"` |
 | `lint-brief [file]` | `ship-anything refs lint-brief reports/reference-selection.md` |
-| `inspect <url>` (`--out`, `--ids <ref-id>`) | `ship-anything refs inspect https://play.grafana.org --out reports/inspect` |
+| `inspect <url>` (`--out`, `--id <ref-id>`) | `ship-anything refs inspect https://play.grafana.org` (always written under `.ship-anything/cache/`, never overwriting an earlier capture) |
 
 `search` ranks by metadata only. Visual quality and technical relevance are judged by an agent after inspection.
 

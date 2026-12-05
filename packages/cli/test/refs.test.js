@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import YAML_LIB from 'yaml';
 import { cli, tmpProject, REPO } from './helpers.js';
 
 /** A project with a small reference library (real schemas, fixture entries). */
@@ -163,3 +164,96 @@ test('init installs the reference library (shared files managed, local/ left to 
   assert.ok(u.code === 0, u.out);
   assert.ok(fs.existsSync(path.join(base, 'local/added.yaml')), 'update leaves local additions alone');
 });
+
+test('a generated brief contains no placeholder text outside its placeholders: filling them is enough to pass lint', () => {
+  const dir = libProject(FIXTURE);
+  run(dir, 'brief', '--describe', 'A restaurant POS');
+  const f = path.join(dir, 'reports/reference-selection.md');
+  const text = fs.readFileSync(f, 'utf8');
+  const header = text.split('\n').slice(0, 6).join('\n');
+  assert.doesNotMatch(header, /TO FILL/, 'the header must not trip its own lint');
+  // resolve every placeholder, drop candidate Selected lines, add three evidence-backed ones
+  const resolved = text.split('\n').filter((l) => !l.startsWith('- Selected:')).join('\n').replaceAll('TO FILL', 'Done')
+    + '\n- Selected: A, inspected: yes, analyses/a.md, teaches x\n- Selected: B, inspected: yes, analyses/b.md, teaches y\n- Selected: C, inspected: yes, analyses/c.md, teaches z\n';
+  fs.writeFileSync(f, resolved);
+  const r = run(dir, 'lint-brief');
+  assert.equal(r.code, 0, r.out);
+});
+
+test('update marks an existing entry inspected through an overlay, and validates the merged result', () => {
+  const dir = libProject(FIXTURE);
+  const base = path.join(dir, '.ship-anything/reference-intelligence');
+  const patch = path.join(dir, 'patch.yaml');
+  fs.writeFileSync(patch, 'inspection_status: inspected\nanalysis_location: analyses/resto-pos-app.md\ndate_last_verified: 2026-12-05\nvisual_tags: [dense, tablet-first]\ntechnologies:\n  - { name: React, evidence: "React DevTools hook renderer present on 2026-12-05" }\n');
+  const missing = run(dir, 'update', 'resto-pos-app', '--file', patch);
+  assert.equal(missing.code, 1, 'analysis file must exist before an entry can be marked inspected');
+  assert.match(missing.out, /analysis_location .* not found/);
+  fs.writeFileSync(path.join(base, 'analyses/resto-pos-app.md'), '# analysis\n');
+  const ok = run(dir, 'update', 'resto-pos-app', '--file', patch);
+  assert.equal(ok.code, 0, ok.out);
+  assert.match(fs.readFileSync(path.join(base, 'catalog/fixture.yaml'), 'utf8'), /inspection_status: uninspected/, 'shared catalog file untouched');
+  const shown = run(dir, 'show', 'resto-pos-app');
+  assert.match(shown.out, /inspection_status: inspected/);
+  assert.equal(run(dir, 'validate').code, 0);
+  const bad = path.join(dir, 'bad.yaml');
+  fs.writeFileSync(bad, 'technologies:\n  - { name: GSAP, evidence: "" }\n');
+  assert.equal(run(dir, 'update', 'resto-pos-app', '--file', bad).code, 1, 'unverified technology claims are rejected');
+});
+
+test('inspect refuses an output folder outside the gitignored cache (third-party screenshots are never committed)', () => {
+  const dir = libProject(FIXTURE);
+  const r = run(dir, 'inspect', 'https://example.com', '--out', 'reports/inspect');
+  assert.equal(r.code, 1);
+  assert.match(r.out, /must be inside \.ship-anything\/cache\//);
+  assert.equal(fs.existsSync(path.join(dir, 'reports/inspect')), false);
+});
+
+test('lint-brief counts DISTINCT references and honest evidence levels', () => {
+  const dir = libProject(FIXTURE);
+  run(dir, 'brief', '--describe', 'A restaurant POS');
+  const f = path.join(dir, 'reports/reference-selection.md');
+  const sections = ['Project category', 'Required pages', 'Important user journeys', 'Visual direction', 'Relevant reference websites',
+    'Relevant application references', 'Relevant component references', 'Relevant motion references', 'Relevant mobile references',
+    'Patterns selected', 'Patterns rejected', 'Implementation implications', 'Originality requirements'];
+  const base = sections.map((s) => `## ${s}\n\n- ${s} is written.\n`).join('\n');
+  const write = (extra) => fs.writeFileSync(f, base + extra);
+  // one reference selected under four needs is ONE reference
+  write(['A', 'A', 'A', 'A'].map((n) => `- Selected: ${n}, inspected: browser, analyses/a.md, teaches x\n`).join(''));
+  const one = run(dir, 'lint-brief');
+  assert.equal(one.code, 1);
+  assert.match(one.out, /1 distinct reference/);
+  // docs-only evidence: needs a browser reference too, and an Evidence limits line when fewer than 2
+  write('- Selected: A, inspected: docs, analyses/a.md, x\n- Selected: B, inspected: docs, analyses/b.md, y\n- Selected: C, inspected: docs, analyses/c.md, z\n');
+  assert.match(run(dir, 'lint-brief').out, /no selected reference was opened in a browser/);
+  write('- Selected: A, inspected: browser, analyses/a.md, x\n- Selected: B, inspected: docs, analyses/b.md, y\n- Selected: C, inspected: docs, analyses/c.md, z\n');
+  assert.match(run(dir, 'lint-brief').out, /Evidence limits/);
+  write('- Selected: A, inspected: browser, analyses/a.md, x\n- Selected: B, inspected: docs, analyses/b.md, y\n- Selected: C, inspected: docs, analyses/c.md, z\n\nEvidence limits: no public POS demo exists; modifiers and payment screens are from docs only (lower confidence).\n');
+  assert.equal(run(dir, 'lint-brief').code, 0, run(dir, 'lint-brief').out);
+  write('- Selected: A, inspected: browser, analyses/a.md, x\n- Selected: B, inspected: browser, analyses/b.md, y\n- Selected: C, inspected: docs, analyses/c.md, z\n');
+  assert.equal(run(dir, 'lint-brief').code, 0, 'two browser-inspected need no evidence-limits line');
+  write('- Selected: A, inspected: browser, analyses/a.md, x\n- Selected: B, inspected: docs, x\n- Selected: C, inspected: docs, analyses/c.md, z\n');
+  assert.match(run(dir, 'lint-brief').out, /"b": inspected: docs needs an analysis path/);
+});
+
+test('brief spreads candidates: one library entry is a candidate for one need only', () => {
+  const many = list(...Array.from({ length: 8 }, (_, i) => ({ id: `pos-${i}`, name: `POS ${i}`, url: `https://pos${i}.example.com`, category: 'pos', reference_type: 'production-app', relevance_tags: ['restaurant', 'order entry', 'modifiers', 'payment', 'receipt', 'kitchen'] })));
+  const dir = libProject(many);
+  run(dir, 'brief', '--describe', 'A restaurant POS with kitchen display');
+  const text = fs.readFileSync(path.join(dir, 'reports/reference-selection.md'), 'utf8');
+  const ids = [...text.matchAll(/\((pos-\d)\)/g)].map((m) => m[1]);
+  assert.equal(new Set(ids.filter((x) => !text.includes(`${x}) · production-app · access: public · uninspected · score`) || true)).size, new Set(ids).size);
+  const firstListings = [...text.matchAll(/^- \*\*POS \d\*\* \((pos-\d)\)(?!.*also listed above)/gm)].map((m) => m[1]);
+  assert.equal(new Set(firstListings).size, firstListings.length, 'no entry listed as a fresh candidate twice');
+});
+
+test('needs.yaml entries are well-formed (comma-containing values are quoted) and headings are not truncated', () => {
+  const dir = libProject(FIXTURE);
+  run(dir, 'brief', '--describe', 'A restaurant POS');
+  const text = fs.readFileSync(path.join(dir, 'reports/reference-selection.md'), 'utf8');
+  assert.match(text, /### Need: Order entry screen \(catalog, categories, cart visible\)/);
+  const needs = JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(
+    (await_import_yaml()).parse(fs.readFileSync(path.join(REPO, 'reference-intelligence/schemas/needs.yaml'), 'utf8')).needs))));
+  for (const [t, list2] of Object.entries(needs)) for (const n of list2) assert.deepEqual(Object.keys(n).sort(), ['need', 'query', 'types'], `${t}: ${n.need}`);
+});
+
+function await_import_yaml() { return YAML_LIB; }

@@ -72,7 +72,7 @@ viewports to check, and whether any authorised demo credentials exist.
 ## Output contract
 
 - Screenshots and `inspection.json` in `.ship-anything/cache/references/<host>/<date>/` (gitignored).
-- `reference-intelligence/analyses/<id>.md` (concise, original wording).
+- The analysis at the library's `analyses/<id>.md` (in a project: `.ship-anything/reference-intelligence/analyses/<id>.md`; in the SHIP ANYTHING source: `reference-intelligence/analyses/<id>.md`), concise and in original wording.
 - Library entry updates; agent report with the limits of what was inspected.
 
 ## Operating procedure

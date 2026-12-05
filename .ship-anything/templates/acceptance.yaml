@@ -134,9 +134,9 @@ gates:
   G10_reference_driven:
     title: Reference-driven design
     checks:
-      - { id: brief-complete, check: "reports/reference-selection.md passes `ship-anything refs lint-brief` (all 13 sections, no placeholders, 3-7 references recorded as inspected)", status: PENDING, evidence: [] }
+      - { id: brief-complete, check: "reports/reference-selection.md passes `ship-anything refs lint-brief` (all 13 sections, no placeholders, at least 3 distinct references with browser or docs evidence, at least 1 opened in a browser, and an Evidence limits line when fewer than 2 were)", status: PENDING, evidence: [] }
       - { id: live-discovery, check: "Live discovery was run beyond the catalog (web search, official sites/docs, demos, Inspo if installed) and logged with limitations", status: PENDING, evidence: [] }
-      - { id: inspected-in-browser, check: "Selected references were inspected live (screenshots/inspection data and analyses exist); observed and inferred findings are labelled", status: PENDING, evidence: [] }
+      - { id: inspected-in-browser, check: "At least one selected reference was opened in a real browser (screenshots/inspection data exist) and the rest are labelled inspected: docs or browser; every analysis labels observed vs inferred; thin evidence is disclosed, not hidden", status: PENDING, evidence: [] }
       - { id: design-cites-references, check: "DESIGN.md and the UX specs cite the selected references and the patterns taken or rejected", status: PENDING, evidence: [] }
       - { id: built-vs-intended, check: "The built product was compared with the intended patterns and requirements by the frontend QA reviewer", status: PENDING, evidence: [] }
       - { id: originality, check: "No wholesale copy of a reference's layout, brand, copy or assets; the product has its own identity (stated and reviewed)", status: PENDING, evidence: [] }

@@ -78,6 +78,8 @@ categories:
   settings-page:         { group: component, title: Settings pages, keywords: [settings, preferences, account settings, configuration page] }
   user-management:       { group: component, title: User management, keywords: [user management, members, invite users, team members, accounts list] }
   permission-management: { group: component, title: Permission management, keywords: [permissions, roles, rbac, access control, role editor] }
+  numeric-keypad:        { group: component, title: Numeric keypads and PIN pads, keywords: [numeric keypad, keypad, pin pad, pin entry, numpad, pin sign in, passcode, tip entry, cash entry] }
+  status-board:          { group: component, title: Status boards and ticket queues, keywords: [status board, ticket board, ticket queue, kitchen display, queue board, order board, expo screen, live queue] }
   empty-state:           { group: component, title: Empty states, keywords: [empty state, zero state, no results, first use] }
   onboarding:            { group: component, title: Onboarding, keywords: [onboarding, first run, setup checklist, product tour, activation] }
   # E. Mobile experiences

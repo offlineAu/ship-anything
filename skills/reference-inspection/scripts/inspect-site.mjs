@@ -215,7 +215,7 @@ function collectDom() {
     landmarks: { header: q('header, [role=banner]').length, nav: q('nav, [role=navigation]').length, main: q('main, [role=main]').length, footer: q('footer, [role=contentinfo]').length },
     headings: q('h1, h2, h3').filter(visible).slice(0, 60).map((h) => ({ level: h.tagName.toLowerCase(), text: txt(h) })),
     navLinks: [...new Set(q('nav a, header a').filter(visible).map((a) => txt(a, 40)).filter(Boolean))].slice(0, 40),
-    ctaLabels: (() => { const m = new Map(); q('button, [role=button], a[class*=btn], a[class*=button], a[class*=cta], a[class*=Button]').filter(visible).forEach((b) => { const t = txt(b, 40); if (t) inc(m, t); }); return top(m, 15).map(([label, count]) => ({ label, count })); })(),
+    ctaLabels: (() => { const m = new Map(); const hrefs = new Map(); q('button, [role=button], a[class*=btn], a[class*=button], a[class*=cta], a[class*=Button]').filter(visible).forEach((b) => { const t = txt(b, 40); if (t) { inc(m, t); if (b.tagName === 'A' && b.href && !hrefs.has(t)) hrefs.set(t, b.href); } }); return top(m, 15).map(([label, count]) => ({ label, count, ...(hrefs.has(label) ? { href: hrefs.get(label) } : {}) })); })(),
     forms: q('form').map((f) => { const fields = [...f.querySelectorAll('input, select, textarea')].filter((i) => i.type !== 'hidden'); return { fields: fields.length, types: [...new Set(fields.map((i) => i.tagName === 'INPUT' ? i.type : i.tagName.toLowerCase()))] }; }).slice(0, 10),
     tables: q('table').length,
     images: (() => { const im = q('img'); return { total: im.length, lazy: im.filter((i) => i.loading === 'lazy').length, srcset: im.filter((i) => i.srcset).length, picture: q('picture').length, svg: q('svg').length, missingAlt: im.filter((i) => !i.hasAttribute('alt')).length }; })(),
@@ -482,6 +482,7 @@ function summarise(r) {
   L.push(`- Landmarks h/n/m/f: ${s.landmarks.header}/${s.landmarks.nav}/${s.landmarks.main}/${s.landmarks.footer}; images ${s.images.total} (lazy ${s.images.lazy}), video ${s.videos.length}, canvas ${s.canvases}, forms ${s.forms.length}, tables ${s.tables}`);
   L.push(`- Nav: ${s.navLinks.slice(0, 8).join(' | ') || 'none'}`);
   L.push(`- CTAs: ${s.ctaLabels.slice(0, 6).map((c) => c.label).join(' | ') || 'none'}`);
+  const linked = s.ctaLabels.filter((c) => c.href).slice(0, 6); if (linked.length) L.push(`- CTA targets (inspect a linked demo page directly; the inspector never clicks): ${linked.map((c) => `${c.label} -> ${c.href}`).join(' | ')}`);
   const mo = r.motion; const ms = mo.static;
   L.push('## Motion (observed (sampled))');
   L.push(`- prefers-reduced-motion rules: ${ms.reducedMotionRules.present ? 'present' : 'not found'}${ms.reducedMotionRules.unreadableSheets ? ` (${ms.reducedMotionRules.unreadableSheets} unreadable sheets)` : ''}`);

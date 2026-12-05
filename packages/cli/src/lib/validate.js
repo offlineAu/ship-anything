@@ -131,7 +131,14 @@ export function validateContent(root) {
     try {
       const needs = YAML.parse(fs.readFileSync(path.join(rp.schemasDir, 'needs.yaml'), 'utf8'));
       const routing = YAML.parse(fs.readFileSync(path.join(root, '.ship-anything/routing.yaml'), 'utf8'));
-      for (const t of Object.keys(needs.needs ?? {})) if (!routing.project_types?.[t]) err('reference-intelligence/schemas/needs.yaml', `project type "${t}" is not in routing.yaml`);
+      for (const [t, list] of Object.entries(needs.needs ?? {})) {
+        if (!routing.project_types?.[t]) err('reference-intelligence/schemas/needs.yaml', `project type "${t}" is not in routing.yaml`);
+        for (const n of list ?? []) {
+          const keys = Object.keys(n).sort().join(',');
+          if (keys !== 'need,query,types') err('reference-intelligence/schemas/needs.yaml', `${t}: entry ${JSON.stringify(n.need ?? n)} has keys [${keys}] (expected need, query, types; quote values that contain commas)`);
+          else if (!Array.isArray(n.types) || !n.types.length) err('reference-intelligence/schemas/needs.yaml', `${t}: "${n.need}" needs a non-empty types list`);
+        }
+      }
     } catch (e) { err('reference-intelligence/schemas', `needs.yaml/routing.yaml unreadable: ${e.message}`); }
   }
   // Skill router references must resolve.

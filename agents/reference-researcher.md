@@ -79,8 +79,8 @@ audience, markets), and any user-provided reference URLs.
 
 ## Output contract
 
-- `reports/reference-selection.md` passing `refs lint-brief` (13 sections, 3–7 inspected references).
-- `reference-intelligence/analyses/<id>.md` for each inspected reference (local library or project).
+- `reports/reference-selection.md` passing `refs lint-brief` (13 sections; 3–7 distinct references, each marked `inspected: browser`, `docs` or `no`, at least one in a browser; an `Evidence limits:` line when fewer than 2 were).
+- An analysis per inspected reference at the library's `analyses/<id>.md` (in a project: `.ship-anything/reference-intelligence/analyses/<id>.md`; in the SHIP ANYTHING source: `reference-intelligence/analyses/<id>.md`).
 - New entries added through `refs add`.
 - Agent report per `.ship-anything/templates/agent-report.md`, including the discovery log and limits.
 

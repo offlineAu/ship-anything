@@ -52,7 +52,7 @@ Do not use when:
 5. **Extract patterns** as Observed, Lesson, Do/Don't lines ([pattern-extraction](references/pattern-extraction.md)). Aim for 8-15 strong lines, not 60 weak ones.
 6. **Combine** under the combination rules into one proposed direction; mark patterns selected and rejected, each with reason.
 7. **Complete the selection report** section by section ([selection-report-guide](references/selection-report-guide.md)). Each `- Selected:` line reads
-   `inspected: yes, <analysis path>` or `inspected: no, <why>`.
+   `inspected: browser, <analysis path>`, `inspected: docs, <analysis path>` (docs/README/walkthrough only) or `inspected: no, <why>`; with fewer than 2 browser-inspected references add an `Evidence limits:` line.
 8. **Lint.** `ship-anything refs lint-brief [file]` until it passes (13 sections, no `TO FILL`, 3-7 inspected references).
 9. **Hand off** to the downstream agents (below) and write the originality statement last, once the patterns are final.
 
@@ -111,7 +111,7 @@ values (a computed font size) are facts; a distinctive composition is not ours t
 - Mixing patterns without checking they share density, scale and interaction logic.
 - Lessons that are taste statements ("clean, modern") with no observation.
 - Claiming technologies, accessibility or performance that were not measured.
-- Passing lint with `inspected: yes` lines that point to no analysis file.
+- Passing lint with `inspected: browser|docs` lines that point to no analysis file, or calling docs-only evidence "inspected live".
 - Letting the report override stated requirements.
 
 ## Outputs
@@ -141,7 +141,7 @@ real observations or real products.
 
 Combination: design-director takes Ledgerline's table structure and Quietdesk's navigation logic into one dense, calm application language; the
 POS flow informs ux-agent's order journey; the motion lesson applies only to the public site and uses the app's tokens. Not copied: all four
-products' names, brand, layouts, assets and copy. Selected lines: `inspected: yes, analyses/ledgerline.md` and so on. Tillwise's marketing page
+products' names, brand, layouts, assets and copy. Selected lines: `inspected: browser, analyses/ledgerline.md` and so on. Tillwise's marketing page
 is rejected as a POS reference because it shows no workflow.
 
 ## Done when

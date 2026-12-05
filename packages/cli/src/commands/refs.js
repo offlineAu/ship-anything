@@ -22,6 +22,7 @@ export async function run(args, opts) {
     case 'show': return show(rest[0], paths, opts);
     case 'list': case 'ls': return list(paths, opts);
     case 'add': return add(opts.file ?? rest[0], paths, opts);
+    case 'update': return update(rest[0], opts.file, paths);
     case 'validate': return validate(paths, opts);
     case 'verify': return verify(paths, opts);
     case 'brief': return brief(cwd, contentRoot, paths, opts);
@@ -92,6 +93,26 @@ function list(paths, opts) {
     ui.line(`  ${c.padEnd(24)} ${String(list2.length).padStart(3)}  ${sch.taxonomy.categories[c]?.title ?? ''}`);
     if (opts.category) for (const e of list2) ui.line(`      ${e.id.padEnd(30)} ${e.reference_type.padEnd(20)} ${e.inspection_status}`);
   }
+  return 0;
+}
+
+function update(id, file, paths) {
+  if (!id || !file || !fs.existsSync(file)) { ui.error('ship-anything refs update <id> --file <patch.yaml>  (fields to set, e.g. inspection_status, analysis_location, technologies)'); return 1; }
+  const sch = loadSchemas(paths);
+  const { entries } = loadCatalog(paths);
+  const cur = entries.find((e) => e.id === id);
+  if (!cur) { ui.error(`No reference with id "${id}"`); return 1; }
+  const patch = YAML.parse(fs.readFileSync(file, 'utf8')) ?? {};
+  if (patch.id && patch.id !== id) { ui.error('A patch cannot change the id'); return 1; }
+  const merged = { ...cur, ...patch };
+  const errs = validateEntry(merged, sch, paths);
+  if (errs.length) { for (const e of errs) ui.error(`${id}: ${e}`); return 1; }
+  const target = path.join(paths.localDir, 'updates.yaml');
+  fs.mkdirSync(paths.localDir, { recursive: true });
+  const all = fs.existsSync(target) ? YAML.parse(fs.readFileSync(target, 'utf8')) ?? {} : {};
+  all[id] = { ...(all[id] ?? {}), ...patch };
+  fs.writeFileSync(target, YAML.stringify(all));
+  ui.ok(`Updated ${id} (overlay in ${path.relative(process.cwd(), target) || target}; shared catalog files are not modified)`);
   return 0;
 }
 
@@ -192,8 +213,18 @@ function inspect(cwd, contentRoot, rest, opts) {
   if (!url) { ui.error('ship-anything refs inspect <url> [--out <dir>] [--id <ref-id>]'); return 1; }
   const script = path.join(contentRoot, 'skills/reference-inspection/scripts/inspect-site.mjs');
   if (!fs.existsSync(script)) { ui.error('inspect-site.mjs not found in the installed content. Update ship-anything.'); return 1; }
-  const a = [script, '--url', url];
-  if (opts.out) a.push('--out', opts.out);
+  // Captures of third-party pages must stay in the gitignored cache and never overwrite an earlier capture.
+  const cache = path.join(cwd, '.ship-anything', 'cache');
+  let out;
+  if (opts.out) {
+    out = path.resolve(cwd, opts.out);
+    if (out !== cache && !out.startsWith(cache + path.sep)) { ui.error(`--out must be inside .ship-anything/cache/ (third-party screenshots must never be committed); got ${path.relative(cwd, out)}`); return 1; }
+  } else {
+    let host = 'site'; try { host = new URL(url).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase(); } catch { /* script reports bad URLs */ }
+    const base = path.join(cache, 'references', host, today());
+    out = base; for (let i = 2; fs.existsSync(out); i++) out = `${base}-${i}`;
+  }
+  const a = [script, '--url', url, '--out', out];
   if (opts.id ?? opts.ids) a.push('--id', String(opts.id ?? opts.ids));
   if (opts.json) a.push('--json'); else a.push('--summary');
   const r = spawnSync(process.execPath, a, { cwd, stdio: 'inherit' });
@@ -208,10 +239,12 @@ Reference Intelligence: find, inspect and learn from REAL products before design
   show <id>         one entry and its analysis
   list [--category <slug>]   library overview
   add --file <entry.yaml>    validate and add discovered references to the project's local library
+  update <id> --file <patch.yaml>   set fields on an existing entry (e.g. after inspecting it) via a local overlay
   validate          check the library against the schema and taxonomy
   verify [--ids a,b] re-check that entry URLs still respond (one polite request each); saved as an overlay
   brief --describe "<request>" [--type t1,t2] [--out reports/reference-selection.md] [--force]
                     create the project's reference-selection report skeleton from per-need searches
   lint-brief [file] fail unless the brief is complete (no placeholders, 3-7 inspected references, all sections)
   inspect <url> [--out <dir>] [--id <ref-id>]
-                    open a public page in a real browser and record what can be verified (robots.txt respected)`;
+                    open a public page in a real browser and record what can be verified (robots.txt respected).
+                    Output always goes under .ship-anything/cache/ (gitignored) and never overwrites an earlier capture.`;

@@ -1,8 +1,7 @@
 # Selection report guide
 
 `reports/reference-selection.md` is created by `ship-anything refs brief` and finished by hand. `ship-anything refs lint-brief` checks that all
-13 sections exist, that no `TO FILL` marker remains, that every `- Selected:` line states `inspected: yes` (with a path or URL) or
-`inspected: no`, and that 3 to 7 selected references are `inspected: yes`. Passing lint is necessary, not sufficient; this guide says what good looks like.
+13 sections exist, that no `TO FILL` marker remains, that every `- Selected:` entry states `inspected: browser` (opened live), `inspected: docs` (official docs, README or walkthrough only) or `inspected: no`, and that at least 3 DISTINCT references (counted by name) have browser or docs evidence with an analysis path, at least 1 of them in a browser. With fewer than 2 browser-inspected, an `Evidence limits:` line is required. Passing lint is necessary, not sufficient; this guide says what good looks like.
 
 The brief also holds a discovery log, a scoring table and per-need candidate lists; keep them.
 
@@ -29,11 +28,12 @@ The brief also holds a discovery log, a scoring table and per-need candidate lis
 Format, one per need:
 
 ```
-- Selected: <Name> (<id>), inspected: yes, analyses/<id>.md; teaches <one thing>
+- Selected: <Name> (<id>), inspected: browser, analyses/<id>.md; teaches <one thing>
+- Selected: <Name> (<id>), inspected: docs, analyses/<id>.md; teaches <one thing> (docs-only evidence)
 - Selected: <Name> (<id>), inspected: no, <reason, e.g. human-only source; user to browse>
 ```
 
-- 3 to 7 `inspected: yes` references across the whole report. A reference selected for several needs is counted once in your head; lint counts lines, so
+- 3 to 7 distinct references with evidence across the whole report. A reference selected for several needs counts once. Where only docs or READMEs exist (no public demo), mark them `inspected: docs`, keep at least one browser-inspected reference, and add an `Evidence limits:` line naming what could not be observed.
   do not repeat a reference's line just to reach 3.
 - `inspected: no` is allowed with a reason. It lowers confidence and must not carry a pattern the design depends on.
 - The path must exist: `ship-anything refs show <id>` reports a missing analysis file.

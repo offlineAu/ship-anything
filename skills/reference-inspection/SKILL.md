@@ -119,6 +119,15 @@ Do not use when:
 
 ## Common failures
 
+- Reading a 12000 px full-page capture: it is downscaled until text is unreadable. Read the fold shots and the
+  scroll frames (`--frames`), and use the full page only for overall rhythm.
+- Landing on a docs index or a marketing page when the target is a demo or a component page: the inspector never
+  clicks. Read the "CTA targets" in the summary (or the page's links), then inspect the demo or component URL itself.
+- Fetching a whole documentation page into context to learn one fact: prefer the inspector summary for structure,
+  and a targeted fetch (a specific section or table) for guidance. Whole docs pages cost a lot of context.
+- Overwriting evidence: the CLI never reuses an output folder (`-2`, `-3` suffixes) and refuses any output outside
+  `.ship-anything/cache/`; keep it that way when running the script directly.
+
 - Treating a single sampled scroll pass as the animation spec. Verify manually and note easing.
 - Reporting "built with Tailwind/GSAP/Three.js" from class names or looks.
 - Inspecting a login-gated app by guessing or fabricating screens, or silently mixing inferred screens with observed ones.

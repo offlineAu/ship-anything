@@ -5,44 +5,44 @@
 version: 1
 needs:
   saas-dashboard:
-    - { need: Application shell and navigation, query: saas dashboard sidebar navigation app shell, types: [production-app] }
-    - { need: Data tables, filters and detail views, query: data table filters saved views detail page, types: [production-app, component-reference] }
-    - { need: Overview and analytics, query: analytics overview kpi charts dashboard, types: [production-app] }
-    - { need: Empty states and onboarding, query: empty state onboarding first run setup checklist, types: [production-app, component-reference, workflow-reference] }
-    - { need: Settings, users and permissions, query: settings user management permissions roles, types: [production-app, component-reference] }
-    - { need: Mobile adaptation, query: mobile dashboard, types: [production-app] }
+    - { need: "Application shell and navigation", query: "saas dashboard sidebar navigation app shell", types: [production-app] }
+    - { need: "Data tables, filters and detail views", query: "data table filters saved views detail page", types: [production-app, component-reference] }
+    - { need: "Overview and analytics", query: "analytics overview kpi charts dashboard", types: [production-app] }
+    - { need: "Empty states and onboarding", query: "empty state onboarding first run setup checklist", types: [production-app, component-reference, workflow-reference] }
+    - { need: "Settings, users and permissions", query: "settings user management permissions roles", types: [production-app, component-reference] }
+    - { need: "Mobile adaptation", query: "mobile dashboard", types: [production-app] }
   pos-app:
-    - { need: Order entry screen (catalog, categories, cart visible), query: pos terminal order entry modifiers restaurant, types: [production-app, workflow-reference] }
-    - { need: Modifiers, discounts and checkout flow, query: pos modifiers discounts checkout split bill, types: [workflow-reference, production-app] }
-    - { need: Payment and receipt, query: payment screen receipt tip card reader, types: [workflow-reference, production-app] }
-    - { need: Order queue and kitchen / fulfilment, query: order management kitchen display order queue, types: [production-app, workflow-reference] }
-    - { need: Inventory, reports and staff permissions, query: inventory reports staff permissions pos back office, types: [production-app] }
-    - { need: Tablet and handheld layout, query: mobile pos handheld tablet, types: [production-app, workflow-reference] }
+    - { need: "Order entry screen (catalog, categories, cart visible)", query: "pos terminal order entry modifiers restaurant", types: [production-app, workflow-reference] }
+    - { need: "Modifiers, discounts and checkout flow", query: "pos modifiers discounts checkout split bill", types: [workflow-reference, production-app] }
+    - { need: "Payment and receipt", query: "payment screen receipt tip card reader", types: [workflow-reference, production-app] }
+    - { need: "Order queue and kitchen / fulfilment", query: "order management kitchen display order queue", types: [production-app, workflow-reference] }
+    - { need: "Inventory, reports and staff permissions", query: "inventory reports staff permissions pos back office", types: [production-app] }
+    - { need: "Tablet and handheld layout", query: "mobile pos handheld tablet", types: [production-app, workflow-reference] }
   ecommerce:
-    - { need: Catalog and product detail pages, query: ecommerce product page catalog variants, types: [production-app, marketing-site] }
-    - { need: Cart and checkout, query: checkout cart guest checkout order summary, types: [production-app, component-reference, workflow-reference] }
-    - { need: Brand and editorial tone, query: ecommerce editorial luxury brand storefront, types: [marketing-site, visual-inspiration] }
-    - { need: Mobile shopping, query: mobile ecommerce mobile checkout, types: [production-app] }
+    - { need: "Catalog and product detail pages", query: "ecommerce product page catalog variants", types: [production-app, marketing-site] }
+    - { need: "Cart and checkout", query: "checkout cart guest checkout order summary", types: [production-app, component-reference, workflow-reference] }
+    - { need: "Brand and editorial tone", query: "ecommerce editorial luxury brand storefront", types: [marketing-site, visual-inspiration] }
+    - { need: "Mobile shopping", query: "mobile ecommerce mobile checkout", types: [production-app] }
   marketing-site:
-    - { need: Hero and narrative structure, query: landing page saas marketing hero, types: [marketing-site] }
-    - { need: Pricing and conversion, query: pricing page saas marketing, types: [marketing-site, component-reference] }
-    - { need: Visual direction, query: landing page editorial product website, types: [marketing-site, visual-inspiration] }
+    - { need: "Hero and narrative structure", query: "landing page saas marketing hero", types: [marketing-site] }
+    - { need: "Pricing and conversion", query: "pricing page saas marketing", types: [marketing-site, component-reference] }
+    - { need: "Visual direction", query: "landing page editorial product website", types: [marketing-site, visual-inspiration] }
   creative-site:
-    - { need: Concept and art direction, query: portfolio agency editorial creative, types: [marketing-site, visual-inspiration] }
-    - { need: Motion and scroll behaviour, query: scroll storytelling scroll animation parallax, types: [motion-reference, marketing-site] }
-    - { need: Interaction details, query: micro-interactions cursor navigation animation, types: [motion-reference, component-reference] }
+    - { need: "Concept and art direction", query: "portfolio agency editorial creative", types: [marketing-site, visual-inspiration] }
+    - { need: "Motion and scroll behaviour", query: "scroll storytelling scroll animation parallax", types: [motion-reference, marketing-site] }
+    - { need: "Interaction details", query: "micro-interactions cursor navigation animation", types: [motion-reference, component-reference] }
   3d-product:
-    - { need: 3D product presentation, query: product 3d configurator exploded view, types: [motion-reference, marketing-site] }
-    - { need: Scroll-linked 3D storytelling, query: scroll storytelling interactive 3d image sequence, types: [motion-reference, marketing-site] }
-    - { need: Technical implementation, query: three.js react three fiber scroll, types: [technical-reference, motion-reference] }
+    - { need: "3D product presentation", query: "product 3d configurator exploded view", types: [motion-reference, marketing-site] }
+    - { need: "Scroll-linked 3D storytelling", query: "scroll storytelling interactive 3d image sequence", types: [motion-reference, marketing-site] }
+    - { need: "Technical implementation", query: "three.js react three fiber scroll", types: [technical-reference, motion-reference] }
   web-app:
-    - { need: Core workflow screens, query: web app workflow forms table, types: [production-app, workflow-reference] }
-    - { need: Forms and validation patterns, query: forms wizard validation, types: [component-reference, production-app] }
-    - { need: Navigation and settings, query: navigation sidebar settings, types: [production-app, component-reference] }
+    - { need: "Core workflow screens", query: "web app workflow forms table", types: [production-app, workflow-reference] }
+    - { need: "Forms and validation patterns", query: "forms wizard validation", types: [component-reference, production-app] }
+    - { need: "Navigation and settings", query: "navigation sidebar settings", types: [production-app, component-reference] }
   redesign:
-    - { need: Category leaders for the existing product, query: saas dashboard admin panel, types: [production-app] }
-    - { need: Component-level improvements, query: data table filters forms navigation, types: [component-reference, production-app] }
+    - { need: "Category leaders for the existing product", query: "saas dashboard admin panel", types: [production-app] }
+    - { need: "Component-level improvements", query: "data table filters forms navigation", types: [component-reference, production-app] }
   ai-app:
-    - { need: Chat and assistant interfaces, query: ai chat interface assistant, types: [production-app] }
-    - { need: Sources, citations and uncertainty UI, query: ai assistant citations sources chat, types: [production-app, workflow-reference] }
-    - { need: Settings, history and onboarding, query: settings onboarding activity feed, types: [production-app, component-reference] }
+    - { need: "Chat and assistant interfaces", query: "ai chat interface assistant", types: [production-app] }
+    - { need: "Sources, citations and uncertainty UI", query: "ai assistant citations sources chat", types: [production-app, workflow-reference] }
+    - { need: "Settings, history and onboarding", query: "settings onboarding activity feed", types: [production-app, component-reference] }
