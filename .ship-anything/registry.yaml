@@ -1121,7 +1121,7 @@ skills:
       path: skills/playwright-cli-testing/SKILL.md
       license: MIT
       has_scripts: false
-      has_references: false
+      has_references: true
       compatibility:
         - claude
         - codex

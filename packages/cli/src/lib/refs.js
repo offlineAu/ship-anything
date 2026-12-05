@@ -102,7 +102,32 @@ export function validateCatalog(paths) {
     if (e.id) { if (seenId.has(e.id)) errors.push({ where, msg: `duplicate id (also in ${seenId.get(e.id)})` }); else seenId.set(e.id, e._file); }
     if (e.url && isHttp(e.url)) { const k = normUrl(e.url) + `|${e.category}`; if (seenUrl.has(k)) errors.push({ where, msg: `duplicate url+category (also ${seenUrl.get(k)})` }); else seenUrl.set(k, e.id); }
   }
+  // analyses: each file's Observed claims must point at evidence
+  if (fs.existsSync(paths.analysesDir)) {
+    for (const f of fs.readdirSync(paths.analysesDir).filter((x) => x.endsWith('.md') && !x.startsWith('_'))) {
+      const id = f.replace(/\.md$/, '');
+      for (const m of lintAnalysis(fs.readFileSync(path.join(paths.analysesDir, f), 'utf8'), id)) errors.push({ where: `analyses/${f}`, msg: m });
+    }
+  }
   return { errors, entries, stats: { entries: entries.length, inspected: entries.filter((e) => e.inspection_status === 'inspected').length } };
+}
+
+/**
+ * Lint one analysis file. Every line that makes an "Observed" claim must carry an evidence pointer:
+ * `[evidence: inspection.json palette.text]`, `[evidence: desktop-fold.png]`, `[evidence: docs https://...]`
+ * (docs-derived claims are `docs (paraphrased)`, not browser observations). Claims without a pointer are
+ * inferences and must be labelled "Inferred". This stops "Observed" from meaning "I believe".
+ */
+export function lintAnalysis(text, id) {
+  const problems = [];
+  const fm = /^---\n([\s\S]*?)\n---/.exec(text);
+  const body = fm ? text.slice(fm[0].length) : text;
+  if (fm && id && !new RegExp(`^id:\\s*${id}\\s*$`, 'm').test(fm[1])) problems.push(`front matter id must be "${id}"`);
+  body.split('\n').forEach((line, i) => {
+    const m = /^\s*(?:[-*]\s+)?(?:\*\*)?observed\b/i.exec(line);
+    if (m && !/\[evidence:[^\]]{3,}\]/i.test(line)) problems.push(`line ${i + 1}: "Observed" claim without an [evidence: ...] pointer (use "Inferred" if it isn't backed by saved evidence)`);
+  });
+  return problems;
 }
 
 export function normUrl(u) {

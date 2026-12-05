@@ -136,6 +136,8 @@ Do not use when:
 
 ## Common failures
 
+- Claiming adversarial states (stale refetch, long input, focus after actions, mid-form expiry, API down) without running them: copy the cases in `references/adversarial-e2e.md` into the suite and cite the report.
+
 - Reusing the default session across tasks so cookies from one run leak into another.
 - Treating a recorded click sequence as a test without any `expect`.
 - A healer that "fixes" a failing test by updating the expected value, hiding a regression.

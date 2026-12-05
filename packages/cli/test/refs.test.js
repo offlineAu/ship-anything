@@ -273,3 +273,18 @@ test('the creative profile preloads the motion skills', () => {
   assert.equal(cli(['init', '--agent', 'claude', '--profile', 'creative', '--yes'], dir).code, 0);
   for (const s of ['scroll-storytelling', 'motion-design', 'threejs-production']) assert.ok(fs.existsSync(path.join(dir, '.claude/skills', s, 'SKILL.md')), s);
 });
+
+test('analyses: every "Observed" line needs an evidence pointer, so "observed" cannot mean "I believe"', () => {
+  const dir = libProject(FIXTURE);
+  const a = path.join(dir, '.ship-anything/reference-intelligence/analyses/resto-pos-app.md');
+  const head = '---\nid: resto-pos-app\n---\n\n# Resto\n\n';
+  fs.writeFileSync(a, head + 'Observed (inspector): body font Inter 16px [evidence: inspection.json visual.desktop.body; desktop-fold.png]\n- **Observed:** hairline rules [evidence: docs https://example.com/table]\nInferred: filters persist in the URL.\n');
+  assert.equal(run(dir, 'validate').code, 0, run(dir, 'validate').out);
+  fs.writeFileSync(a, head + 'Observed (inspector): mono face for identifiers\n- Observed: cards on phones\nInferred: ok\n');
+  const bad = run(dir, 'validate');
+  assert.equal(bad.code, 1);
+  assert.match(bad.out, /resto-pos-app\.md: line \d+: "Observed" claim without an \[evidence/);
+  assert.equal((bad.out.match(/claim without/g) ?? []).length, 2);
+  fs.writeFileSync(a, '---\nid: wrong-id\n---\nInferred: x\n');
+  assert.match(run(dir, 'validate').out, /front matter id must be "resto-pos-app"/);
+});

@@ -1,6 +1,10 @@
 ---
 # Copy to reference-intelligence/analyses/<id>.md. Keep descriptions original and concise.
 # Never paste page copy, assets or screenshots. Screenshots stay in .ship-anything/cache (gitignored).
+# EVIDENCE RULE (checked by `refs validate`): every line starting with "Observed" ends with a pointer, e.g.
+#   Observed (inspector): body font Inter 16px [evidence: inspection.json visual.desktop.body; desktop-fold.png]
+#   Observed (docs, paraphrased): sort indicator on the active column only [evidence: docs https://example.com/table]
+# Anything not backed by saved data, a screenshot you looked at, or a doc URL is "Inferred", never "Observed".
 id: <kebab-case id matching the catalog entry>
 product: <product name>
 url: <https://...>
