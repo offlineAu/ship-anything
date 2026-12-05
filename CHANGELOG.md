@@ -5,14 +5,28 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-05
+
 ### Added
-- Reference Intelligence Engine: agents `reference-researcher` and `reference-inspector`; skills
+- Reference Intelligence Engine (benchmarked on three products with independent reviews: `reports/reference-selection-benchmark.md`, `reports/reference-engine-validation.md`): agents `reference-researcher` and `reference-inspector`; skills
   `reference-discovery`, `reference-analysis` and `reference-inspection` (with `inspect-site.mjs`, a polite
   Playwright inspector that respects robots.txt, never evades blocks and records only verifiable facts);
   `ship-anything refs search | show | list | add | validate | verify | brief | lint-brief | inspect`;
   `reference-intelligence/` library (taxonomy, entry schema, 110 metadata-only seed entries verified
   2026-12-05, source policies for 31 sources); gate G10 Reference-driven design; `pos-app` router type;
   research in `reports/reference-intelligence-research.md`.
+
+### Changed
+- `lint-brief` distinguishes `inspected: browser | docs | no` (the ambiguous `yes` is rejected), counts distinct references, requires an
+  `Evidence limits:` line when fewer than 2 were opened in a browser, and checks the analyses it names.
+- Analyses: every "Observed" line needs an `[evidence: …]` pointer (`refs validate` enforces it).
+- `refs brief` adds needs from router features and spreads candidates across needs; `creative` profile preloads the motion skills.
+- Adversarial e2e kit (`skills/playwright-cli-testing/references/adversarial-e2e.md`) and checklist items from three independent reviews:
+  stale refetch, long input, focus after actions, animated-mode axe, no-JS GET leaks, enumeration, per-target lockouts, money edge cases.
+
+### Fixed
+- `refs inspect` output is confined to `.ship-anything/cache/` and never overwrites an earlier capture; `needs.yaml` comma truncation;
+  the generated brief no longer fails its own lint.
 
 ## [0.1.3] - 2026-12-04
 

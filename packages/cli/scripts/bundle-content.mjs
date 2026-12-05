@@ -15,6 +15,7 @@ fs.rmSync(out, { recursive: true, force: true });
 for (const item of items) {
   const src = path.join(repo, item);
   if (!fs.existsSync(src)) throw new Error(`missing ${item}`);
-  fs.cpSync(src, path.join(out, item), { recursive: true });
+  // maintainer scratch (verification overlays, local additions) and reports never ship in the package
+  fs.cpSync(src, path.join(out, item), { recursive: true, filter: (p) => !/[\\/]reference-intelligence[\\/](local|reports)([\\/]|$)/.test(p) });
 }
 console.log(`bundled ${items.length} content roots into ${path.relative(repo, out)}`);

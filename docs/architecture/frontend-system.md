@@ -39,6 +39,13 @@ request ─► orchestrator ─► ship-anything route ──► agents + skills
 The visual gate (orchestrator) means backend and portal scope doesn't expand past its foundation until
 the key screens have been rendered and reviewed. Backend contracts come from architecture-agent as usual.
 
+## Reference intelligence
+
+Before design, `reference-researcher` and `reference-inspector` study real products (`refs brief`, live discovery,
+`refs inspect`) and write `reports/reference-selection.md`; `design-director` receives it before `DESIGN.md`, `ux-agent` uses the
+observed workflows, and `frontend-qa-reviewer` compares the built product with the intended patterns. Gate G10 enforces it.
+See [reference-intelligence/README.md](../../reference-intelligence/README.md).
+
 ## Skill router
 
 `ship-anything route` (rules in `.ship-anything/routing.yaml`) picks the agents and skills a task needs:

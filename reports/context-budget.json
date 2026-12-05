@@ -1,55 +1,61 @@
 {
   "method": "static instruction volume; tokens estimated as bytes/4",
   "counts": {
-    "agents": 24,
-    "skills": 69,
-    "workflows": 15
+    "agents": 27,
+    "skills": 75,
+    "workflows": 16
   },
   "baseline": {
-    "bytes": 776486,
-    "est_tokens": 194122
+    "bytes": 875181,
+    "est_tokens": 218795
   },
   "startup": {
-    "bytes": 36342,
-    "est_tokens": 9086,
+    "bytes": 40709,
+    "est_tokens": 10177,
     "pct_of_baseline": 4.7
   },
   "startup_by_profile": {
     "full": {
-      "skills": 69,
-      "agents": 24,
-      "bytes": 44135,
-      "est_tokens": 11034
+      "skills": 75,
+      "agents": 27,
+      "bytes": 49619,
+      "est_tokens": 12405
     },
     "web": {
-      "skills": 47,
-      "agents": 20,
-      "bytes": 32891,
-      "est_tokens": 8223
+      "skills": 50,
+      "agents": 22,
+      "bytes": 36002,
+      "est_tokens": 9001
     },
     "mobile": {
-      "skills": 43,
-      "agents": 19,
-      "bytes": 30730,
-      "est_tokens": 7683
+      "skills": 46,
+      "agents": 21,
+      "bytes": 33841,
+      "est_tokens": 8460
     },
     "desktop": {
-      "skills": 43,
-      "agents": 19,
-      "bytes": 30683,
-      "est_tokens": 7671
+      "skills": 44,
+      "agents": 20,
+      "bytes": 32365,
+      "est_tokens": 8091
     },
     "creative": {
-      "skills": 49,
-      "agents": 22,
-      "bytes": 34174,
-      "est_tokens": 8544
+      "skills": 53,
+      "agents": 24,
+      "bytes": 37731,
+      "est_tokens": 9433
     },
     "reverse": {
-      "skills": 44,
-      "agents": 18,
-      "bytes": 30870,
-      "est_tokens": 7718
+      "skills": 45,
+      "agents": 19,
+      "bytes": 32552,
+      "est_tokens": 8138
+    },
+    "ai": {
+      "skills": 48,
+      "agents": 22,
+      "bytes": 35766,
+      "est_tokens": 8942
     }
   },
   "per_task": {
@@ -60,8 +66,8 @@
       "frontend-development",
       "responsive-design"
     ],
-    "bytes": 81886,
-    "est_tokens": 20472,
-    "pct_of_baseline": 10.5
+    "bytes": 86793,
+    "est_tokens": 21698,
+    "pct_of_baseline": 9.9
   }
 }

@@ -109,6 +109,20 @@ see its plan in `.ship-anything/state/plan.yaml`.
 6. **Hand off.** You get a summary of what was built, how it was checked, what it assumed, and what's
    still missing.
 
+## It studies real products before designing
+
+Agents often produce generic UIs because they've only read *descriptions* of dashboards and POS systems. For any UI,
+SHIP ANYTHING makes the agent look at real ones first (the **Reference Intelligence Engine**):
+
+1. `npx ship-anything refs brief --describe "<your idea>"` lists what the project needs to learn (navigation, tables, order entry, motion…).
+2. The agent searches the built-in library of 110 real products and runs live discovery on the web.
+3. It opens the best 3–7 in a real browser (`refs inspect`: polite, respects `robots.txt`, never logs in or bypasses blocks) and writes down what it actually saw, labelled *observed* (with evidence) or *inferred*.
+4. The design cites the references and says what was taken and what was rejected. It is an original design, never a copy.
+
+In our benchmark, an independent reviewer who didn't know how two dashboards were made preferred the reference-built one
+(21/28 vs 14/28), but independent testing still found real bugs in all three products built this way, so it doesn't replace review
+([benchmark](reports/reference-selection-benchmark.md), [validation](reports/reference-engine-validation.md)).
+
 ## What to ask for
 
 | Size | Example request | What happens |
@@ -260,27 +274,28 @@ See [workflows/README.md](workflows/README.md).
 
 ## Token efficiency
 
-Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-04 (24 agents, 75 skills, 15 workflows).
+Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-05 (27 agents, 75 skills, 16 workflows).
 This is a static measure of instruction volume, with tokens **estimated** as bytes/4:
 
 | Scenario | Est. tokens | % of load-everything baseline |
 |---|---|---|
-| Baseline: every agent + skill + workflow in context | 194,122 | 100% |
-| Startup: instruction block + skill names/descriptions | 9,086 | 4.7% |
-| Typical task: frontend-agent + web-app workflow + required skills | 20,472 | 10.5% |
-| Typical task: backend-agent + fullstack-platform | 21,599 | 11.1% |
-| Typical task: video-agent + video-production | 18,045 | 9.3% |
+| Baseline: every agent + skill + workflow in context | 218,795 | 100% |
+| Startup: instruction block + skill names/descriptions | 10,177 | 4.7% |
+| Typical task: frontend-agent + web-app workflow + required skills | 21,698 | 9.9% |
+| Typical task: backend-agent + fullstack-platform | 22,835 | 10.4% |
+| Typical task: video-agent + video-production | 19,190 | 8.8% |
 
 Startup by install profile (`init --profile`), counting skill **and** agent metadata the host preloads:
 
 | Profile | Native skills | Native agents | Est. startup tokens |
 |---|---|---|---|
-| full (default) | 69 | 24 | 11,034 |
-| web | 47 | 20 | 8,223 (−25%) |
-| mobile | 43 | 19 | 7,683 (−30%) |
-| desktop | 43 | 19 | 7,671 (−30%) |
-| creative | 49 | 22 | 8,544 (−23%) |
-| reverse | 44 | 18 | 7,718 (−30%) |
+| full (default) | 75 | 27 | 12,405 |
+| web | 50 | 22 | 9,001 (−27%) |
+| mobile | 46 | 21 | 8,460 (−32%) |
+| desktop | 44 | 20 | 8,091 (−35%) |
+| creative | 53 | 24 | 9,433 (−24%) |
+| reverse | 45 | 19 | 8,138 (−34%) |
+| ai | 48 | 22 | 8,942 (−28%) |
 
 Raw output: `reports/context-budget.json`.
 
