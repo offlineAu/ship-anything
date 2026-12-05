@@ -44,7 +44,9 @@ test('focus never drops to <body> after actions', async ({ page }) => {
     const tag = await page.evaluate(() => document.activeElement?.tagName);
     expect(tag).not.toBe('BODY');
   }
-  // dialogs: focus moves in on open and returns to the trigger on close; a submit with errors moves focus to the summary
+  // dialogs: focus moves in on open and returns to the trigger on close; a submit with errors moves focus to the summary.
+  // A submit button that disables itself while busy loses focus (use aria-busy and keep it focusable); a removed
+  // "Skip intro" button or a page-transition curtain must hand focus to the next sensible element.
 });
 
 // 4. Session expiry in the middle of a form keeps the draft and says why.

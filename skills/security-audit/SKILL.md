@@ -113,6 +113,8 @@ Severity rubric:
 
 ## Common failures
 
+- Answering "already registered" differently from "new" (status code, body or timing) on signup, waitlist, login or lookup endpoints: it enumerates your users. A benchmark build's code comment promised identical responses while the status codes differed.
+
 - Testing a guarded page only with the credential the app issued. Always try a forged, guessed or
   never-issued value too: an unsigned cookie holding a raw order number exposed customer PII in a
   SHIP ANYTHING benchmark, even though the app's own security review had passed.

@@ -37,3 +37,12 @@ output. Record the browser, viewport and throttling for every result.
 
 List each check with pass/fail, evidence path, environment, and for failures the scene
 table row affected and a proposed fix contract.
+
+## Added after an independent review of a motion-heavy build
+- **Run axe in the default (animated) mode, not only under reduced motion.** Text revealed by scroll often sits at
+  very low opacity until its beat; a visitor who pauses mid-reveal sees it, and `color-contrast` fails (e.g. words at
+  0.15 opacity measured 1.5:1). Test at several scroll positions, after the intro. Fix by keeping unrevealed text
+  above a legible opacity, or reveal with transform and a mask instead of near-zero opacity.
+- **Focus after every transition:** skipping an intro, submitting a form whose button disables itself while busy, and
+  page-transition curtains all dropped focus to `<body>` in a real build. Move focus to a sensible element explicitly.
+

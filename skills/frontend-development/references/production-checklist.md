@@ -124,4 +124,8 @@ For every data view and every mutation:
 - [ ] **Capability links and cookies:** anything that grants access without a login (confirmation pages,
       magic links, order lookups) uses unguessable random tokens or signed values, never a raw id; lookup
       endpoints are rate-limited. Test with a forged or never-issued value.
+- [ ] **Forms without JavaScript:** a form that needs JS says so or is hidden; it never falls back to a GET that puts
+      an email or other personal data in the URL, history and logs (`method="post"` with an `action`, or no form).
+- [ ] **No enumeration:** signup, waitlist, login, reset and lookup responses are identical (status, body, timing
+      class) for existing and new records; a 201-versus-200 difference tells anyone who is already registered.
 
