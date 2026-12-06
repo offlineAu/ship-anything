@@ -107,6 +107,7 @@ gates:
       - { id: pages-and-journeys, check: "All required pages and user journeys implemented", status: PENDING, evidence: [] }
       - { id: controls-and-forms, check: "All controls and forms work", status: PENDING, evidence: [] }
       - { id: real-api-integration, check: "Real API and backend integration verified", status: PENDING, evidence: [] }
+      - { id: platform-native-first, check: "Native web platform features are used where Baseline allows (Modern Web Guidance guides retrieved before coding and recorded in decisions.md), with fallbacks per the browser-support policy; added dependencies or polyfills have a stated reason", status: PENDING, evidence: [] }
       - { id: layouts-inspected, check: "Desktop and mobile layouts inspected", status: PENDING, evidence: [] }
       - { id: ui-states, check: "Loading, empty, error and success states verified, including adversarial cases (out-of-range URLs, session expiry mid-form, slow refetch, API down)", status: PENDING, evidence: [] }
       - { id: accessibility-reviewed, check: "Accessibility reviewed (WCAG 2.2 AA target)", status: PENDING, evidence: [] }

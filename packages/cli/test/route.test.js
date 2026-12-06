@@ -125,3 +125,13 @@ test('Python manifests are detected (requirements.txt and pyproject.toml)', () =
   assert.ok(Object.keys(r2.stack.detected).includes('litellm'));
   assert.ok(Object.keys(r2.stack.detected).includes('python'));
 });
+
+test('modern-web-platform is assigned to the frontend agent for UI work (not deferred), and not for backend-only requests', () => {
+  for (const describe of ['SaaS dashboard with data tables, filters and a settings dialog', 'An online store with product pages, cart and checkout', 'Marketing landing page for a new product']) {
+    const { res } = route(['--describe', describe]);
+    const fe = res.assignments.find((a) => a.agent === 'frontend-agent');
+    assert.ok(fe.skills.includes('modern-web-platform'), `${describe}: ${fe.skills} / later ${fe.deferred}`);
+  }
+  const be = route(['--type', 'ai-app', '--describe', 'REST API with SQL storage and background jobs']).res;
+  assert.ok(!be.assignments.find((a) => a.agent === 'backend-agent').skills.includes('modern-web-platform'));
+});

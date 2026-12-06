@@ -5,6 +5,14 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `modern-web-platform` skill: uses the Chrome team's Modern Web Guidance (GoogleChrome/modern-web-guidance, 214 guides, Baseline-aware
+  fallbacks) before UI code is written, pinned to 1.0.3 with telemetry always off (`DISABLE_TELEMETRY=1`, because the agent-written search
+  queries are otherwise sent to Google), offline-capable, and never through its install wizard or `@latest`. Reviewed from the published
+  tarball and exercised with the network denied; registered as `modern-web-guidance` (ADOPT, `needs-review`, not vendored). Routed to
+  `frontend-agent` for UI project types; production-checklist item and G8 check `platform-native-first`; DESIGN.md gains a browser-support
+  policy line. The validator fails if the version in the skill and the registry pin ever differ.
+
 ## [0.1.4] - 2026-12-05
 
 ### Added

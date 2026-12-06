@@ -58,6 +58,7 @@ When the research notes and the registry differ, **the registry is final**. Ever
 | storytold/craft-anything | MIT OR Apache-2.0 (GitHub reports Apache-2.0) | craft-anything | OPTIONAL |
 | microsoft/playwright-cli | Apache-2.0 | playwright-cli | OPTIONAL |
 | ChromeDevTools/chrome-devtools-mcp | Apache-2.0 | chrome-devtools-mcp | OPTIONAL |
+| GoogleChrome/modern-web-guidance | Apache-2.0 code; CC-BY-4.0 guides | modern-web-guidance | ADOPT (as a pinned tool, via our own skill `modern-web-platform`; not vendored) |
 | upstash/context7 | MIT (client only; backend private) | context7 | OPTIONAL |
 | obra/superpowers | MIT | superpowers | REFERENCE |
 | github/spec-kit | MIT | spec-kit | REFERENCE |
@@ -668,3 +669,31 @@ When the research notes and the registry differ, **the registry is final**. Ever
 - **Maintenance:** very active (release 1.14.0 on 2026-11-24, commit 597b029).
 - **Classification: OPTIONAL** for the performance and QA agents, with usage statistics and CrUX off.
 - **Unverified:** the telemetry payload; skill text was not read in full.
+
+### GoogleChrome/modern-web-guidance (added 2026-12-06)
+
+- **Exists:** yes. Official GoogleChrome organisation repo (about 29k stars, created 2026-03-23, last push 2026-12-02), stewarded with
+  the Microsoft Edge, Mozilla Firefox and MDN teams; source and evals in `GoogleChrome/modern-web-guidance-src` (about 12.7k stars).
+  Release v1.0.3 published 2026-11-30, commit 9eb7c28. Stars are as reported by the GitHub API; treated as a popularity figure only.
+- **What it is:** a skill (`modern-web-guidance`) plus an npm CLI of the same name with `search`, `retrieve`, `list`, `legacy-scan` and an
+  interactive `install` wizard. 214 bundled guides (277 web features) covering UX/animation, CSS layout, performance, forms and UI,
+  accessibility and built-in AI, each with Baseline-aware fallbacks. A second skill, `chrome-extensions`, is in the same repo (not evaluated).
+- **License:** code Apache-2.0; guide content CC-BY-4.0 (the repo's own statement). Redistribution is permitted with attribution, but we
+  don't redistribute: 2.4 MB of fast-changing guides plus a 5 MB scanner would multiply our package size and go stale.
+- **Verified by us (published tarball via `npm pack`, nothing installed):** no dependencies and no lifecycle scripts; 285 files, 16.9 MB
+  unpacked; the CLI works fully offline (run with the network denied by an OS sandbox): `search`, `retrieve` (4.3 KB guide) and
+  `legacy-scan` (1 real finding, a missing `color-scheme`, on one of our benchmark products) all worked.
+- **Security and privacy:**
+  - Telemetry is on by default and includes the agent-written **search queries** and retrieved guide ids (README: raw prompts are not
+    collected). `DISABLE_TELEMETRY=1` stops the logger before it starts its background process (read in the CLI source).
+  - Upstream's SKILL.md tells agents to run `npx -y modern-web-guidance@latest …`: unpinned code execution. We pin 1.0.3.
+  - The `install` wizard spawns `npx skills …` and edits agent configuration: not used.
+  - Not audited: the minified `search.mjs` and the 5.1 MB `legacy-scan.mjs` bundle.
+- **Overlap:** complements `frontend-development`, `responsive-design`, `accessibility-engineering`, `motion-design` and
+  `performance-optimization` with current platform facts; replaces ad-hoc "recommend a library" habits for features the browser does natively.
+- **Maintenance:** very active (v0.0.204 → v1.0.3 on npm; commit 2026-11-30; Node >= 22).
+- **Classification: ADOPT**, as a tool used through our own skill `modern-web-platform` (pinned, telemetry off, offline-capable, results
+  recorded in `decisions.md`). The registry entry stays `enabled: false` because enabling installs upstream's SKILL.md unmodified.
+- **Unverified:** guide quality beyond the samples read (`light-dismiss-a-dialog` and ten search results), the eval dashboard's claims, and
+  anything in the unaudited bundles.
+

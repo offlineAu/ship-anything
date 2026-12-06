@@ -137,4 +137,8 @@ For every data view and every mutation:
 - [ ] **Money boundary cases:** 100% discounts and zero totals can still be closed and reported (a comped check that
       can only be voided loses the comp record); refunds reduce the totals, the payment-method split and top items
       in reports; customer-facing receipts never print internal reasons.
+- [ ] **Native platform first:** for dialogs, popovers, tooltips, tables, forms and validation, dark mode, view transitions, scroll
+      effects and images, the matching Modern Web Guidance guides were retrieved before coding (`modern-web-platform`), the native
+      feature is used where Baseline allows, non-Baseline features keep a fallback per the browser-support policy, and any
+      dependency or polyfill added instead has a stated reason. Guide ids are recorded in `decisions.md`.
 

@@ -7,7 +7,7 @@ description: >-
   Not for 3D scenes (threejs-agent) or rendered video (video-agent).
 role: Motion Designer / Engineer
 required_skills: [motion-design, interaction-design]
-optional_skills: [visual-effects, accessibility-engineering, scroll-storytelling, reference-analysis]
+optional_skills: [visual-effects, accessibility-engineering, scroll-storytelling, reference-analysis, modern-web-platform]
 capabilities: [read, write, shell, browser]
 ---
 

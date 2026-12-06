@@ -84,3 +84,18 @@ test('skills remove disables an internal skill and update does not reinstall it'
   assert.equal(exists(dir, '.agents/skills/blender-production'), false);
   assert.equal(cli(['validate'], dir).code, 0);
 });
+
+test('validator catches a modern-web-guidance version that differs from the registry pin (the pin is what stops unreviewed code from running)', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const dir = tmpProject();
+  for (const d of ['agents', 'skills', 'workflows', '.ship-anything', 'reference-intelligence']) fs.cpSync(path.join(REPO, d), path.join(dir, d), { recursive: true, filter: (p) => !p.includes('node_modules') && !/\.ship-anything[\\/](cache|state|backups|logs)/.test(p) });
+  fs.mkdirSync(path.join(dir, 'docs/architecture'), { recursive: true });
+  const ok = cli(['validate', '--cwd', dir], dir);
+  assert.equal(ok.code, 0, ok.out);
+  const skill = path.join(dir, 'skills/modern-web-platform/SKILL.md');
+  fs.writeFileSync(skill, fs.readFileSync(skill, 'utf8').replace('modern-web-guidance@1.0.3 search', 'modern-web-guidance@1.0.9 search'));
+  const bad = cli(['validate', '--cwd', dir], dir);
+  assert.equal(bad.code, 1, bad.out);
+  assert.match(bad.out, /differ from the registry pin 1\.0\.3/);
+});

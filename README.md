@@ -28,7 +28,7 @@ it, your agent works like a product team:
 
 - a **lead** (the *orchestrator*) that plans the work and keeps everyone honest;
 - **27 specialists** for frontend, backend, database, design, 3D, video, security, QA, release and more;
-- **75 skills**: step-by-step playbooks the specialists load only when they need them;
+- **76 skills**: step-by-step playbooks the specialists load only when they need them;
 - **16 workflows**: ready-made routes for a website, web app, mobile app, 3D product, video and other kinds of work;
 - **safety rules**: it asks you before anything risky, such as pushing code, deploying, publishing or spending money.
 
@@ -274,28 +274,28 @@ See [workflows/README.md](workflows/README.md).
 
 ## Token efficiency
 
-Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-05 (27 agents, 75 skills, 16 workflows).
+Measured with `node scripts/benchmark/context-budget.mjs` on 2026-12-06 (27 agents, 76 skills, 16 workflows).
 This is a static measure of instruction volume, with tokens **estimated** as bytes/4:
 
 | Scenario | Est. tokens | % of load-everything baseline |
 |---|---|---|
-| Baseline: every agent + skill + workflow in context | 218,795 | 100% |
-| Startup: instruction block + skill names/descriptions | 10,177 | 4.7% |
-| Typical task: frontend-agent + web-app workflow + required skills | 21,698 | 9.9% |
-| Typical task: backend-agent + fullstack-platform | 22,835 | 10.4% |
-| Typical task: video-agent + video-production | 19,190 | 8.8% |
+| Baseline: every agent + skill + workflow in context | 221,387 | 100% |
+| Startup: instruction block + skill names/descriptions | 10,318 | 4.7% |
+| Typical task: frontend-agent + web-app workflow + required skills | 21,906 | 9.9% |
+| Typical task: backend-agent + fullstack-platform | 22,976 | 10.4% |
+| Typical task: video-agent + video-production | 19,330 | 8.7% |
 
 Startup by install profile (`init --profile`), counting skill **and** agent metadata the host preloads:
 
 | Profile | Native skills | Native agents | Est. startup tokens |
 |---|---|---|---|
-| full (default) | 75 | 27 | 12,405 |
-| web | 50 | 22 | 9,001 (−27%) |
-| mobile | 46 | 21 | 8,460 (−32%) |
-| desktop | 44 | 20 | 8,091 (−35%) |
-| creative | 53 | 24 | 9,433 (−24%) |
-| reverse | 45 | 19 | 8,138 (−34%) |
-| ai | 48 | 22 | 8,942 (−28%) |
+| full (default) | 76 | 27 | 12,546 |
+| web | 51 | 22 | 9,141 (−27%) |
+| mobile | 47 | 21 | 8,601 (−31%) |
+| desktop | 45 | 20 | 8,232 (−34%) |
+| creative | 54 | 24 | 9,574 (−24%) |
+| reverse | 46 | 19 | 8,279 (−34%) |
+| ai | 49 | 22 | 9,082 (−28%) |
 
 Raw output: `reports/context-budget.json`.
 

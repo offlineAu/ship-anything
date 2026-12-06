@@ -13,6 +13,7 @@
 - **Main job of the interface:** one sentence.
 - **The one feeling:** the single impression the interface must leave (e.g. "calm control").
 - **Personality (3 words):**
+- **Browser support policy:** default Baseline widely available; write overrides here (e.g. "Safari 17.4+", "no polyfills", "allow Newly available features if feature-detected"). `modern-web-platform` reads this line.
 - **Project type (from `ship-anything route`):**
 - **References (2–4):** product or site, and what specifically to borrow.
 - **Anti-references (2+):** what this must not look like, and why.

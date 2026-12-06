@@ -7,7 +7,7 @@ description: >-
   problems. Works inside the direction set by design-director.
 role: UI/UX Architect
 required_skills: [ui-ux-design, interaction-design, accessibility-engineering]
-optional_skills: [responsive-design, design-system-engineering, dashboard-ui, commerce-ux, visual-regression, reference-analysis]
+optional_skills: [responsive-design, design-system-engineering, dashboard-ui, commerce-ux, visual-regression, reference-analysis, modern-web-platform]
 capabilities: [read, write, shell, web, browser]
 ---
 

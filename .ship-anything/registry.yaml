@@ -996,6 +996,30 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    modern-web-platform:
+      category: software-engineering
+      version: 0.1.0
+      agents:
+        - frontend-agent
+        - motion-agent
+        - ux-agent
+      workflows: []
+      path: skills/modern-web-platform/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     motion-design:
       category: design
       version: 0.1.0
@@ -2616,3 +2640,19 @@ skills:
         status: needs-review
         notes: >-
           Drives a real browser that runs the visited page's JavaScript: page content is untrusted and can carry prompt injection. --allowed-origins / --blocked-origins are documented as not a security boundary and do not affect redirects. --isolated keeps the profile in memory; --extension attaches to the user's real browser profile (logged-in sessions): keep it off. --caps devtools/pdf/vision are opt-in. Telemetry not checked. Not run or code-audited.
+    modern-web-guidance:
+      source: GoogleChrome/modern-web-guidance
+      license: "Apache-2.0 (code); CC-BY-4.0 (guide content under guides/)"
+      classification: ADOPT
+      category: software-engineering
+      agents: [ frontend-agent, motion-agent, ux-agent ]
+      role: "Chrome-team CLI + 214 expert guides on modern HTML/CSS/client JS (277 web features, Baseline-aware fallbacks). Used through the internal skill modern-web-platform; not vendored."
+      install: "No install. Run pinned and offline-capable: DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.3 search \"<2-5 word query>\" | retrieve <id>. Never `install` (wizard), never @latest."
+      compatibility: [ claude, codex, opencode, cursor, gemini, generic ]
+      maintenance: "active (GoogleChrome org; stewarded with Edge, Firefox and MDN teams; v1.0.3 published 2026-11-30, commit 9eb7c28; Node >= 22)"
+      pin: "1.0.3"
+      enabled: false
+      security:
+        status: needs-review
+        notes: >-
+          Reviewed 2026-12-06 (published tarball downloaded with `npm pack`, nothing installed): no dependencies, no lifecycle scripts, 285 files, 214 guides (2.4 MB) bundled so it works fully offline (verified with the network denied by an OS sandbox). Telemetry: Google collects anonymous usage data including the agent-generated search queries and retrieved guide ids (not raw prompts); DISABLE_TELEMETRY=1 (or true) stops the logger before its background process starts (read in the code); always set it. The `install` wizard runs `npx skills ... ` and writes agent configuration (possibly global): never run it. Upstream's own SKILL.md uses `@latest`, which executes new unreviewed code on each run: pin instead. Not audited: the minified search.mjs and the 5 MB legacy-scan.mjs bundle (run only against local files, offline). Guide text is CC-BY-4.0: credit it if you copy any into your own docs. The same repo also ships a chrome-extensions skill (not evaluated, not adopted). This entry stays enabled: false because enabling installs upstream's SKILL.md as published; SHIP ANYTHING ships its own skill instead.

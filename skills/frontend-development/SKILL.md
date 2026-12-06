@@ -54,6 +54,8 @@ Do not use when:
    scripts (e.g. `npm ci && npm run typecheck && npm run lint && npm test && npm run build`).
    Record failures that existed before you touched anything.
 3. **Choose the stack (new projects only)** with the table under `## Decision rules`. In an
+
+- Before writing platform-level HTML, CSS or client JS (dialogs, popovers, forms, scroll and motion effects, layout, loading), check `modern-web-platform`: use the native feature the guide recommends instead of adding a dependency or polyfill.
    existing project, keep the framework. A switch needs an ADR
    (`.ship-anything/templates/architecture-decision.md`, logged in
    `.ship-anything/state/decisions.md`).

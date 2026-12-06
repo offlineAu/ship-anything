@@ -193,6 +193,21 @@ export function validateContent(root) {
       if (e.enabled && e.security?.status !== 'approved' && e.security?.status !== 'approved-instructions-only') err(w, 'enabled external skill must have security.status approved');
       if (e.enabled && !e.pin) err(w, 'enabled external skill must be pinned (pin: <sha|tag>)');
     }
+    // Tools our own skills execute from npm must run at the reviewed, pinned version everywhere they're mentioned.
+    const mwg = registry.skills?.external?.['modern-web-guidance'];
+    if (mwg && skillIds.has('modern-web-platform')) {
+      if (!mwg.pin) err('.ship-anything/registry.yaml#external.modern-web-guidance', 'must be pinned: the modern-web-platform skill executes it');
+      else {
+        for (const f of ['SKILL.md', 'references/usage-and-safety.md']) {
+          const file = path.join(root, 'skills/modern-web-platform', f);
+          if (!fs.existsSync(file)) continue;
+          const text = fs.readFileSync(file, 'utf8');
+          if (!text.includes(`modern-web-guidance@${mwg.pin}`)) err(`skills/modern-web-platform/${f}`, `does not mention modern-web-guidance@${mwg.pin} (registry pin)`);
+          const stray = [...text.matchAll(/modern-web-guidance@([0-9A-Za-z.\-]+)/g)].map((m) => m[1]).filter((x) => x !== mwg.pin && x !== 'latest');
+          if (stray.length) err(`skills/modern-web-platform/${f}`, `mentions version(s) ${[...new Set(stray)].join(', ')} that differ from the registry pin ${mwg.pin}`);
+        }
+      }
+    }
   }
   try { YAML.parse(fs.readFileSync(path.join(root, '.ship-anything', 'config.yaml'), 'utf8')); } catch (e) { err('.ship-anything/config.yaml', `invalid: ${e.message.split('\n')[0]}`); }
 
