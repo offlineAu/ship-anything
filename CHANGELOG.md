@@ -5,6 +5,8 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-06
+
 ### Added
 - `modern-web-platform` skill: uses the Chrome team's Modern Web Guidance (GoogleChrome/modern-web-guidance, 214 guides, Baseline-aware
   fallbacks) before UI code is written, pinned to 1.0.3 with telemetry always off (`DISABLE_TELEMETRY=1`, because the agent-written search
@@ -12,6 +14,12 @@ versioning: [Semantic Versioning](https://semver.org/).
   tarball and exercised with the network denied; registered as `modern-web-guidance` (ADOPT, `needs-review`, not vendored). Routed to
   `frontend-agent` for UI project types; production-checklist item and G8 check `platform-native-first`; DESIGN.md gains a browser-support
   policy line. The validator fails if the version in the skill and the registry pin ever differ.
+- `doctor` capability checks with a fix for each gap: Node 22 for the web-guidance tool, `DISABLE_TELEMETRY`, Playwright and Chromium for
+  `refs inspect`, `npx`, and (in a project) the reference library and the `modern-web-platform` skill. Missing capabilities are advice, never failures.
+- `docs/guides/permissions.md`: exactly which safe command prefixes to allow per agent (verified Claude Code example), what never to allow, and the
+  one-time setup. SHIP ANYTHING still never edits permission settings itself.
+- `npm run smoke` (`scripts/release/smoke.mjs`): packs the real tarball and exercises every adapter and profile, `doctor`, `route`, the reference
+  commands, `gates`, the live inspector against a local page (robots refusal included) and the pinned Modern Web Guidance command. Part of the release guide.
 
 ## [0.1.4] - 2026-12-05
 

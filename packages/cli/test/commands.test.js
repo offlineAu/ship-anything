@@ -99,3 +99,28 @@ test('validator catches a modern-web-guidance version that differs from the regi
   assert.equal(bad.code, 1, bad.out);
   assert.match(bad.out, /differ from the registry pin 1\.0\.3/);
 });
+
+test('doctor reports capability readiness with a fix for each gap, and never fails on optional ones', () => {
+  const dir = tmpProject();
+  const missing = JSON.parse(cli(['doctor', '--json'], dir, { PATH: process.env.PATH, PLAYWRIGHT_MODULE_PATH: '/nonexistent/playwright', DISABLE_TELEMETRY: '' }).out);
+  const row = (rows, name) => rows.find((r) => r.group === 'capabilities' && r.name.startsWith(name));
+  assert.equal(row(missing, 'Playwright').status, 'warn');
+  assert.match(row(missing, 'Playwright').detail, /missing path/);
+  assert.equal(row(missing, 'DISABLE_TELEMETRY').status, 'warn');
+  assert.match(row(missing, 'DISABLE_TELEMETRY').detail, /export it in your shell profile/);
+  assert.equal(row(missing, 'modern-web-guidance').status, Number(process.versions.node.split('.')[0]) >= 22 ? 'ok' : 'warn');
+  const r = cli(['doctor'], dir, { PATH: process.env.PATH, PLAYWRIGHT_MODULE_PATH: '/nonexistent/playwright' });
+  assert.equal(r.code, 0, 'missing capabilities are advice, not failures');
+  assert.match(r.out, /! Playwright/);
+  const ready = JSON.parse(cli(['doctor', '--json'], dir, { PATH: process.env.PATH, PLAYWRIGHT_MODULE_PATH: process.execPath, DISABLE_TELEMETRY: '1' }).out);
+  assert.equal(row(ready, 'Playwright').status, 'ok');
+  assert.equal(row(ready, 'DISABLE_TELEMETRY').status, 'ok');
+});
+
+test('doctor checks that an initialised project has the reference library and the modern-web-platform skill', () => {
+  const dir = tmpProject();
+  assert.equal(cli(['init', '--agent', 'claude', '--yes'], dir).code, 0);
+  const rows = JSON.parse(cli(['doctor', '--json'], dir, { PATH: process.env.PATH }).out).filter((r) => r.group === 'capabilities');
+  assert.equal(rows.find((r) => r.name === 'reference library').status, 'ok');
+  assert.equal(rows.find((r) => r.name === 'modern-web-platform skill').status, 'ok');
+});

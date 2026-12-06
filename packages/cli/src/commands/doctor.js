@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { createRequire } from 'node:module';
 import YAML from 'yaml';
 import { ADAPTERS } from '../lib/adapters.js';
 import { version, which } from '../lib/detect.js';
@@ -16,6 +17,30 @@ const OPTIONAL_TOOLS = [
   ['gh', 'GitHub research, CI inspection'],
   ['rtk', 'optional terminal-output compression (user-installed)'],
 ];
+
+/** Where a Playwright package can be loaded from, in the order the inspector script tries. */
+function findPlaywright(target) {
+  const env = process.env.PLAYWRIGHT_MODULE_PATH;
+  if (env) return fs.existsSync(env) ? { where: `PLAYWRIGHT_MODULE_PATH=${env}` } : { bad: env };
+  const req = createRequire(path.join(target, 'noop.js'));
+  for (const name of ['playwright', '@playwright/test', 'playwright-core']) {
+    try { return { where: `${name} (${path.dirname(req.resolve(`${name}/package.json`)).replace(os.homedir(), '~')})` }; } catch { /* try the next */ }
+  }
+  return null;
+}
+
+/** A Chromium build in Playwright's browser cache (the inspector and e2e tests drive it). */
+function findChromium() {
+  const env = process.env.PLAYWRIGHT_BROWSERS_PATH;
+  const dirs = env && env !== '0' ? [env]
+    : os.platform() === 'darwin' ? [path.join(os.homedir(), 'Library/Caches/ms-playwright')]
+      : os.platform() === 'win32' ? [path.join(process.env.LOCALAPPDATA ?? '', 'ms-playwright')]
+        : [path.join(os.homedir(), '.cache/ms-playwright')];
+  for (const d of dirs) {
+    try { const hit = fs.readdirSync(d).find((n) => /^chromium(_headless_shell)?-\d+/.test(n)); if (hit) return hit; } catch { /* missing cache */ }
+  }
+  return null;
+}
 
 export async function run(args, opts) {
   const target = path.resolve(opts.cwd ?? process.cwd());
@@ -51,6 +76,23 @@ export async function run(args, opts) {
     }
   }
 
+  // Capabilities added by recent releases: what each needs, and how to fix it. Missing ones are advice, never failures.
+  const cap = (name, ok, good, fix) => add('capabilities', name, ok ? 'ok' : 'warn', ok ? good : fix);
+  cap('modern-web-guidance (Node ≥ 22)', major >= 22, `Node ${process.versions.node}: \`npx -y modern-web-guidance@<pin>\` can run`, `Node ${process.versions.node} is too old for the tool; the skill falls back to MDN/web.dev via library-docs-lookup (upgrade to Node 22+ to use it)`);
+  const tel = String(process.env.DISABLE_TELEMETRY ?? '').toLowerCase();
+  cap('DISABLE_TELEMETRY', tel === '1' || tel === 'true', 'set: upstream tool telemetry is off in this shell', 'not set here. The skill prefixes every command with it, but export it in your shell profile too (the tool sends agent-written search queries to Google otherwise)');
+  const pw = findPlaywright(target);
+  cap('Playwright (refs inspect, e2e)', !!pw && !pw.bad, pw?.where ?? '', pw?.bad ? `PLAYWRIGHT_MODULE_PATH points at a missing path: ${pw.bad}` : 'not found from here: run `npm i -D playwright` (or @playwright/test) in the project, or set PLAYWRIGHT_MODULE_PATH to an existing install');
+  const chromium = findChromium();
+  cap('Chromium for Playwright', !!chromium, `${chromium} in the Playwright cache`, 'no Chromium build found: run `npx playwright install chromium`');
+  cap('npx / npm', !!which('npx'), `${version('npm') ?? 'npm'} on PATH`, 'npx not found: needed by the pinned tools (modern-web-guidance) and `ship-anything` itself');
+  if (installed.length) {
+    const lib = path.join(target, '.ship-anything/reference-intelligence/schemas/taxonomy.yaml');
+    cap('reference library', fs.existsSync(lib), 'installed (run `ship-anything refs validate`)', 'not installed in this project: run `ship-anything update` to add it');
+    const hasMwp = ['.claude/skills', '.agents/skills', '.ship-anything/skills'].some((d) => fs.existsSync(path.join(target, d, 'modern-web-platform', 'SKILL.md')));
+    cap('modern-web-platform skill', hasMwp, 'installed', 'not installed in this project: run `ship-anything update` (it needs a CLI version ≥ 0.1.5)');
+  }
+
   for (const [bin, why] of OPTIONAL_TOOLS) {
     const p = which(bin);
     add('optional', bin, p ? 'ok' : 'info', p ? why : `not found — needed only for ${why}`);
@@ -62,7 +104,7 @@ export async function run(args, opts) {
     let group = '';
     for (const r of rows) {
       if (r.group !== group) { group = r.group; ui.line(`\n${group}`); }
-      const mark = { ok: '✔', fail: '✖', info: '·' }[r.status];
+      const mark = { ok: '✔', fail: '✖', info: '·', warn: '!' }[r.status];
       ui.line(`  ${mark} ${r.name.padEnd(28)} ${r.detail}`);
     }
   }
@@ -76,5 +118,7 @@ export async function run(args, opts) {
 export const help = `ship-anything doctor [--json] [--cwd <dir>]
 
 Checks Node.js, git, installed coding agents, this project's SHIP ANYTHING installation
-(skill directories, config/registry validity) and optional creative/infra tools.
-Never installs anything.`;
+(skill directories, config/registry validity), the capabilities recent releases rely on
+(Node 22 for modern-web-guidance, telemetry opt-out, Playwright and Chromium for refs inspect,
+the reference library) and optional creative/infra tools. Missing capabilities print a fix as
+advice (!); only Node and git are required. Never installs anything.`;

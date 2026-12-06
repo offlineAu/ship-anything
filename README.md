@@ -163,6 +163,10 @@ or screenshot that exists. It says DELIVERED, BLOCKED (only outside blockers lef
 independent has reviewed it yet) or NOT DELIVERED. In our benchmark, an independent review overturned one of
 two self-declared deliveries ([report](reports/frontend-benchmark.md)).
 
+**What do I need to allow for everything to work?** Run `npx ship-anything doctor`: it lists anything missing (Node 22 for the
+web-guidance tool, Playwright and Chromium for live inspection, the telemetry opt-out) with a fix for each. Safe command prefixes to allow
+in your agent are in [docs/guides/permissions.md](docs/guides/permissions.md); SHIP ANYTHING never edits your permission settings itself.
+
 **Will it deploy or push code on its own?** No. Pushing, deploying, publishing, paying and deleting data
 always wait for your explicit OK. Everyday local work doesn't: it installs project packages and dev tools
 from official sources (for example `brew install php`, logged in `decisions.md`) and commits locally after

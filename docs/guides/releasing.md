@@ -18,7 +18,10 @@ Only a maintainer publishes. Agents never publish, tag or push without the maint
    ```bash
    cd packages/cli && npm pack --dry-run
    ```
-4. Smoke-test the real tarball in an empty directory:
+4. Run the release smoke test. It packs the real tarball, installs it fresh and exercises every adapter and profile, `doctor`, `route`,
+   the reference commands, `gates`, the live inspector against a local page, and the pinned Modern Web Guidance command
+   (`PLAYWRIGHT_MODULE_PATH=<existing playwright install> npm run smoke`; `--offline` skips network steps). Every line must pass.
+   Then, optionally, by hand in an empty directory:
    ```bash
    npm pack --pack-destination /tmp/sa && mkdir /tmp/sa-try && cd /tmp/sa-try && git init -q
    npx --yes /tmp/sa/ship-anything-<version>.tgz init --agent all --yes
