@@ -689,6 +689,31 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    exact-recreation-briefs:
+      category: design
+      version: 0.1.0
+      agents:
+        - design-director
+        - frontend-agent
+        - motion-agent
+        - frontend-qa-reviewer
+      workflows: []
+      path: skills/exact-recreation-briefs/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: true
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     existing-project-audit:
       category: product-intelligence
       version: 0.1.0

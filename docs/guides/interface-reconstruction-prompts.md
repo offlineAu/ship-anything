@@ -1,9 +1,14 @@
 # Interface reconstruction prompt guide
 
 Use this guide to turn an accessible reference into a detailed, build-ready implementation
-prompt. The Blendy smoothie-slider brief is the model for specificity: it describes assets,
-fonts, tokens, measured geometry, layers, motion, controls, responsive behavior, reduced
-motion, and observable acceptance checks.
+prompt. The three exemplar briefs in `skills/exact-recreation-briefs/references/exemplars/`
+(Blendy slider, Berrywell split-word slider, Haldoren scroll state machine) are the model for
+specificity: they describe assets, fonts, tokens, measured geometry, layers, motion, controls,
+responsive behavior, reduced motion, and observable acceptance checks. Their known flaws and
+the repo's default policies are in `skills/exact-recreation-briefs/references/exemplar-review.md`.
+For hero, slider, scroll-driven and other motion-heavy screens, agents use the
+`exact-recreation-briefs` skill and its `references/brief-template.md` instead of the frames
+below, which cover dashboards, customer apps and e-commerce.
 
 This guide creates prompts from evidence. It does not claim an unseen interface has been
 decoded. If no reference URL, screenshots, recording, or authorized test account is supplied,

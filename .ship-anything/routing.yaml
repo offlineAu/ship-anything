@@ -65,6 +65,10 @@ features:
     keywords: [scroll, scrollytelling, storytelling, parallax, pinned, scroll-driven, scrolltrigger, image sequence]
     agents: [motion-agent]
     skills: [scroll-storytelling, motion-design]
+  exact-recreation:
+    keywords: [recreate, recreation, pixel-perfect, pixel perfect, replicate, match the reference, build brief, recreation brief, hero slider, product slider, split headline]
+    agents: [design-director, frontend-agent]
+    skills: [exact-recreation-briefs]
   3d:
     keywords: [3d, three.js, threejs, webgl, glb, gltf, r3f, exploded]
     agents: [threejs-agent]

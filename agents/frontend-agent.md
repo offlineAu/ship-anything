@@ -6,7 +6,7 @@ description: >-
   browser-rendered surface, UI bug, or client-side behaviour change in a web app.
 role: Frontend Engineer
 required_skills: [frontend-development, responsive-design, accessibility-engineering]
-optional_skills: [frontend-polish, interaction-design, fullstack-development, browser-automation, playwright-cli-testing, chrome-devtools-debugging, library-docs-lookup, systematic-debugging, react-patterns, dashboard-ui, commerce-ux, scroll-storytelling, modern-web-platform]
+optional_skills: [frontend-polish, interaction-design, fullstack-development, browser-automation, playwright-cli-testing, chrome-devtools-debugging, library-docs-lookup, systematic-debugging, react-patterns, dashboard-ui, commerce-ux, scroll-storytelling, modern-web-platform, exact-recreation-briefs]
 capabilities: [read, write, shell, browser]
 ---
 
@@ -35,6 +35,10 @@ and works by keyboard, screen reader and touch at every supported width.
 1. Read the contract, design direction, tokens, API contract and existing components
    before writing. Reuse existing components and patterns; do not add a second UI kit,
    state library or styling approach without an ADR from architecture-agent.
+   If the contract lists a build brief (`docs/design/briefs/*.md`) or a pixel-exact prompt,
+   apply `exact-recreation-briefs` before coding: check units, z-order, curves, breakpoints and
+   assets for contradictions, list unknowns and assumptions in the report, ask the orchestrator
+   about contradictions instead of guessing, and run the brief's numeric probes after building.
 2. Use the project's framework idioms (e.g. Next.js App Router, Remix loaders, SvelteKit
    load, Vite SPA). Check the installed version in the lockfile before using an API.
 3. Build against the API contract; if the backend is not ready, use typed mocks that
@@ -68,7 +72,8 @@ and works by keyboard, screen reader and touch at every supported width.
 
 `frontend-polish` (detail pass after MVP works), `interaction-design` (complex flows),
 `fullstack-development` (framework server functions when the contract assigns them),
-`browser-automation` (self-checking rendered output).
+`browser-automation` (self-checking rendered output), `exact-recreation-briefs` (validating
+and building from a pixel-exact brief).
 
 ## Required tools
 

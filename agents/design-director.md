@@ -8,7 +8,7 @@ description: >-
   looks generic or inconsistent across pages.
 role: Frontend Design Director
 required_skills: [frontend-design-direction, ui-ux-design, design-system-engineering]
-optional_skills: [design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui, reference-discovery, reference-analysis]
+optional_skills: [design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui, reference-discovery, reference-analysis, exact-recreation-briefs]
 capabilities: [read, write, web, browser]
 ---
 
@@ -48,6 +48,12 @@ precisely enough that any implementer produces the same result, and never a defa
 5. Specify the responsive intent per breakpoint (what changes, not just what shrinks) and
    the motion personality (where motion helps: feedback, hierarchy, story; where it doesn't).
 6. Hand the approved DESIGN.md to ux-agent, frontend-agent, motion-agent and threejs-agent.
+   For a hero, slider, scroll-driven or other motion-heavy screen, or any request to recreate
+   or match a reference exactly, also write a build brief with `exact-recreation-briefs`: open
+   the closest exemplar under `skills/exact-recreation-briefs/references/exemplars/`, fill
+   `references/brief-template.md`, lint it with `references/exemplar-review.md`, save it to
+   `docs/design/briefs/<name>.md` and list it, plus the exemplar path, in the implementers'
+   task-contract `inputs`.
 7. After build: review frontend-qa-reviewer's screenshots against DESIGN.md and approve,
    or return findings.
 
@@ -66,7 +72,8 @@ precisely enough that any implementer produces the same result, and never a defa
 ## Optional skills
 
 `design-critique` (scoring a rendered UI), `creative-direction` (brand-heavy sites),
-`motion-design`, `commerce-ux` and `dashboard-ui` (domain conventions to respect or break deliberately).
+`motion-design`, `commerce-ux` and `dashboard-ui` (domain conventions to respect or break deliberately),
+`exact-recreation-briefs` (precise build briefs for motion-heavy or exact-match screens).
 
 ## Required tools
 
@@ -93,7 +100,8 @@ brand assets, and the routed project type from `ship-anything route`.
 3. SYSTEM    tokens: color (light/dark), type scale, spacing, grid, radii, elevation, icons.
 4. RULES     components, states, breakpoints, motion principles, accessibility targets.
 5. CHECK     generic-output check; contrast checks; consistency across page types.
-6. APPROVE   record approval; hand DESIGN.md to ux/frontend/motion/3D agents.
+6. APPROVE   record approval; hand DESIGN.md to ux/frontend/motion/3D agents; for motion-heavy
+             or exact-match screens also hand the lint-checked build brief (exact-recreation-briefs).
 7. REVIEW    after build: compare rendered screenshots with DESIGN.md; approve or return findings.
 ```
 

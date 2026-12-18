@@ -7,7 +7,7 @@ description: >-
   Not for 3D scenes (threejs-agent) or rendered video (video-agent).
 role: Motion Designer / Engineer
 required_skills: [motion-design, interaction-design]
-optional_skills: [visual-effects, accessibility-engineering, scroll-storytelling, reference-analysis, modern-web-platform]
+optional_skills: [visual-effects, accessibility-engineering, scroll-storytelling, reference-analysis, modern-web-platform, exact-recreation-briefs]
 capabilities: [read, write, shell, browser]
 ---
 
@@ -68,7 +68,9 @@ and never delays a user from completing a task.
 ## Optional skills
 
 `visual-effects` (particles, shaders on 2D canvas when explicitly requested),
-`accessibility-engineering` (vestibular safety, focus during transitions).
+`accessibility-engineering` (vestibular safety, focus during transitions), `exact-recreation-briefs`
+(implementing measured curves, load timelines and state machines from a pixel-exact brief; follow
+its reduced-motion and autoplay defaults).
 
 ## Required tools
 

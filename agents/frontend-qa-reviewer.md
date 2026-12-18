@@ -8,7 +8,7 @@ description: >-
   and before the frontend release gate (G8) can pass.
 role: Frontend QA and Visual Reviewer
 required_skills: [playwright-cli-testing, design-critique, accessibility-engineering]
-optional_skills: [chrome-devtools-debugging, visual-regression, performance-optimization, browser-automation, reference-analysis]
+optional_skills: [chrome-devtools-debugging, visual-regression, performance-optimization, browser-automation, reference-analysis, exact-recreation-briefs]
 capabilities: [read, write, shell, browser]
 ---
 
@@ -79,7 +79,9 @@ release gate needs.
 ## Optional skills
 
 `chrome-devtools-debugging` (performance traces, network), `visual-regression` (baselines),
-`performance-optimization` (diagnosing slow pages), `browser-automation` (Playwright test suites).
+`performance-optimization` (diagnosing slow pages), `browser-automation` (Playwright test suites),
+`exact-recreation-briefs` (turning a pixel-exact brief's acceptance probes into measured checks,
+including both sides of every media-query boundary).
 
 ## Required tools
 

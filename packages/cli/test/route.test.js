@@ -154,3 +154,17 @@ test('modern-web-platform is assigned to the frontend agent for UI work (not def
   const be = route(['--type', 'ai-app', '--describe', 'REST API with SQL storage and background jobs']).res;
   assert.ok(!be.assignments.find((a) => a.agent === 'backend-agent').skills.includes('modern-web-platform'));
 });
+
+test('a pixel-exact recreation request routes the brief skill to the design director and the frontend agent', () => {
+  const { res } = route(['--describe', 'recreate this hero slider pixel-perfect: a landing page with a product slider']);
+  assert.ok(res.features.some((f) => f.id === 'exact-recreation'), 'exact-recreation feature is matched');
+  assert.ok(res.skills.some((s) => s.id === 'exact-recreation-briefs'));
+  assert.deepEqual(res.unknown, []);
+  const owner = res.assignments.find((a) => a.skills.includes('exact-recreation-briefs'))?.agent;
+  assert.ok(['design-director', 'frontend-agent'].includes(owner), `owner was ${owner}`);
+});
+
+test('an ordinary dashboard request does not activate the brief skill', () => {
+  const { res } = route(['--describe', 'admin dashboard with a team queue table and approvals']);
+  assert.ok(!res.skills.some((s) => s.id === 'exact-recreation-briefs'));
+});

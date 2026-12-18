@@ -5,6 +5,13 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `exact-recreation-briefs` skill: a brief template with a slider / split-word / state-machine type switch, three maintainer-supplied
+  exemplar briefs reproduced verbatim as references, and a review of their defects and the repo's default policies (autoplay, reduced
+  motion, units, third-party hosts). Wired into `design-director` (writes the brief and lists it, with the exemplar path, in the
+  implementers' contracts), `frontend-agent` (validates a brief before building), `motion-agent` and `frontend-qa-reviewer`, and
+  routed by an `exact-recreation` feature trigger.
+
 ## [0.1.5] - 2026-12-06
 
 ### Added
