@@ -102,6 +102,9 @@ Do not use when:
   It has no dependencies of its own and finds Playwright via `PLAYWRIGHT_MODULE_PATH`, then `playwright`,
   `@playwright/test`, `playwright-core`. Real runs and limits: `references/inspector-verification.md`.
 - `references/application-inspection-checklist.md`: screens and questions per product type.
+- `docs/guides/interface-reconstruction-prompts.md`: turn observed, authorized UI evidence
+  into dashboard, user-facing-app, or ecommerce implementation prompts. For third-party
+  products, extract transferable patterns and keep the resulting design original.
 - `playwright-cli-testing` for manual, interactive browsing of a legitimate surface; `chrome-devtools-debugging`
   for deeper performance or layout inspection of a page you may inspect.
 - `scroll-storytelling` and `motion-design` turn motion observations into specs; `frontend-design-direction`

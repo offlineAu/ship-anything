@@ -70,6 +70,9 @@ Rules:
 
 Frontmatter — MUST: `name`, `description`, `level` (list of L1–L4), `required_agents`,
 `optional_agents`, `required_skills` (all MUST resolve), `composes` (other workflows, MAY be empty).
+Optional `optional_skills` lists conditional skills the workflow selects only when their
+activation condition is met; all names MUST resolve. Do not put mutually exclusive tools in
+`required_skills` just to make them discoverable.
 
 Body — MUST contain `##` headings:
 `Purpose`, `When to use`, `Inputs`, `Agents`, `Skills and tools`, `Task graph`,

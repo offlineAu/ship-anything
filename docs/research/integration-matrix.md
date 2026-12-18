@@ -93,7 +93,7 @@ From `compatibility` in [`registry.yaml`](../../.ship-anything/registry.yaml) an
 | claude-mem | OPTIONAL | ✔ | ✔ | ✔ | – | ✔ | hooks plus a local worker |
 | headroom | OPTIONAL | ✔ | ✔ | – | – | – | `headroom wrap`. Cursor needs manual setup |
 | context-mode | REFERENCE | – | – | – | – | – | not installed (ELv2) |
-| rea | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | MCP server |
+| rea | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | pinned CLI/MCP (`rea-agents@7.0.0`); reverse-engineering workflow selects one-off CLI by default; disabled pending external review |
 | rust-anything | REFERENCE | ✔ | ✔ | ✔ | ✔ | ✔ | upstream claim; we do not install it |
 | reverse-engineer-anything | REFERENCE | – | – | – | – | – | structural model only |
 | remotion-skills | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | Remotion License |
@@ -105,7 +105,7 @@ From `compatibility` in [`registry.yaml`](../../.ship-anything/registry.yaml) an
 | vercel-skills-cli | ADOPT | ✔ | ✔ | ✔ | ✔ | ✔ | installer, not a skill |
 | frontend-stack-jaimejunr | REFERENCE | (✔) | – | – | – | – | Claude-only; not to be installed |
 | claude-code-ui-ux-skill-nicohodt | REJECT | – | – | – | – | – | – |
-| craft-anything | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | MCP server/CLI (analysis only). As a rebuild *builder* it drives Claude Code first; Codex unverified upstream; others via ACP |
+| craft-anything | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | pinned stable CLI/MCP (`v0.6.1`); reverse-engineering workflow uses analysis only; disabled pending external review |
 | playwright-cli | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | CLI + skill (`.claude/skills` or `.agents/skills`); Node 20+ |
 | chrome-devtools-mcp | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | MCP server or CLI; usage statistics on by default |
 | context7 | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | CLI skill or remote MCP; hosted service |

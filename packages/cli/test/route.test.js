@@ -31,6 +31,25 @@ test('an ecommerce request routes to commerce UX, not dashboard patterns', () =>
   assert.ok(!ids(res.skills).includes('dashboard-ui'));
 });
 
+test('reverse-engineering routes the core skill, and explicit upstream selection assigns only its matching guide', () => {
+  const base = route(['--describe', 'Reverse engineer an undocumented binary format']).res;
+  assert.deepEqual(ids(base.types), ['reverse-engineering']);
+  assert.ok(ids(base.skills).includes('reverse-engineering'));
+  assert.ok(!ids(base.skills).includes('rea-analysis'));
+  assert.ok(!ids(base.skills).includes('craft-anything-analysis'));
+
+  const rea = route(['--describe', 'Reverse engineer this app with rea-agents']).res;
+  assert.ok(ids(rea.skills).includes('rea-analysis'));
+  assert.ok(rea.assignments.find((a) => a.agent === 'research-agent').skills.includes('rea-analysis'));
+  assert.ok(!ids(rea.skills).includes('craft-anything-analysis'));
+
+  const craft = route(['--describe', 'Reverse engineer my binary with craft-anything-cli']).res;
+  assert.ok(ids(craft.skills).includes('reverse-engineering'));
+  assert.ok(ids(craft.skills).includes('craft-anything-analysis'));
+  assert.ok(craft.assignments.find((a) => a.agent === 'research-agent').skills.includes('craft-anything-analysis'));
+  assert.ok(!ids(craft.skills).includes('rea-analysis'));
+});
+
 test('stack-specific skills activate only when the stack is detected', () => {
   const react = tmpProject(); pkg(react, '.', { react: '19.0.0', 'react-dom': '19.0.0' });
   const r1 = route(['--type', 'marketing-site'], react).res;

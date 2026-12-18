@@ -166,6 +166,7 @@ export function validateContent(root) {
     if (!Array.isArray(d.level) || !d.level.every((l) => /^L[1-4]$/.test(l))) err(where, 'level must be a list of L1..L4');
     for (const k of ['required_agents', 'optional_agents']) for (const ag of d[k] ?? []) if (!agentIds.has(ag)) err(where, `${k} references unknown agent "${ag}"`);
     for (const sk of d.required_skills ?? []) if (!skillIds.has(sk)) err(where, `required_skills references unknown skill "${sk}"`);
+    for (const sk of d.optional_skills ?? []) if (!skillIds.has(sk)) err(where, `optional_skills references unknown skill "${sk}"`);
     for (const c of d.composes ?? []) if (!workflowIds.has(c)) err(where, `composes unknown workflow "${c}"`);
     if (!Array.isArray(d.required_agents) || !d.required_agents.length) err(where, 'required_agents must be a non-empty list');
     const { missing, ordered } = orderedSubset(WORKFLOW_HEADINGS, h2Headings(w.body));

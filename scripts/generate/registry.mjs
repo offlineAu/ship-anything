@@ -23,7 +23,7 @@ for (const s of listSkills(root)) {
     category: m.category ?? null,
     version: m.version ?? null,
     agents: m.agents ?? [],
-    workflows: workflows.filter((w) => (w.data.required_skills ?? []).includes(s.id)).map((w) => w.id),
+    workflows: workflows.filter((w) => [...(w.data.required_skills ?? []), ...(w.data.optional_skills ?? [])].includes(s.id)).map((w) => w.id),
     path: `skills/${s.id}/SKILL.md`,
     license: s.data.license ?? 'MIT',
     has_scripts: files.some((f) => f.startsWith('scripts')),

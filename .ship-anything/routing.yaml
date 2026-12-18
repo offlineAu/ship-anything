@@ -53,6 +53,11 @@ project_types:
     agents: [design-director, reference-researcher, ux-agent, frontend-agent, frontend-qa-reviewer]
     skills: [reference-discovery, existing-project-audit, design-critique, modern-web-platform, design-system-engineering, accessibility-engineering, performance-optimization, visual-regression]
     optional: [frontend-polish, frontend-design-direction]
+  reverse-engineering:
+    keywords: [reverse engineer, reverse-engineering, decompile, binary analysis, firmware analysis, inspect an apk, undocumented protocol, undocumented file format]
+    agents: [research-agent, qa-agent]
+    skills: [reverse-engineering, codebase-intelligence]
+    optional: [rea-analysis, craft-anything-analysis, repository-mapping, security-audit]
 
 # Feature triggers: added on top of the project type when the request mentions them.
 features:
@@ -86,6 +91,14 @@ features:
   data-viz:
     keywords: [chart, charts, graph, kpi, metrics, visualization]
     skills: [dashboard-ui]
+  rea-analysis:
+    keywords: [rea-agents, rea mcp, use rea]
+    agents: [research-agent]
+    skills: [rea-analysis]
+  craft-anything-analysis:
+    keywords: [craft-anything, craft anything, craft-anything-cli]
+    agents: [research-agent]
+    skills: [craft-anything-analysis]
 
 # Stacks: detected from the project's manifests. Skills listed here activate ONLY when detected.
 stacks:

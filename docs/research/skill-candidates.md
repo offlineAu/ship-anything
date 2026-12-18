@@ -621,6 +621,29 @@ When the research notes and the registry differ, **the registry is final**. Ever
 - **Unverified:** the Rust source, the full tool list's effects, whether any network calls exist beyond those
   documented, the `setup` behaviour for clients other than Codex, and the star count.
 
+### Reverse-engineering workflow integration review (2026-12-07)
+
+This review updates the actionable install and usage details above; older inventory facts remain dated as collected.
+
+- **REA stable pin:** the official releases page lists signed `rea-agents` v7.0.0 at commit `fc6867c` (released
+  2026-11-30). The official [installation guide](https://github.com/morluto/rea/blob/v7.0.0/docs/getting-started/installation.md)
+  documents one-off CLI inspection without MCP registration, and setup that previews agent configuration changes
+  and asks for approval. It also notes package download approval is separate from configuration approval. Workflow
+  choice: use a pinned one-off CLI for a focused inspection; use MCP only when retained/paged evidence is useful,
+  after the exact project-scoped config has been reviewed. SHIP ANYTHING does not run setup or install engines.
+- **Craft Anything stable pin:** the official [release page](https://github.com/storytold/craft-anything/releases)
+  still identifies v0.6.1 as the stable base while showing later nightly builds; pin v0.6.1 and do not use nightlies
+  in the workflow. Its [Clean room/Deep documentation](https://github.com/storytold/craft-anything) describes
+  Clean room as a tool restriction, not an OS sandbox. Workflow choice: use Clean room only for an allowed
+  outside-visible tool; restrict Deep inspection to explicitly authorized internal analysis in an isolated
+  environment. Do not invoke its separate rebuild loop in this analysis workflow.
+- **Selection and fallback:** REA is the focused one-off reader path; Craft Anything is the optional multi-step,
+  evidence-recorded path for targets it supports. Pick zero or one after authorization; default to internal tools;
+  an unavailable, unapproved, or unsuitable engine does not block the workflow.
+- **Security posture:** both registry entries remain `enabled: false` and `needs-review`. These workflow changes
+  document safe optional use; they are not a full source-code audit or approval to auto-install/configure either
+  package.
+
 ## Browser QA and debugging
 
 ### microsoft/playwright-cli

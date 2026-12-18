@@ -2,11 +2,11 @@
 
 Canonical names. The validator checks every reference against `agents/` and `skills/`.
 
-## Skills by category (76)
+## Skills by category (77)
 
 | Category | Skills |
 |---|---|
-| product-intelligence | product-discovery, product-research, reverse-engineering, requirements-analysis, architecture-planning, competitive-product-analysis, existing-project-audit, rust-modernization, craft-anything-analysis, spec-driven-development |
+| product-intelligence | product-discovery, product-research, reverse-engineering, rea-analysis, requirements-analysis, architecture-planning, competitive-product-analysis, existing-project-audit, rust-modernization, craft-anything-analysis, spec-driven-development |
 | software-engineering | frontend-development, backend-development, fullstack-development, database-engineering, api-development, integration-engineering, authentication-and-authorization, mobile-development, desktop-development, cross-platform-development, library-docs-lookup, react-patterns, llm-grounding, llm-integration, modern-web-platform |
 | design | ui-ux-design, design-system-engineering, accessibility-engineering, frontend-polish, interaction-design, responsive-design, motion-design, visual-regression, commerce-ux, dashboard-ui, frontend-design-direction, scroll-storytelling, reference-analysis, reference-discovery, reference-inspection |
 | creative-production | threejs-production, blender-production, 3d-product-production, remotion-production, video-editing, sound-design, visual-effects, asset-pipeline, creative-direction |
@@ -23,7 +23,7 @@ Canonical names. The validator checks every reference against `agents/` and `ski
 |---|---|---|
 | orchestrator | parallel-agent-coordination, context-management, requirements-analysis, code-review | token-optimization, persistent-project-memory, codebase-intelligence, repository-mapping, existing-project-audit, production-readiness, terminal-output-optimization, spec-driven-development |
 | product-director | product-discovery, requirements-analysis | competitive-product-analysis, product-research, spec-driven-development, reference-discovery |
-| research-agent | product-research, competitive-product-analysis | reverse-engineering, codebase-intelligence, craft-anything-analysis |
+| research-agent | product-research, competitive-product-analysis | reverse-engineering, codebase-intelligence, rea-analysis, craft-anything-analysis |
 | architecture-agent | architecture-planning, api-development | database-engineering, cross-platform-development, rust-modernization, existing-project-audit, spec-driven-development |
 | ux-agent | ui-ux-design, interaction-design, accessibility-engineering | responsive-design, design-system-engineering, dashboard-ui, commerce-ux, visual-regression, reference-analysis, modern-web-platform |
 | frontend-agent | frontend-development, responsive-design, accessibility-engineering | frontend-polish, interaction-design, fullstack-development, browser-automation, playwright-cli-testing, chrome-devtools-debugging, library-docs-lookup, systematic-debugging, react-patterns, dashboard-ui, commerce-ux, scroll-storytelling, modern-web-platform |
@@ -38,7 +38,7 @@ Canonical names. The validator checks every reference against `agents/` and `ski
 | video-agent | remotion-production, video-editing | sound-design, visual-effects, creative-direction, asset-pipeline |
 | infrastructure-agent | infrastructure-engineering, ci-cd, environment-management | deployment |
 | monitoring-agent | observability | production-readiness, performance-optimization |
-| security-agent | security-audit, authentication-and-authorization | code-review, reverse-engineering, craft-anything-analysis, llm-grounding |
+| security-agent | security-audit, authentication-and-authorization | code-review, reverse-engineering, rea-analysis, craft-anything-analysis, llm-grounding |
 | performance-agent | performance-optimization | rust-modernization, browser-automation, chrome-devtools-debugging, systematic-debugging |
 | qa-agent | testing-and-qa, browser-automation, regression-prevention | api-testing, visual-regression, accessibility-engineering, playwright-cli-testing, chrome-devtools-debugging, systematic-debugging, craft-anything-analysis, llm-evals |
 | release-agent | release-management, deployment, production-readiness | ci-cd |

@@ -433,7 +433,8 @@ skills:
         - research-agent
         - security-agent
         - qa-agent
-      workflows: []
+      workflows:
+        - reverse-engineer
       path: skills/craft-anything-analysis/SKILL.md
       license: MIT
       has_scripts: false
@@ -1230,6 +1231,30 @@ skills:
         notes: internal, reviewed in-repo
       maintenance: active
       enabled: true
+    rea-analysis:
+      category: product-intelligence
+      version: 0.1.0
+      agents:
+        - research-agent
+        - security-agent
+      workflows:
+        - reverse-engineer
+      path: skills/rea-analysis/SKILL.md
+      license: MIT
+      has_scripts: false
+      has_references: false
+      compatibility:
+        - claude
+        - codex
+        - opencode
+        - cursor
+        - gemini
+        - generic
+      security:
+        status: approved
+        notes: internal, reviewed in-repo
+      maintenance: active
+      enabled: true
     react-patterns:
       category: software-engineering
       version: 0.1.0
@@ -2006,19 +2031,32 @@ skills:
       pin: null
       enabled: false
       security: { status: needs-review, notes: "Sits in provider API traffic (sees credentials); modifies prompts; telemetry on by default (HEADROOM_TELEMETRY=off). Heavy Python stack." }
+    ccusage:
+      source: ryoppippi/ccusage
+      license: MIT
+      classification: OPTIONAL
+      category: efficiency
+      agents: [ orchestrator ]
+      role: read-only report of host-reported token usage from local agent logs (Claude Code, Codex, Gemini CLI); cross-check for the A/B token harness
+      install: "npx ccusage@<pinned-version> claude daily --json   (pin an exact version; never @latest)"
+      compatibility: [ claude, codex, gemini ]
+      maintenance: active
+      pin: null
+      enabled: false
+      security: { status: needs-review, notes: "Reads local agent usage data; README says nothing from agent logs is sent. Official releases send at most one telemetry ping per UTC day (version, OS, CPU architecture, first command name, random install ID); off in CI and with --offline; disable with `ccusage telemetry disable` or DO_NOT_TRACK=1. Cargo builds fetch LiteLLM pricing at build time. Runtime pricing source not verified. Review before enabling; do not run via npx without a pin." }
     rea:
       source: morluto/rea
       license: MIT
       classification: OPTIONAL
       category: product-intelligence
       agents: [ research-agent, security-agent ]
-      role: reverse-engineering MCP server/CLI (app behaviour to native binaries) for authorised analysis
-      install: "npx rea-agents setup"
+      role: "authorised reverse-engineering CLI/MCP with target-specific readers; reverse-engineer workflow selects REA for focused inspections"
+      install: "npx -y rea-agents@7.0.0 <documented-command>   (one-off CLI; MCP is project-scoped and reviewed)"
       compatibility: [ claude, codex, opencode, cursor, gemini ]
       maintenance: active
-      pin: null
+      pin: 7.0.0 (fc6867c)
       enabled: false
-      security: { status: needs-review, notes: "Can execute targets and capture network traffic. Authorised targets only. Reported star count looked anomalous; verify maintainership before enabling." }
+      security: { status: needs-review, notes: "v7.0.0 is a signed release; official docs say setup previews config changes and asks approval, while one-off CLI inspection needs no MCP registration. Analysis may execute or inspect target files and optional native engines; full code/network audit is incomplete. Do not run setup or install engines in the workflow; user-approved, project-scoped use only. Authorized targets only. Keep disabled pending full external security review." }
     reverse-engineer-anything:
       source: Speedrunlab/reverse-engineer-anything
       license: MIT
@@ -2169,10 +2207,10 @@ skills:
       category: product-intelligence
       agents: [ research-agent, security-agent ]
       role: "authorised reverse-engineering engine (CLI + MCP, ~320 evidence-producing tools) for reverse-engineer RE-01/RE-02; analysis only, never its rebuild loop"
-      install: "signed release binary, user-installed (craft-anything-cli, v0.6.1 = 48a9c5a); then craft-anything-cli mcp --clean-room   (user decision)"
+      install: "signed stable release binary v0.6.1 (48a9c5a), user-installed; project MCP: craft-anything-cli mcp --clean-room   (user-reviewed config)"
       compatibility: [ claude, codex, opencode, cursor, gemini ]
       maintenance: active (early alpha; created 2026-10-31, daily commits, releases every few days)
-      pin: null
+      pin: v0.6.1 (48a9c5a)
       enabled: false
       security:
         status: needs-review
