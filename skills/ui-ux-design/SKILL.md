@@ -70,6 +70,12 @@ Do not use when:
 9. **Screen states.** For every screen specify loading (skeleton vs spinner and when),
    empty (why it is empty + next action), error (cause + recovery), partial data, long
    content/overflow, and success feedback. Write the microcopy.
+   Optional reference prompts are in `references/visual-website-prompts/` (website, app,
+   interface and UX design examples), `references/vibefather-website-prompts/` (complete art-
+   directed website briefs), and `references/third-party-content-prompts/` (interface content).
+   Each collection keeps its own license and attribution. Use VibeFather prompts only for
+   noncommercial work unless separate permission is documented. No collection is a required
+   format or validated product guidance; adapt examples to the project.
 10. **Mobile usability.** Thumb reach for primary actions, targets ≥24×24 CSS px
     (WCAG 2.5.8) with 44×44 preferred for primary touch actions, no hover-only affordances,
     input types/autocomplete set, safe areas.

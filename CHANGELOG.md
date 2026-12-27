@@ -5,6 +5,9 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Optional reference prompt collections in `ui-ux-design`: 378 website/UI prompts (MIT, Apache-2.0, CC0-1.0, CC-BY-4.0), 5 UX-writing prompts (MIT) and 829 VibeFather website briefs under **CC BY-NC 4.0 (noncommercial only; not covered by this repository's MIT license)**. Licenses and attribution are kept beside the files.
+
 ### Changed
 - craft-anything is now the default analysis engine: pinned to v0.7.0 (147ae6f), enabled in the registry with maintainer approval (Clean room MCP at user scope; Deep only per project), routed by default for reverse engineering and exact-recreation reference capture, and checked by `doctor`.
 

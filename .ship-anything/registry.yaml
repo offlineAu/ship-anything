@@ -1797,7 +1797,7 @@ skills:
       path: skills/ui-ux-design/SKILL.md
       license: MIT
       has_scripts: false
-      has_references: false
+      has_references: true
       compatibility:
         - claude
         - codex
@@ -2242,8 +2242,7 @@ skills:
       security:
         status: approved
         notes: >-
-          Approved by the maintainer on 2026-12-27 as the default analysis engine: user-scoped Clean room MCP only; Deep mode per project in isolation; rebuild and global setup never used by SHIP ANYTHING.
-          Ships native executables (signed/notarized desktop app and CLI, SHA256SUMS + GPG signatures); building from source needs Rust 1.97. Deep mode reads target code/files and website JavaScript, can drive Ghidra, Apktool and Frida (process instrumentation) and packet captures; Clean room (default) refuses tools that look inside the target. Its rebuild mode spawns a coding agent: Auto mode (on by default) lets that builder run commands without asking; the Antigravity adapter passes --dangerously-skip-permissions; OpenCode runs with --auto. `setup` writes global agent MCP config (e.g. ~/.codex/config.toml, with backup) and pre-approves rebuild_start. Website rebuilds and frozen site copies raise copyright/ToS risk for targets the user does not own. Authorised targets only; use CLI/MCP analysis tools, not `rebuild`, inside SHIP ANYTHING. No telemetry found in README/docs (not audited in code). Trademarked ArtCraft branding excluded from the licence.
+          Approved by the maintainer on 2026-12-27 as the default analysis engine: user-scoped Clean room MCP only; Deep mode per project in isolation; rebuild and global setup never used by SHIP ANYTHING. Ships native executables (signed/notarized desktop app and CLI, SHA256SUMS + GPG signatures); building from source needs Rust 1.97. Deep mode reads target code/files and website JavaScript, can drive Ghidra, Apktool and Frida (process instrumentation) and packet captures; Clean room (default) refuses tools that look inside the target. Its rebuild mode spawns a coding agent: Auto mode (on by default) lets that builder run commands without asking; the Antigravity adapter passes --dangerously-skip-permissions; OpenCode runs with --auto. `setup` writes global agent MCP config (e.g. ~/.codex/config.toml, with backup) and pre-approves rebuild_start. Website rebuilds and frozen site copies raise copyright/ToS risk for targets the user does not own. Authorised targets only; use CLI/MCP analysis tools, not `rebuild`, inside SHIP ANYTHING. No telemetry found in README/docs (not audited in code). Trademarked ArtCraft branding excluded from the licence.
     playwright-cli:
       source: microsoft/playwright-cli
       path: skills/playwright-cli
