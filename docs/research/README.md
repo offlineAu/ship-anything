@@ -59,6 +59,7 @@ advice on licenses.
 | [integration-matrix.md](integration-matrix.md) | Agent capability matrix, what SHIP ANYTHING installs per agent, verification status, and external-skill compatibility |
 | [token-optimization.md](token-optimization.md) | rtk, context-mode, claude-mem, headroom, repomix, Understand-Anything: what we adopt as practice and what as a tool |
 | [competitive-analysis.md](competitive-analysis.md) | Adjacent and competing systems, how SHIP ANYTHING differs, and where they are ahead |
+| [ui-prompt-libraries.md](ui-prompt-libraries.md) | UI and website prompt library source map, terms review, and reuse decisions |
 
 Related:
 - Final classifications live in [`.ship-anything/registry.yaml`](../../.ship-anything/registry.yaml) (`skills.external`).

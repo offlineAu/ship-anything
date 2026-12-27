@@ -105,7 +105,7 @@ From `compatibility` in [`registry.yaml`](../../.ship-anything/registry.yaml) an
 | vercel-skills-cli | ADOPT | ✔ | ✔ | ✔ | ✔ | ✔ | installer, not a skill |
 | frontend-stack-jaimejunr | REFERENCE | (✔) | – | – | – | – | Claude-only; not to be installed |
 | claude-code-ui-ux-skill-nicohodt | REJECT | – | – | – | – | – | – |
-| craft-anything | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | pinned stable CLI/MCP (`v0.6.1`); reverse-engineering workflow uses analysis only; disabled pending external review |
+| craft-anything | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | pinned stable CLI/MCP (`v0.7.0`); default engine, user-scoped Clean room MCP; analysis only, never rebuild or setup |
 | playwright-cli | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | CLI + skill (`.claude/skills` or `.agents/skills`); Node 20+ |
 | chrome-devtools-mcp | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | MCP server or CLI; usage statistics on by default |
 | context7 | OPTIONAL | ✔ | ✔ | ✔ | ✔ | ✔ | CLI skill or remote MCP; hosted service |

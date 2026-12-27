@@ -7,7 +7,7 @@ description: >-
   analysis with observed-vs-inferred labels. Delegate to inspect specific reference URLs.
 role: Reference Inspector
 required_skills: [reference-inspection]
-optional_skills: [playwright-cli-testing, chrome-devtools-debugging, design-critique, scroll-storytelling]
+optional_skills: [playwright-cli-testing, chrome-devtools-debugging, design-critique, scroll-storytelling, craft-anything-analysis]
 capabilities: [read, write, shell, browser]
 ---
 

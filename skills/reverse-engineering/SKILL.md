@@ -90,7 +90,7 @@ Do not use when:
 - `file`, `strings`, `shasum`, `binwalk`, `otool`/`ldd`, Ghidra, radare2, JADX, apktool,
   ILSpy, `tshark`, browser devtools for the user's own web apps.
 - Optional upstreams: REA (`rea-agents@7.0.0`, `rea-analysis`) for focused CLI/MCP artifact
-  readers; Craft Anything (`v0.6.1`, `craft-anything-analysis`) for supported multi-step,
+  readers; Craft Anything (`v0.7.0`, default engine, `craft-anything-analysis`) for supported multi-step,
   evidence-recorded analysis. Both remain disabled in the registry pending external-tool
   review. Use one at most, pin its version, avoid global setup, and show any project MCP
   config diff before writing it. Craft Anything Deep mode requires explicit internal-analysis

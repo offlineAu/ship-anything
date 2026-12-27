@@ -5,6 +5,9 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- craft-anything is now the default analysis engine: pinned to v0.7.0 (147ae6f), enabled in the registry with maintainer approval (Clean room MCP at user scope; Deep only per project), routed by default for reverse engineering and exact-recreation reference capture, and checked by `doctor`.
+
 ### Added
 - `exact-recreation-briefs` skill: a brief template with a slider / split-word / state-machine type switch, three maintainer-supplied
   exemplar briefs reproduced verbatim as references, and a review of their defects and the repo's default policies (autoplay, reduced

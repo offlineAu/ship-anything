@@ -43,8 +43,8 @@ Canonical names. The validator checks every reference against `agents/` and `ski
 | qa-agent | testing-and-qa, browser-automation, regression-prevention | api-testing, visual-regression, accessibility-engineering, playwright-cli-testing, chrome-devtools-debugging, systematic-debugging, craft-anything-analysis, llm-evals |
 | release-agent | release-management, deployment, production-readiness | ci-cd |
 | documentation-agent | documentation | repository-mapping |
-| design-director | frontend-design-direction, ui-ux-design, design-system-engineering | design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui, reference-discovery, reference-analysis, exact-recreation-briefs |
-| frontend-qa-reviewer | playwright-cli-testing, design-critique, accessibility-engineering | chrome-devtools-debugging, visual-regression, performance-optimization, browser-automation, reference-analysis, exact-recreation-briefs |
+| design-director | frontend-design-direction, ui-ux-design, design-system-engineering | design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui, reference-discovery, reference-analysis, exact-recreation-briefs, craft-anything-analysis |
+| frontend-qa-reviewer | playwright-cli-testing, design-critique, accessibility-engineering | chrome-devtools-debugging, visual-regression, performance-optimization, browser-automation, reference-analysis, exact-recreation-briefs, craft-anything-analysis |
 | ai-engineer | llm-integration, llm-grounding, llm-evals | library-docs-lookup, api-development, security-audit, integration-engineering, database-engineering |
-| reference-inspector | reference-inspection | playwright-cli-testing, chrome-devtools-debugging, design-critique, scroll-storytelling |
+| reference-inspector | reference-inspection | playwright-cli-testing, chrome-devtools-debugging, design-critique, scroll-storytelling, craft-anything-analysis |
 | reference-researcher | reference-discovery, reference-analysis | reference-inspection, library-docs-lookup, product-research, competitive-product-analysis |

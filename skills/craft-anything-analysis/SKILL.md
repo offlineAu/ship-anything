@@ -1,15 +1,16 @@
 ---
 name: craft-anything-analysis
 description: >-
-  Uses the optional craft-anything CLI or MCP analysis engine on authorized artifacts,
+  Uses the craft-anything CLI or MCP analysis engine (the default engine for reverse
+  engineering and for capturing authorized reference sites) on authorized artifacts,
   choosing Clean room or isolated Deep mode and mapping its evidence records into SHIP
-  ANYTHING's findings ledger. Use for supported targets when the engine is available;
-  never install or connect it silently.
+  ANYTHING's findings ledger. Use for supported targets; never run its rebuild loop or
+  global setup.
 license: MIT
 metadata:
   category: product-intelligence
   version: "0.1.0"
-  agents: [research-agent, security-agent, qa-agent]
+  agents: [research-agent, security-agent, qa-agent, reference-inspector, design-director]
 ---
 
 # Craft Anything analysis
@@ -27,6 +28,9 @@ does not invoke the upstream rebuild loop.
   readers and tool capabilities.
 - RE-01/RE-02 in `workflows/reverse-engineer.md` need coordinated inspection or paged
   evidence for supported binaries, packages, applications, or captures.
+- An `exact-recreation-briefs` task needs measurements of a reference site the user owns or
+  is authorized to reproduce: use Clean room capture tools for geometry, assets and motion
+  evidence, then tag each value Observed with its evidence ID.
 
 Do not use when:
 - Source code and project docs answer the question — use `codebase-intelligence`.
@@ -51,13 +55,17 @@ Do not use when:
    A new target or expanded method needs a new line.
 2. **Copy and isolate.** Work on a copy. Deep inspection runs only in a VM/container without
    production credentials or uncontrolled network access.
-3. **Check installation.** Use stable release `v0.6.1` only. If absent, show its signed
-   release and checksum/signature verification steps; ask before installing. Run
+3. **Check installation.** Use stable release `v0.7.0` (built from the tag with
+   `cargo install --locked --path apps/craft-anything-cli`, or its signed release binary).
+   On macOS, if linking fails with `tapi error: unknown architecture`, the SDK is newer than the
+   linker: retry with `SDKROOT` set to an older SDK under `/Library/Developer/CommandLineTools/SDKs/`.
+   If absent, show the install steps and ask before installing. Run
    `craft-anything-cli doctor` and inspect `craft-anything-cli commands`; a doctor pass does
    not prove a particular target reader is available.
-4. **Connect per project.** Prefer a per-project MCP configuration with an explicit mode:
-   `craft-anything-cli mcp --clean-room` or `craft-anything-cli mcp --deep`. Show the exact
-   host-specific config diff before writing it. Do not run global `craft-anything-cli setup`
+4. **Connect.** The maintainer's default is a user-scoped Clean room server, registered once
+   with `claude mcp add --scope user --transport stdio craft-anything -- craft-anything-cli mcp --clean-room`;
+   use its tools when present. Deep mode is never user-scoped: add it per project with
+   `craft-anything-cli mcp --deep`, showing the config diff first. Do not run global `craft-anything-cli setup`
    in this workflow; it edits global agent config and may pre-approve upstream tools. Do not
    auto-approve `rebuild_start`.
 5. **Choose the mode.** Clean room is limited to documented outside-visible evidence and is
@@ -94,7 +102,7 @@ Do not use when:
 ## Tools
 
 - `craft-anything-cli`: `doctor`, `commands`, and `mcp --clean-room|--deep`; stable pin
-  `v0.6.1` (commit `48a9c5a`); registry entry `craft-anything` in
+  `v0.7.0` (commit `147ae6f`); registry entry `craft-anything` in
   `.ship-anything/registry.yaml`.
 - Upstream remains early alpha. Its separate rebuild flow can run a coding agent with broad
   command permissions; some adapters bypass permission prompts; builds may run dependency

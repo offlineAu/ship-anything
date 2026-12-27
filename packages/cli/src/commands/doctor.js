@@ -85,6 +85,7 @@ export async function run(args, opts) {
   cap('Playwright (refs inspect, e2e)', !!pw && !pw.bad, pw?.where ?? '', pw?.bad ? `PLAYWRIGHT_MODULE_PATH points at a missing path: ${pw.bad}` : 'not found from here: run `npm i -D playwright` (or @playwright/test) in the project, or set PLAYWRIGHT_MODULE_PATH to an existing install');
   const chromium = findChromium();
   cap('Chromium for Playwright', !!chromium, `${chromium} in the Playwright cache`, 'no Chromium build found: run `npx playwright install chromium`');
+  cap('craft-anything-cli (default analysis engine)', !!which('craft-anything-cli'), `${which('craft-anything-cli')} (pin v0.7.0; MCP: \`claude mcp add --scope user --transport stdio craft-anything -- craft-anything-cli mcp --clean-room\`)`, 'not on PATH: build tag v0.7.0 with `cargo install --locked --path apps/craft-anything-cli`; the reverse-engineering skills fall back to manual tools');
   cap('npx / npm', !!which('npx'), `${version('npm') ?? 'npm'} on PATH`, 'npx not found: needed by the pinned tools (modern-web-guidance) and `ship-anything` itself');
   if (installed.length) {
     const lib = path.join(target, '.ship-anything/reference-intelligence/schemas/taxonomy.yaml');

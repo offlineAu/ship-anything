@@ -56,6 +56,9 @@ Do not use when:
    three-word personality that supports it.
 4. **Pick references and anti-references.** 2–4 references, each with the exact thing to
    borrow ("Stripe Dashboard's right-aligned tabular amounts"). 2+ anti-references with why.
+   When prompt libraries are useful for discovery, use `references/prompt-library-sourcing.md`:
+   check each source's terms before access, keep source links and factual metadata, and turn
+   observed ideas into original, brief-specific direction. Never mirror prompt text or galleries.
 5. **Define tokens first.** Color (light and dark), type families and scale, spacing, radii,
    elevation, breakpoints, motion durations and easings. Specs and components cite token
    names only. If the project keeps JSON tokens, use DTCG-style typed groups and

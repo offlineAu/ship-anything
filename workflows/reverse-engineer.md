@@ -67,7 +67,7 @@ integration approval and authorization for the target are separate requirements.
 | Need | Preferred path | Guardrails |
 |---|---|---|
 | One supported artifact/app inspection | REA pinned CLI, through `rea-analysis` | Prefer one-off CLI; exact release `rea-agents@7.0.0`; no `@latest` |
-| Several related calls or paged evidence across supported binaries/packages | Craft Anything CLI/MCP, through `craft-anything-analysis` | Stable `v0.6.1`; Clean room only within its documented outside-visible tools; Deep only in an isolated VM/container when internal analysis is authorized |
+| Several related calls or paged evidence across supported binaries/packages | Craft Anything CLI/MCP, through `craft-anything-analysis` | Stable `v0.7.0`, the default engine; Clean room only within its documented outside-visible tools; Deep only in an isolated VM/container when internal analysis is authorized |
 | Both appear useful | Start with the smallest method; switch only to resolve a documented gap | Do not run both concurrently by default; preserve source/version for each record |
 | Tool unavailable, not approved, or unsuitable | Continue with the manual procedure | Optional tools never block completion |
 

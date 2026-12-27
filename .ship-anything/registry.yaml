@@ -433,6 +433,8 @@ skills:
         - research-agent
         - security-agent
         - qa-agent
+        - reference-inspector
+        - design-director
       workflows:
         - reverse-engineer
       path: skills/craft-anything-analysis/SKILL.md
@@ -2232,14 +2234,15 @@ skills:
       category: product-intelligence
       agents: [ research-agent, security-agent ]
       role: "authorised reverse-engineering engine (CLI + MCP, ~320 evidence-producing tools) for reverse-engineer RE-01/RE-02; analysis only, never its rebuild loop"
-      install: "signed stable release binary v0.6.1 (48a9c5a), user-installed; project MCP: craft-anything-cli mcp --clean-room   (user-reviewed config)"
+      install: "cargo install --locked --path apps/craft-anything-cli at tag v0.7.0 (147ae6f), or the signed release binary; MCP: claude mcp add --scope user --transport stdio craft-anything -- craft-anything-cli mcp --clean-room (Deep mode per project only)"
       compatibility: [ claude, codex, opencode, cursor, gemini ]
       maintenance: active (early alpha; created 2026-10-31, daily commits, releases every few days)
-      pin: v0.6.1 (48a9c5a)
-      enabled: false
+      pin: v0.7.0 (147ae6f)
+      enabled: true
       security:
-        status: needs-review
+        status: approved
         notes: >-
+          Approved by the maintainer on 2026-12-27 as the default analysis engine: user-scoped Clean room MCP only; Deep mode per project in isolation; rebuild and global setup never used by SHIP ANYTHING.
           Ships native executables (signed/notarized desktop app and CLI, SHA256SUMS + GPG signatures); building from source needs Rust 1.97. Deep mode reads target code/files and website JavaScript, can drive Ghidra, Apktool and Frida (process instrumentation) and packet captures; Clean room (default) refuses tools that look inside the target. Its rebuild mode spawns a coding agent: Auto mode (on by default) lets that builder run commands without asking; the Antigravity adapter passes --dangerously-skip-permissions; OpenCode runs with --auto. `setup` writes global agent MCP config (e.g. ~/.codex/config.toml, with backup) and pre-approves rebuild_start. Website rebuilds and frozen site copies raise copyright/ToS risk for targets the user does not own. Authorised targets only; use CLI/MCP analysis tools, not `rebuild`, inside SHIP ANYTHING. No telemetry found in README/docs (not audited in code). Trademarked ArtCraft branding excluded from the licence.
     playwright-cli:
       source: microsoft/playwright-cli

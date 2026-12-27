@@ -8,7 +8,7 @@ description: >-
   looks generic or inconsistent across pages.
 role: Frontend Design Director
 required_skills: [frontend-design-direction, ui-ux-design, design-system-engineering]
-optional_skills: [design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui, reference-discovery, reference-analysis, exact-recreation-briefs]
+optional_skills: [design-critique, creative-direction, motion-design, commerce-ux, dashboard-ui, reference-discovery, reference-analysis, exact-recreation-briefs, craft-anything-analysis]
 capabilities: [read, write, web, browser]
 ---
 
