@@ -1,6 +1,6 @@
 # Licensed visual website and UI prompts
 
-This folder contains 378 verbatim prompts compiled from open-source collections listed by [fillprompt](https://fillprompt.com/credits). The snapshot was taken from [haritel97/fillprompt](https://github.com/haritel97/fillprompt) at revision `601884e943839b7d5bfd6b7aa379ceb6e77630f2`. It contains 58 screen or mockup image prompts and 320 prompts for site, app, interface, or UX design/build work. It does not include sample images.
+This folder contains 376 distinct verbatim prompts compiled from open-source collections listed by [fillprompt](https://fillprompt.com/credits). The snapshot was taken from [haritel97/fillprompt](https://github.com/haritel97/fillprompt) at revision `601884e943839b7d5bfd6b7aa379ceb6e77630f2`. It contains 56 screen or mockup image prompts and 320 prompts for site, app, interface, or UX design/build work. It does not include sample images.
 
 The prompt records are in [prompts.json](prompts.json). Each record preserves its title, full prompt, author when available, original source URL, repository, and license. Records are not rewritten. Original sources and their licenses are distinct; the aggregate file is not relicensed under one blanket license.
 
@@ -17,10 +17,10 @@ The prompt records are in [prompts.json](prompts.json). Each record preserves it
 |---|---|---:|
 | [ZeroLu/awesome-nanobanana-pro](https://github.com/ZeroLu/awesome-nanobanana-pro) | MIT | 1 |
 | [jau123/nanobanana-trending-prompts](https://github.com/jau123/nanobanana-trending-prompts) | CC-BY-4.0 | 6 |
-| [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | MIT | 13 |
+| [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | MIT | 12 |
 | [Evolink-AI/awesome-gpt-image-2-API-Prompts](https://github.com/Evolink-AI/awesome-gpt-image-2-API-Prompts) | CC0-1.0 | 3 |
 | [YouMind-OpenLab/awesome-gpt-image-2](https://github.com/YouMind-OpenLab/awesome-gpt-image-2) | CC-BY-4.0 | 2 |
-| [YouMind-OpenLab/awesome-seedream-4.5](https://github.com/YouMind-OpenLab/awesome-seedream-4.5) | CC-BY-4.0 | 4 |
+| [YouMind-OpenLab/awesome-seedream-4.5](https://github.com/YouMind-OpenLab/awesome-seedream-4.5) | CC-BY-4.0 | 3 |
 | [devanshug2307/Awesome-AI-Image-Prompts](https://github.com/devanshug2307/Awesome-AI-Image-Prompts) | MIT | 1 |
 | [YouMind-OpenLab/ai-image-prompts-skill](https://github.com/YouMind-OpenLab/ai-image-prompts-skill) | MIT | 15 |
 | [samuxbuilds/awesome-prompts](https://github.com/samuxbuilds/awesome-prompts) | MIT | 1 |

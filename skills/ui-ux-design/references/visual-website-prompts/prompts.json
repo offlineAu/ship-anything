@@ -5,14 +5,14 @@
     "revision": "601884e943839b7d5bfd6b7aa379ceb6e77630f2",
     "licenseManifestRevision": "601884e943839b7d5bfd6b7aa379ceb6e77630f2"
   },
-  "count": 378,
+  "count": 376,
   "sourceCounts": {
     "zerolu": 1,
     "jau123": 6,
-    "freestylefly": 13,
+    "freestylefly": 12,
     "evolink": 3,
     "youmindgptimage2": 2,
-    "youmindseedream": 4,
+    "youmindseedream": 3,
     "devanshug": 1,
     "youmindskill": 15,
     "samux": 1,
@@ -216,24 +216,6 @@
     {
       "id": "freestylefly:ui-interfaces-109-f109",
       "title": "UI & Interfaces #109",
-      "prompt": "{argument name=\"subject\" default=\"A beautiful internet celebrity\"} is live-streaming a {argument name=\"activity\" default=\"game\"}.",
-      "description": "",
-      "kind": "screen-image",
-      "type": "image",
-      "model": "GPT Image 2",
-      "tags": [
-        "infographic-ui"
-      ],
-      "sourceId": "freestylefly",
-      "sourceRepository": "freestylefly/awesome-gpt-image-2",
-      "sourceUrl": "https://x.com/underwoodxie96",
-      "author": "@underwoodxie96",
-      "authorUrl": "https://x.com/underwoodxie96",
-      "license": "MIT"
-    },
-    {
-      "id": "freestylefly:ui-interfaces-108-f108",
-      "title": "UI & Interfaces #108",
       "prompt": "{argument name=\"subject\" default=\"A beautiful internet celebrity\"} is live-streaming a {argument name=\"activity\" default=\"game\"}.",
       "description": "",
       "kind": "screen-image",
@@ -524,24 +506,6 @@
       "title": "C4D-Style Finance App UI (Variant)",
       "prompt": "Financial wealth management app mobile UI design, C4D style premium UI, 3D data charts, blue gradient interface, floating card design, glassmorphism buttons, dynamic balance number display, market trend curve, pure white background, masterpiece, high detail.",
       "description": "This prompt is an alternative generation of the previous finance UI, showing the same C4D style, blue gradients, and floating cards to provide additional visual references.",
-      "kind": "screen-image",
-      "type": "image",
-      "model": "Seedream 4.5",
-      "tags": [
-        "infographic-ui"
-      ],
-      "sourceId": "youmindseedream",
-      "sourceRepository": "YouMind-OpenLab/awesome-seedream-4.5",
-      "sourceUrl": "https://jimeng.jianying.com/ai-tool/work-detail/7551711790363675931?workDetailType=Image&itemType=9",
-      "author": "口袋",
-      "authorUrl": "#",
-      "license": "CC-BY-4.0"
-    },
-    {
-      "id": "youmindseedream:c4d-style-finance-app-ui-app-ui",
-      "title": "C4D-Style Finance App UI",
-      "prompt": "Financial wealth management app mobile UI design, C4D style premium UI, 3D data charts, blue gradient interface, floating card design, glassmorphism buttons, dynamic balance number display, market trend curve, pure white background, masterpiece, high detail.",
-      "description": "This prompt generates a modern 3D-style finance app UI with floating cards, glassmorphism buttons, and dynamic charts, great for UI designers seeking inspiration or showcasing concept designs.",
       "kind": "screen-image",
       "type": "image",
       "model": "Seedream 4.5",
